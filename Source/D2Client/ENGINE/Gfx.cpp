@@ -540,7 +540,6 @@ inline int UNITS_IsFlag5SetInl(D2UnitStrc* pUnit)
     return (pUnit->dwFlags >> 5) & 1;
 }
 
-static D2WeatherStrc* gpWeatherParticles;                                                                   // 0x007A8A04
 
 struct D2WeatherSplashStrc;
 
@@ -550,7 +549,6 @@ extern int gbWeatherSplash; // 0x007A8A14
 
 
 
-static int gbLightningEnabled; // 0x007A8A08
 
 static inline void GFX_SetPhaseActive(int bValue); // 0x00472530
 
@@ -565,7 +563,6 @@ extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 extern const D2PeriodLightStrc gaPeriodLights[];                                                    // 0x006D6E40
 
-static int gbSnowWeather;                                                                               // 0x007A8A18
 
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2MonCommandStrc* pTarget);    // 0x004AFF60
 D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40

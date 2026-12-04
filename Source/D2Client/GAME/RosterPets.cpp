@@ -66,14 +66,11 @@ extern D2InvRectStrc gtPlayerInvRect;                                           
 int gbPanelButtonDown;                                                                                      // 0x007BCE90
 
 
-static int gbPopupMouseDown;                                                                               // 0x007A5248
 
-static int gbPopupDismissed;                                                                               // 0x007A5254
 
 
 static D2RosterPetStrc* gpRosterPets;                                                          // 0x007BB5BC
 
-static int gnImeState;                                                                               // 0x007BB5F0
 
 static int gnInvMouseX;                                                                               // 0x007BCA4C
 

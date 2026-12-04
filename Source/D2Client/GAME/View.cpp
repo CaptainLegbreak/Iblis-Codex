@@ -115,7 +115,6 @@ unsigned char** gppLerpRows;        // 0x007B953C
 
 extern int gnBeltHover; // 0x007BEF94
 
-static int gnPetIconPopupState; // 0x007BEECC
 
 extern int gnHoverTopX; // 0x00721E3C
 
@@ -223,7 +222,6 @@ extern const unsigned int gdwBitMasks[32];                                      
 
 void __cdecl GFX_StepWeather();
 
-static D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
 void* gpLerpTable16; // 0x007B9540
 
@@ -250,7 +248,6 @@ unsigned char gbLifeColorsInit; // 0x007BEED3
 int gbDebugDrawLights; // 0x007B9564
 
 
-static int gnPopupX; // 0x007BEED4
 
 void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
 

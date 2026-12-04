@@ -607,11 +607,8 @@ void __fastcall SCMD_HandleMercStatUpdate(D2UnitStatPacketStrc* pPacket); // 0x0
 
 void __fastcall SCMD_ProcessPackets(unsigned char* pData, int nSize); // 0x0045F7B0
 
-int gnViewEffectFadeIn; // 0x007B8D14
 
-int gnViewEffectHold; // 0x007B8D18
 
-int gnViewEffectFadeOut; // 0x007B8D1C
 
 int gnViewEffectMagnitude; // 0x007B9534
 

@@ -232,7 +232,6 @@ static int __stdcall WARDENCLIENT_VerifyModuleSignature(const char* szName, unsi
 
 
 
-static int gnPetIconPopupState; // 0x007BEECC
 
 D2WaypointMenuEntryStrc gaWaypointEntries[9]; // 0x007BF03C
 

@@ -30,6 +30,13 @@ the other never meet. Iblis-64 found these (its `tools/split_globals.py`, copied
   helpers and statics inv.cpp already had; the piece's copies of them and of the inventory statics went with the
   file.
 
+- Unused copies dropped (sg-join-3): a file that defined one of these and never used it loses its definition,
+  and the copy the code uses is the only one left. Gfx.cpp's weather statics (`gpWeatherParticles`,
+  `gbLightningEnabled`, `gbSnowWeather`; Unknown_00472210.cpp has the code), Unknown_0044B400.cpp's
+  `gnChunkPosition`/`gnChunkExpected`, RosterPets.cpp's `gbPopupMouseDown`/`gbPopupDismissed`/`gnImeState`,
+  View.cpp's `gpRosterPets`/`gnPetIconPopupState`/`gnPopupX`, WardenClient.cpp's `gnPetIconPopupState`, text.cpp's
+  four dialog statics (dialog.cpp has the code) and SCmd.cpp's three `gnViewEffect*` (View.cpp has the code).
+
 ## Why the rest can't be fixed by declaration alone
 
 Every other address needs the variable `static` in each unit that uses it: making it `extern` in any one of them
@@ -42,7 +49,7 @@ and text_004A10E0.cpp; and so on. Pairs across modules (D2Launch and D2Multi, D2
 Clients.cpp, Game.cpp and objrgn.cpp) say the same functions are in the wrong file. Until a pair is joined, the
 ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 
-## Remaining (48)
+## Remaining (31)
 
 | Address | Finding | Definitions in Source/ |
 |---|---|---|
@@ -60,33 +67,16 @@ ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 | 0x0077AC08 | defined 2 times | `gbBattleNetConnected` D2Client/GAME/Game.cpp:1029<br>`gbBattleNetConnected` D2Launch/Unknown_0043B7A0.cpp:53 (static) |
 | 0x0077AC0C | defined 2 times | `gbConnecting` D2Launch/Src/CharSel.cpp:2633 (static)<br>`gbConnecting` D2Launch/Unknown_0043B7A0.cpp:55 (static) |
 | 0x0077BDB0 | defined 2 times | `gpChatQueueTail` D2Launch/Src/CharSel.cpp:319<br>`gpChatQueueTail` D2Multi/Src/ChatDlg.cpp:462 (static) |
-| 0x0079930C | defined 2 times | `gnChunkPosition` D2Client/Unknown_0044B400.cpp:156 (static)<br>`gnChunkPosition` D2MCPClient/Unknown_0044A170.cpp:187 (static) |
-| 0x00799310 | defined 2 times | `gnChunkExpected` D2Client/Unknown_0044B400.cpp:158 (static)<br>`gnChunkExpected` D2MCPClient/Unknown_0044A170.cpp:189 (static) |
 | 0x007A519C | defined 2 times | `gnAutomapOffsetY` D2Client/UI/automap.cpp:1294<br>`gnAutomapOffsetY` D2Client/UNIT/Object.cpp:31 (static) |
 | 0x007A5228 | defined 2 times | `gnSaveBufferSize` D2Client/GAME/Game.cpp:1508<br>`gnSaveBufferSize` D2Client/GAME/SCmd.cpp:591 (static) |
-| 0x007A5248 | defined 2 times | `gbPopupMouseDown` D2Client/GAME/RosterPets.cpp:69 (static)<br>`gbPopupMouseDown` D2Client/Unknown_00460420.cpp:146 (static) |
-| 0x007A5254 | defined 2 times | `gbPopupDismissed` D2Client/GAME/RosterPets.cpp:71 (static)<br>`gbPopupDismissed` D2Client/Unknown_00460420.cpp:29 (static) |
-| 0x007A8A04 | defined 2 times | `gpWeatherParticles` D2Client/ENGINE/Gfx.cpp:543 (static)<br>`gpWeatherParticles` D2Client/Unknown_00472210.cpp:77 (static) |
-| 0x007A8A08 | defined 2 times | `gbLightningEnabled` D2Client/ENGINE/Gfx.cpp:553 (static)<br>`gbLightningEnabled` D2Client/Unknown_00472210.cpp:87 (static) |
-| 0x007A8A18 | defined 2 times | `gbSnowWeather` D2Client/ENGINE/Gfx.cpp:568 (static)<br>`gbSnowWeather` D2Client/Unknown_00472210.cpp:102 (static) |
-| 0x007B8D14 | defined 2 times | `gnViewEffectFadeIn` D2Client/GAME/SCmd.cpp:610<br>`gnViewEffectFadeIn` D2Client/GAME/View.cpp:142 (static) |
-| 0x007B8D18 | defined 2 times | `gnViewEffectHold` D2Client/GAME/SCmd.cpp:612<br>`gnViewEffectHold` D2Client/GAME/View.cpp:144 (static) |
-| 0x007B8D1C | defined 2 times | `gnViewEffectFadeOut` D2Client/GAME/SCmd.cpp:614<br>`gnViewEffectFadeOut` D2Client/GAME/View.cpp:146 (static) |
-| 0x007BB5BC | defined 2 times | `gpRosterPets` D2Client/GAME/RosterPets.cpp:74 (static)<br>`gpRosterPets` D2Client/GAME/View.cpp:226 (static) |
-| 0x007BB5F0 | defined 2 times | `gnImeState` D2Client/GAME/RosterPets.cpp:76 (static)<br>`gnImeState` D2Client/UI/chat.cpp:402 (static) |
-| 0x007BCA4C | defined 2 times | `gnInvMouseX` D2Client/GAME/RosterPets.cpp:78 (static)<br>`gnInvMouseX` D2Client/UI/inv.cpp:245 (static) |
-| 0x007BCBD8 | defined 2 times | `gnInvMouseY` D2Client/GAME/RosterPets.cpp:80 (static)<br>`gnInvMouseY` D2Client/UI/inv.cpp:247 (static) |
+| 0x007BCA4C | defined 2 times | `gnInvMouseX` D2Client/GAME/RosterPets.cpp:75 (static)<br>`gnInvMouseX` D2Client/UI/inv.cpp:245 (static) |
+| 0x007BCBD8 | defined 2 times | `gnInvMouseY` D2Client/GAME/RosterPets.cpp:77 (static)<br>`gnInvMouseY` D2Client/UI/inv.cpp:247 (static) |
 | 0x007BCE90 | defined 2 times | `gbPanelButtonDown` D2Client/GAME/RosterPets.cpp:66<br>`gbPanelButtonDown` D2Client/UI/inv.cpp:818 (static) |
-| 0x007BEECC | defined 3 times | `gnPetIconPopupState` D2Client/GAME/View.cpp:118 (static)<br>`gnPetIconPopupState` D2Client/UI/Hireables.cpp:42 (static)<br>`gnPetIconPopupState` D2Client/WARDEN/WardenClient.cpp:235 (static) |
-| 0x007BEED4 | defined 3 times | `gnPopupX` D2Client/GAME/View.cpp:253 (static)<br>`gnPopupX` D2Client/UI/Hireables.cpp:136 (static)<br>`gnGlobal_007BEED4` D2Client/WARDEN/WardenClient.cpp:246 |
+| 0x007BEED4 | defined 2 times | `gnPopupX` D2Client/UI/Hireables.cpp:136 (static)<br>`gnGlobal_007BEED4` D2Client/WARDEN/WardenClient.cpp:245 |
 | 0x007BEEFC | defined 2 times | `gbHelpCloseButtonDown` D2Client/UI/Hireables.cpp:586 (static)<br>`gdwGlobal_007BEEFC` D2Client/UI/inv.cpp:754 |
-| 0x007BEF04 | defined 2 times | `gnGlobal_007BEF04` D2Client/GAME/View.cpp:166<br>`gbHelpButtonPressed` D2Client/UI/Hireables.cpp:906 (static) |
+| 0x007BEF04 | defined 2 times | `gnGlobal_007BEF04` D2Client/GAME/View.cpp:165<br>`gbHelpButtonPressed` D2Client/UI/Hireables.cpp:906 (static) |
 | 0x007BF06C | defined 2 times | `gbWaypointClosePressed` D2Client/UI/text.cpp:498 (static)<br>`gbGlobal_007BF06C` D2Client/Unknown_0049BB40.cpp:135 |
-| 0x007BF27C | defined 2 times | `gnHandlersSet_007BF27C` D2Client/UI/text_004A10E0.cpp:30 (static)<br>`gbTextHandlersRegistered` D2Client/WARDEN/WardenClient.cpp:244 (static) |
-| 0x007C0E4C | defined 2 times | `gnDialogHandlerRegCount` D2Client/UI/dialog.cpp:110 (static)<br>`gnDialogHandlerRegCount` D2Client/UI/text.cpp:554 (static) |
-| 0x007C0E54 | defined 2 times | `gpDialogList` D2Client/UI/dialog.cpp:95 (static)<br>`gpDialogList` D2Client/UI/text.cpp:556 (static) |
-| 0x007C0E58 | defined 2 times | `gbDialogHandlersRegistered` D2Client/UI/dialog.cpp:112 (static)<br>`gbDialogHandlersRegistered` D2Client/UI/text.cpp:558 (static) |
-| 0x007C0E5C | defined 2 times | `gnDialogCount` D2Client/UI/text.cpp:560 (static)<br>`gnDialogCount` D2Client/UNIT/Monster.cpp:335 |
+| 0x007BF27C | defined 2 times | `gnHandlersSet_007BF27C` D2Client/UI/text_004A10E0.cpp:30 (static)<br>`gbTextHandlersRegistered` D2Client/WARDEN/WardenClient.cpp:243 (static) |
 | 0x00880450 | defined 2 times | `gnGlideDebugFontTmu` D2Glide/Src/glDebugFont.cpp:82 (static)<br>`gnGlideDebugFontTmu` D2Glide/Unknown_0050BD30.cpp:58 |
 | 0x00880B6C | defined 2 times | `gpnPerspectiveTable` D2Glide/Src/glPerspective.cpp:57 (static)<br>`gpnPerspectiveTable` D2Glide/Src/glVertex.cpp:9 |
 | 0x00881794 | defined 2 times | `gpSoundChannel` D2Sound/Src/D2SoundFast.cpp:26<br>`gpSoundChannel` D2Sound/Unknown_00513BC0.cpp:47 (static) |

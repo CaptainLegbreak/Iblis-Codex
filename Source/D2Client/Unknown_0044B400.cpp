@@ -153,9 +153,7 @@ extern int gnGlobal_00798FB0; // 0x00798FB0
 
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 
-static int gnChunkPosition; // 0x0079930C
 
-static int gnChunkExpected; // 0x00799310
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);                                      // 0x006CC130
 
