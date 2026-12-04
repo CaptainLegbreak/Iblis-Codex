@@ -30,6 +30,15 @@ the other never meet. Iblis-64 found these (its `tools/split_globals.py`, copied
   helpers and statics inv.cpp already had; the piece's copies of them and of the inventory statics went with the
   file.
 
+- After sg-join-2, inv.cpp defines `gnPanelOffsetX`, `gnPanelOffsetY`, `gaCompGrids` and `gbWeaponSwitch` again
+  (inv_0048DD90.cpp had held the definitions; the join left only `extern`s). Four inventory statics are still
+  `static` in inv.cpp although other files declare them `extern`, because making each one non-static flips
+  functions of inv.cpp (measured on f16449d2d + sg-join-2):
+  - `gpHoverItem` 0x007BCBF4 (CUnit.cpp, D2ClientApi.h): 0x004873A0, 0x004912A0
+  - `gbHoverInGrid` 0x007BCBE4 (D2ClientFuncs.h, D2ClientApi.h): 0x00486E60, 0x004873A0, 0x004912A0
+  - `gnInvMouseX` 0x007BCA4C, `gnInvMouseY` 0x007BCBD8 (D2ClientDecls.h; RosterPets.cpp keeps static copies): 0x004922A0
+  The ordinary build still binds those four by address.
+
 ## Why the rest can't be fixed by declaration alone
 
 Every other address needs the variable `static` in each unit that uses it: making it `extern` in any one of them
