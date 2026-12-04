@@ -13527,7 +13527,7 @@
     {
      "va": "0x00486B00",
      "length": 41,
-     "name": "?INV_GetPanelY@@YAHXZ"
+     "name": "?INV_GetPanelY@@YGHXZ"
     },
     {
      "va": "0x00486B30",
@@ -14074,6 +14074,10 @@
      "name": "INV_OpenRecipeScroll"
     },
     {
+     "va": "0x0048BC10",
+     "length": 361
+    },
+    {
      "va": "0x0048BD80",
      "length": 105,
      "name": "INV_CloseRecipeScrollClickMsg"
@@ -14109,6 +14113,16 @@
      "va": "0x0048DB80",
      "length": 515,
      "name": "?INV_DrawTransmogrifyTooltip@@YAXXZ"
+    },
+    {
+     "va": "0x0048DD90",
+     "length": 4192,
+     "name": "?INV_DrawItemTooltip@@YGXPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0048EDF0",
+     "length": 4583,
+     "name": "?INV_DrawInventoryPanel@@YAXXZ"
     },
     {
      "va": "0x0048FFE0",
@@ -14147,6 +14161,16 @@
      "length": 1403
     },
     {
+     "va": "0x004922A0",
+     "length": 108,
+     "name": "?WARDENCLIENT_HandlePanelAreaClick@@YGHPAUSMSGHANDLER_PARAMS@@@Z"
+    },
+    {
+     "va": "0x00492310",
+     "length": 501,
+     "name": "?INV_OnStashButtonUp@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
+    },
+    {
      "va": "0x00492510",
      "length": 603,
      "name": "?INV_StashButtonDownMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
@@ -14160,6 +14184,11 @@
      "va": "0x004927C0",
      "length": 550,
      "name": "?INV_CubeButtonUpMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
+    },
+    {
+     "va": "0x004929F0",
+     "length": 451,
+     "name": "?INV_DrawMercPanel@@YAXXZ"
     },
     {
      "va": "0x00498A20",
@@ -14218,16 +14247,6 @@
      "va": "0x00483350",
      "length": 6,
      "name": "?INV_IsCinematicBusy@@YAEXZ"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/UI/inv_0048BC10.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x0048BC10",
-     "length": 361
     }
    ]
   },
@@ -21340,33 +21359,6 @@
      "va": "0x00482C20",
      "length": 74,
      "name": "?SOUNDHDR_TickSound@@YAXXZ"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/UI/inv_0048DD90.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x0048DD90",
-     "length": 4192
-    },
-    {
-     "va": "0x0048EDF0",
-     "length": 4583
-    },
-    {
-     "va": "0x004922A0",
-     "length": 108,
-     "name": "WARDENCLIENT_HandlePanelAreaClick"
-    },
-    {
-     "va": "0x00492310",
-     "length": 501
-    },
-    {
-     "va": "0x004929F0",
-     "length": 451
     }
    ]
   },

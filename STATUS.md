@@ -17,12 +17,12 @@ Bytes of the built Game.exe by origin:
 
 | Origin | Bytes |
 |---|---:|
-| game code and data compiled from Source/ | 2,860,574 |
+| game code and data compiled from Source/ | 2,860,580 |
 | initialised data generated from your Game.exe (build/data_plan.json) | 216,588 |
 | C runtime (libcmt.lib, placed by identity) | 239,663 |
 | import thunks and the import address table | 3,782 |
 | headers, import and export tables, relocations, checksum | 163,407 |
-| alignment padding | 122,291 |
+| alignment padding | 122,285 |
 | code taken from your Game.exe (unmatched functions) | 0 |
 | data no source defines yet, taken from your Game.exe | 199 |
 | resources (from your Game.exe) | 5,888 |
@@ -42,11 +42,11 @@ How far the sources are from reading like the original source tree. Byte matchin
 
 | | |
 |---|---|
-| Compilation units | 507 |
-| … in a file with its original name, whole | 322 |
-| … pieces of an original file still split (in 16 files) | 39 |
+| Compilation units | 505 |
+| … in a file with its original name, whole | 323 |
+| … pieces of an original file still split (in 15 files) | 36 |
 | … placeholder files (`Unknown_<address>.cpp`), original file not yet known | 146 |
-| Record definitions private to a source file (`struct`/`union` in a .cpp) | 915 |
+| Record definitions private to a source file (`struct`/`union` in a .cpp) | 913 |
 | Unnamed fields (`unk0x..`) in the shared headers | 0 |
 | Functions with a construct that only forces code generation (volatile tricks, `#pragma optimize`, `__assume`, identical `if`/`else` arms, self-assignments, unused computations) | 22 |
 | Calling-convention shims | 20 |
