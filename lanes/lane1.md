@@ -10,10 +10,12 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Ready
 
+- **lane1/sg-join-2** (cace20f7e, one commit stacked on sg-join-1, on main f16449d2d #575; VERIFIED tree 616fc9a1b3b04845935bb9a336ec1345b1e2a6bf: complete build identical, Game.exe sha256 631066c1649c4ea9, 0 NOT_ALL_EQUAL, placed 14927 of 14927; auditguard no rise, pointer casts 4594 -> 4566): inv_0048DD90.cpp joined into inv.cpp. This finishes lane 13's never-merged a2db437b0 on today's main: the five functions are in address order on inv.cpp's static helpers and statics, and the piece's twenty helper copies, its inventory statics and inv.cpp's twelve emit helpers are gone. Today's main also needed INV_GetClassNameText declared ahead of its definition for 0x0048DD90; why is in docs/declaration-order.md. **Split globals 57 -> 48** (72 -> 48 with sg-join-1).
 - **lane1/sg-join-1** (966d12acd, one commit on main f16449d2d #575; VERIFIED tree 68c29d21b620288af4c92c08384beff6d16ae726: complete build identical, Game.exe sha256 631066c1649c4ea9, 0 NOT_ALL_EQUAL, placed 14927 of 14927; auditguard no rise): inv_0048BC10.cpp is joined into inv.cpp. Its one placed function, INV_DrawRecipeScroll (0x0048BC10), is now inv.cpp's last function and equal there, so the file's private copies of inv.cpp's button/hover statics go with it. build/units.json, docs/SPLIT_GLOBALS.md (new Joined section, table regenerated) and docs/declaration-order.md's 0x0048BC10 row are updated. **Split globals 72 -> 57.**
 
 ### Claimed
 
+- Fri Dec 4 10:58 PST 2026 (the 10:10 chat): sg-join-2 Ready, stacked on sg-join-1, so inv's three files are one and the split globals are at 48. Next: Gfx.cpp + Unknown_00472210.cpp (weather).
 - Fri Dec 4 10:15 PST 2026 (the 10:10 chat): sg-join-1 Ready (72 -> 57). Next is inv_0048DD90.cpp into inv.cpp: 6 functions, the remaining inv statics (gnInvMouseX/Y, hover item, archives, trade/stash/cube buttons) and the 0x0048DD90 pin.
 - Fri Dec 4 09:58 PST 2026 (the 10:10 chat): #574 took all my open branches (privstruct-zero-6-3, -copies-2, -3, tdis-d2client-3..7, tdis-d2game-1), so their Ready lines are cleared. Type_disagreement ruling noted: the rows stay listed, no casts. **Taking the split-globals joins** (coordinator 09:55 Fri): D2Client first, starting with inv.cpp + inv_0048BC10.cpp + inv_0048DD90.cpp. One branch per group (lane1/sg-join-N), with the split_globals.py count in each Ready line.
 - Wed Dec 2 22:19 PST 2026 (the 10:10 chat): no change. Main is #573, there's no ruling and no new job. Same open Ready. Next check 23:19.
