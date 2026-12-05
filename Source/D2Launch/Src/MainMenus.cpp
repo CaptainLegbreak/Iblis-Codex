@@ -469,24 +469,6 @@ D2CelFileStrc* gpPasswordCelFile;                                               
 
 D2CelFileStrc* gpCreateNewCharImageCelFile;                                                                        // 0x00779794
 
-extern D2CelFileStrc* gapCellFiles_00779808[5]; // 0x00779808
-
-extern D2CelFileStrc* gapCellFiles_0077981C[5]; // 0x0077981C
-
-extern D2CelFileStrc* gapCellFiles_007797E0[5]; // 0x007797E0
-
-extern D2CelFileStrc* gapCellFiles_007797F4[5]; // 0x007797F4
-
-extern D2CelFileStrc* gapCellFiles_00779830[5]; // 0x00779830
-
-extern D2CelFileStrc* gapCellFiles_00779844[5]; // 0x00779844
-
-extern D2CelFileStrc* gapCellFiles_00779858[5]; // 0x00779858
-
-extern D2CelFileStrc* gapCellFiles_00779888[3]; // 0x00779888
-
-extern D2CelFileStrc* gapCellFiles_0077989C[3]; // 0x0077989C
-
 D2CelFileStrc* gpBlizNoCelFile;                                                                        // 0x007796F8
 
 D2CelFileStrc* gpTrademarkCelFile;                                                                        // 0x007796FC
@@ -602,87 +584,23 @@ D2WinControlStrc* gpControl_007795AC; // 0x007795AC
 
 int gbFlag_00779984; // 0x00779984
 
-D2CelFileStrc* gapAssassinCelFiles;                                                                        // 0x007797E0
+D2CelFileStrc* gapAssassinCelFiles[5];                                                                        // 0x007797E0
 
-D2CelFileStrc* gpAsNu2CelFile; // 0x007797E4
+D2CelFileStrc* gapDruidCelFiles[5];                                                                        // 0x007797F4
 
-D2CelFileStrc* gpAsFwCelFile; // 0x007797E8
+D2CelFileStrc* gapAmazonCelFiles[5];                                                                        // 0x00779808
 
-D2CelFileStrc* gpAsNu3CelFile; // 0x007797EC
+D2CelFileStrc* gapNecromancerCelFiles[5];                                                                        // 0x0077981C
 
-D2CelFileStrc* gpAsBwCelFile; // 0x007797F0
+D2CelFileStrc* gapBarbarianCelFiles[5];                                                                        // 0x00779830
 
-D2CelFileStrc* gapDruidCelFiles;                                                                        // 0x007797F4
+D2CelFileStrc* gapSorceressCelFiles[5];                                                                        // 0x00779844
 
-D2CelFileStrc* gpDzNu2CelFile; // 0x007797F8
+D2CelFileStrc* gapPaladinCelFiles[5];                                                                        // 0x00779858
 
-D2CelFileStrc* gpDzFwCelFile; // 0x007797FC
+D2CelFileStrc* gapNecromancerSCelFiles[3];                                                                        // 0x00779888
 
-D2CelFileStrc* gpDzNu3CelFile; // 0x00779800
-
-D2CelFileStrc* gpDzBwCelFile; // 0x00779804
-
-D2CelFileStrc* gapAmazonCelFiles;                                                                        // 0x00779808
-
-D2CelFileStrc* gpAmNu2CelFile; // 0x0077980C
-
-D2CelFileStrc* gpAmFwCelFile; // 0x00779810
-
-D2CelFileStrc* gpAmNu3CelFile; // 0x00779814
-
-D2CelFileStrc* gpAmBwCelFile; // 0x00779818
-
-D2CelFileStrc* gapNecromancerCelFiles;                                                                        // 0x0077981C
-
-D2CelFileStrc* gpNeNu2CelFile; // 0x00779820
-
-D2CelFileStrc* gpNeFwCelFile; // 0x00779824
-
-D2CelFileStrc* gpNeNu3CelFile; // 0x00779828
-
-D2CelFileStrc* gpNeBwCelFile; // 0x0077982C
-
-D2CelFileStrc* gapBarbarianCelFiles;                                                                        // 0x00779830
-
-D2CelFileStrc* gpBaNu2CelFile; // 0x00779834
-
-D2CelFileStrc* gpBaFwCelFile; // 0x00779838
-
-D2CelFileStrc* gpBaNu3CelFile; // 0x0077983C
-
-D2CelFileStrc* gpBaBwCelFile; // 0x00779840
-
-D2CelFileStrc* gapSorceressCelFiles;                                                                        // 0x00779844
-
-D2CelFileStrc* gpSoNu2CelFile; // 0x00779848
-
-D2CelFileStrc* gpSoFwCelFile; // 0x0077984C
-
-D2CelFileStrc* gpSoNu3CelFile; // 0x00779850
-
-D2CelFileStrc* gpSoBwCelFile; // 0x00779854
-
-D2CelFileStrc* gapPaladinCelFiles;                                                                        // 0x00779858
-
-D2CelFileStrc* gpPaNu2CelFile; // 0x0077985C
-
-D2CelFileStrc* gpPaFwCelFile; // 0x00779860
-
-D2CelFileStrc* gpPaNu3CelFile; // 0x00779864
-
-D2CelFileStrc* gpPaBwCelFile; // 0x00779868
-
-D2CelFileStrc* gapNecromancerSCelFiles;                                                                        // 0x00779888
-
-D2CelFileStrc* gpNeNu3SCelFile; // 0x0077988C
-
-D2CelFileStrc* gpNeBwSCelFile; // 0x00779890
-
-D2CelFileStrc* gapSorceressSCelFiles;                                                                        // 0x0077989C
-
-D2CelFileStrc* gpSoNu3SCelFile; // 0x007798A0
-
-D2CelFileStrc* gpSoBwSCelFile; // 0x007798A4
+D2CelFileStrc* gapSorceressSCelFiles[3];                                                                        // 0x0077989C
 
 struct D2ConfigStrc;
 
@@ -1448,27 +1366,27 @@ void __cdecl MAINMENUS_FreeFrontEndCells()
         ARCHIVE_FreeCellFile(gpTextBoxCelFile);
         ARCHIVE_FreeCellFile(gpClickBoxCelFile);
         for (int i = 0; i < 5; ++i)
-            ARCHIVE_FreeCellFile(gapCellFiles_00779808[i]);
+            ARCHIVE_FreeCellFile(gapAmazonCelFiles[i]);
         for (int i = 0; i < 5; ++i)
-            ARCHIVE_FreeCellFile(gapCellFiles_0077981C[i]);
+            ARCHIVE_FreeCellFile(gapNecromancerCelFiles[i]);
         for (int i = 0; i < 5; ++i)
-            ARCHIVE_FreeCellFile(gapCellFiles_00779830[i]);
+            ARCHIVE_FreeCellFile(gapBarbarianCelFiles[i]);
         for (int i = 0; i < 5; ++i)
-            ARCHIVE_FreeCellFile(gapCellFiles_00779844[i]);
+            ARCHIVE_FreeCellFile(gapSorceressCelFiles[i]);
         for (int i = 0; i < 5; ++i)
-            ARCHIVE_FreeCellFile(gapCellFiles_00779858[i]);
+            ARCHIVE_FreeCellFile(gapPaladinCelFiles[i]);
         for (int i = 0; i < 3; ++i)
-            ARCHIVE_FreeCellFile(gapCellFiles_0077989C[i]);
+            ARCHIVE_FreeCellFile(gapSorceressSCelFiles[i]);
         for (int i = 0; i < 3; ++i)
-            ARCHIVE_FreeCellFile(gapCellFiles_00779888[i]);
+            ARCHIVE_FreeCellFile(gapNecromancerSCelFiles[i]);
         ARCHIVE_FreeCellFile(gpBaFwSCelFile);
         ARCHIVE_FreeCellFile(gpPaFwSCelFile);
         if (FOG_IsExpansion())
         {
             for (int i = 0; i < 5; ++i)
-                ARCHIVE_FreeCellFile(gapCellFiles_007797E0[i]);
+                ARCHIVE_FreeCellFile(gapAssassinCelFiles[i]);
             for (int i = 0; i < 5; ++i)
-                ARCHIVE_FreeCellFile(gapCellFiles_007797F4[i]);
+                ARCHIVE_FreeCellFile(gapDruidCelFiles[i]);
             ARCHIVE_FreeCellFile(gpJoinGameClickBoxGreyCelFile);
         }
     }
@@ -3543,88 +3461,88 @@ void __cdecl MAINMENUS_LoadCharCreateCells()
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\joingameclickboxgrey", gszDataGlobal);
         gpJoinGameClickBoxGreyCelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asnu1", gszDataGlobal);
-        gapAssassinCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+        gapAssassinCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asnu2", gszDataGlobal);
-        gpAsNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+        gapAssassinCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asfw", gszDataGlobal);
-        gpAsFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+        gapAssassinCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asnu3", gszDataGlobal);
-        gpAsNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+        gapAssassinCelFiles[3] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asbw", gszDataGlobal);
-        gpAsBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+        gapAssassinCelFiles[4] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dznu1", gszDataGlobal);
-        gapDruidCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+        gapDruidCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dznu2", gszDataGlobal);
-        gpDzNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+        gapDruidCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dzfw", gszDataGlobal);
-        gpDzFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+        gapDruidCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dznu3", gszDataGlobal);
-        gpDzNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+        gapDruidCelFiles[3] = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dzbw", gszDataGlobal);
-        gpDzBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+        gapDruidCelFiles[4] = ARCHIVE_LoadCellFile(szPath, 0);
     }
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\amnu1", gszDataGlobal);
-    gapAmazonCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+    gapAmazonCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\amnu2", gszDataGlobal);
-    gpAmNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapAmazonCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\amfw", gszDataGlobal);
-    gpAmFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapAmazonCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\amnu3", gszDataGlobal);
-    gpAmNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapAmazonCelFiles[3] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\ambw", gszDataGlobal);
-    gpAmBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapAmazonCelFiles[4] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nenu1", gszDataGlobal);
-    gapNecromancerCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+    gapNecromancerCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nenu2", gszDataGlobal);
-    gpNeNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapNecromancerCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nefw", gszDataGlobal);
-    gpNeFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapNecromancerCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nenu3", gszDataGlobal);
-    gpNeNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapNecromancerCelFiles[3] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nebw", gszDataGlobal);
-    gpNeBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapNecromancerCelFiles[4] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\banu1", gszDataGlobal);
-    gapBarbarianCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+    gapBarbarianCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\banu2", gszDataGlobal);
-    gpBaNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapBarbarianCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\bafw", gszDataGlobal);
-    gpBaFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapBarbarianCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\banu3", gszDataGlobal);
-    gpBaNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapBarbarianCelFiles[3] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\babw", gszDataGlobal);
-    gpBaBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapBarbarianCelFiles[4] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sonu1", gszDataGlobal);
-    gapSorceressCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+    gapSorceressCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sonu2", gszDataGlobal);
-    gpSoNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapSorceressCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sofw", gszDataGlobal);
-    gpSoFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapSorceressCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sonu3", gszDataGlobal);
-    gpSoNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapSorceressCelFiles[3] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sobw", gszDataGlobal);
-    gpSoBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapSorceressCelFiles[4] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\panu1", gszDataGlobal);
-    gapPaladinCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+    gapPaladinCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\panu2", gszDataGlobal);
-    gpPaNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapPaladinCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\pafw", gszDataGlobal);
-    gpPaFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapPaladinCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\panu3", gszDataGlobal);
-    gpPaNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapPaladinCelFiles[3] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\pabw", gszDataGlobal);
-    gpPaBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapPaladinCelFiles[4] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sofws", gszDataGlobal);
-    gapSorceressSCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+    gapSorceressSCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sonu3s", gszDataGlobal);
-    gpSoNu3SCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapSorceressSCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sobws", gszDataGlobal);
-    gpSoBwSCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapSorceressSCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nefws", gszDataGlobal);
-    gapNecromancerSCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
+    gapNecromancerSCelFiles[0] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nenu3s", gszDataGlobal);
-    gpNeNu3SCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapNecromancerSCelFiles[1] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nebws", gszDataGlobal);
-    gpNeBwSCelFile = ARCHIVE_LoadCellFile(szPath, 0);
+    gapNecromancerSCelFiles[2] = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\bafws", gszDataGlobal);
     gpBaFwSCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\pafws", gszDataGlobal);
