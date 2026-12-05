@@ -26739,7 +26739,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26775,7 +26775,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26811,7 +26811,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26847,7 +26847,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26883,7 +26883,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26927,7 +26927,7 @@
      32,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ]

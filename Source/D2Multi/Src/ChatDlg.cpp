@@ -359,7 +359,7 @@ void __cdecl CHATDLG_UpdateNameListText(); // 0x0043F730
 
 D2WinControlStrc* gpControlMain; // 0x0077BC4C
 
-int gpWaitText; // 0x0077BD9C
+D2WinControlStrc* gpWaitText; // 0x0077BD9C
 
 D2LaunchCallback gpfnLaunchCallback; // 0x0077BDA4
 
@@ -601,7 +601,6 @@ int __fastcall D2WIN_Shutdown(); // 0x004FA550
 
 extern D2WinControlInitStrc gtWaitInit; // 0x0070D3C0
 
-extern D2WinControlStrc* gpWaitText_0077BD9C; // 0x0077BD9C
 
 static int gdwGlobal_0077BBF8; // 0x0077BBF8
 
@@ -2698,7 +2697,7 @@ void __cdecl CHATDLG_ResetLaunchState()
 // build: symbol ?CHATDLG_DestroyProfileControls@* 0x00443E10
     CHATDLG_DestroyProfileControls();
     gbSelectActive = 0;
-    CONTROL_Destroy(&gpWaitText_0077BD9C);
+    CONTROL_Destroy(&gpWaitText);
     CONTROL_Destroy(&gpControl_0077BD90);
     if (gfGameListControlsCreated == 1)
         CHATDLG_DestroyGameListControls();
@@ -2794,8 +2793,8 @@ int __fastcall CHATDLG_ShowWait(const Unicode* pText, D2LaunchCallback pfnDone)
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CREATESCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_JOINSCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_C]), 0);
-    gpWaitText_0077BD9C = CONTROL_Create(&gtWaitInit);
-    TEXTBOX_AddText(gpWaitText_0077BD9C, pText);
+    gpWaitText = CONTROL_Create(&gtWaitInit);
+    TEXTBOX_AddText(gpWaitText, pText);
     gpfnLaunchCallback = pfnDone;
     return 1;
 }
@@ -6056,7 +6055,7 @@ int __stdcall CHATDLG_RequestCharLogon(const char* szName); // 0x00449E10
 
 extern "C" void __cdecl CHATDLG_ListClick(); // 0x00441320
 extern "C" { char gData_0077BD84[8]; } // 0x0077BD84
-extern "C" void __cdecl sub_004456D0(); // 0x004456D0
+int __stdcall CHATDLG_SubmitCreateGame(int nArg); // 0x004456D0
 
 #pragma pack(push, 1)
 struct d2data_0070CE00_t
@@ -6591,17 +6590,17 @@ D2WinControlInitStrc gtLevelDiffLabelInit = { 4, 632, 342, 300, 12, 0, 0, 0, 0, 
 
 D2WinControlInitStrc gtControlInit_0070DBA0 = { 4, 705, 342, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DBA0
 
-D2WinControlInitStrc gtCreateNameInit = { 1, 432, 162, 158, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DBD0
+D2WinControlInitStrc gtCreateNameInit = { 1, 432, 162, 158, 20, 0, 0, 0, 0, (int)&CHATDLG_SubmitCreateGame, (int)&gData_0070CD84 }; // 0x0070DBD0
 
-D2WinControlInitStrc gtCreatePasswordInit = { 1, 432, 217, 158, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84, 1 }; // 0x0070DC00
+D2WinControlInitStrc gtCreatePasswordInit = { 1, 432, 217, 158, 20, 0, 0, 0, 0, (int)&CHATDLG_SubmitCreateGame, (int)&gData_0070CD84, 1 }; // 0x0070DC00
 
-D2WinControlInitStrc gtCreateDescInit = { 1, 432, 268, 333, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC30
+D2WinControlInitStrc gtCreateDescInit = { 1, 432, 268, 333, 20, 0, 0, 0, 0, (int)&CHATDLG_SubmitCreateGame, (int)&gData_0070CD84 }; // 0x0070DC30
 
-D2WinControlInitStrc gtMaxPlayersEditInit = { 1, 657, 308, 27, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC60
+D2WinControlInitStrc gtMaxPlayersEditInit = { 1, 657, 308, 27, 20, 0, 0, 0, 0, (int)&CHATDLG_SubmitCreateGame, (int)&gData_0070CD84 }; // 0x0070DC60
 
-D2WinControlInitStrc gtLevelDiffEditInit = { 1, 657, 342, 27, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC90
+D2WinControlInitStrc gtLevelDiffEditInit = { 1, 657, 342, 27, 20, 0, 0, 0, 0, (int)&CHATDLG_SubmitCreateGame, (int)&gData_0070CD84 }; // 0x0070DC90
 
-D2WinControlInitStrc gtCreateButtonInit = { 6, 594, 433, 172, 32, 13, 5150, &gpGameButtonBlankCelFile, (int)&sub_004456D0 }; // 0x0070DCC0
+D2WinControlInitStrc gtCreateButtonInit = { 6, 594, 433, 172, 32, 13, 5150, &gpGameButtonBlankCelFile, (int)&CHATDLG_SubmitCreateGame }; // 0x0070DCC0
 
 D2WinControlInitStrc gtLevelDiffCheckInit = { 6, 431, 341, 15, 16, 0, 0, &gpJoinGameClickBoxCelFile, (int)&CHATDLG_OnLevelRestrictToggle, 0, 0, 2 }; // 0x0070DCF0
 

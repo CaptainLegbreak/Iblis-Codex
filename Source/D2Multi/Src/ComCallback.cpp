@@ -180,7 +180,6 @@ void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone
 
 void __cdecl COMCALLBACK_ClearSelectedUser(); // 0x00448050
 
-extern D2WinEditBoxStrc* gpChatEditBox_0077BD94; // 0x0077BD94
 
 extern D2LaunchFuncsStrc* gpLaunchFuncs; // 0x0077B09C
 
@@ -937,7 +936,7 @@ int __stdcall CHARSEL_SendChatLine(int nArg)
 int __stdcall COMCALLBACK_SendChatLine(int nUnused)
 {
     char szText[0x100];
-    const Unicode* wszText = D2Win_10077_EDITBOX_GetText(gpChatEditBox_0077BD94);
+    const Unicode* wszText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     if (!wszText || !UNICODE_StrLen(wszText))
     {
         return 1;
@@ -960,7 +959,7 @@ int __stdcall COMCALLBACK_SendEmoteLine(int nUnused)
 {
     char szText[0x12C];
     char szLine[0x12C];
-    const Unicode* wszText = D2Win_10077_EDITBOX_GetText(gpChatEditBox_0077BD94);
+    const Unicode* wszText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     if (wszText && UNICODE_StrLen(wszText))
     {
         UNICODE_ToAscii(szText, wszText, sizeof(szText));
@@ -993,7 +992,7 @@ int __stdcall COMCALLBACK_SendAwayCommand(int nUnused)
             return 0;
         }
         gpLaunchFuncs->pfnChatCommand(szText);
-        EDITBOX_SetText(gpChatEditBox_0077BD94, 0);
+        EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0);
     }
     return 1;
 }
@@ -2354,7 +2353,7 @@ int __stdcall COMCALLBACK_SquelchSelectedUser(int nUnused)
     }
 
     gpLaunchFuncs->pfnChatCommand(szText);
-    EDITBOX_SetText(gpChatEditBox_0077BD94, 0);
+    EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0);
     pName = const_cast<char*>(SStrChr(szName, '*'));
     if (!pName || !*++pName)
     {
@@ -2399,7 +2398,7 @@ int __stdcall COMCALLBACK_UnsquelchSelectedUser(int nUnused)
     }
 
     gpLaunchFuncs->pfnChatCommand(szText);
-    EDITBOX_SetText(gpChatEditBox_0077BD94, 0);
+    EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0);
     sub_00611560_GetSquelchList()->Unsquelch(szName);
     return 1;
 }
@@ -2756,7 +2755,7 @@ int __stdcall CHATDLG_ShowStandardLadder(int nArg); // 0x00440C10
 int __stdcall CHATDLG_ShowExpansionLadder(int nArg); // 0x00440C40
 int __stdcall CHATDLG_ShowExpansionHardcoreLadder(int nArg); // 0x00440C70
 int __stdcall CHATDLG_OpenLadderScreen(int nArg); // 0x00442350
-extern "C" void __cdecl sub_004456D0(); // 0x004456D0
+int __stdcall CHATDLG_SubmitCreateGame(int nArg); // 0x004456D0
 int __stdcall CHATDLG_IncrementMaxPlayers(int nArg); // 0x004433C0
 int __stdcall CHATDLG_DecrementMaxPlayers(int nArg); // 0x00443420
 int __stdcall CHATDLG_IncrementLevelRange(int nArg); // 0x00443480
