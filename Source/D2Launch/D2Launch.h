@@ -156,7 +156,6 @@ int __fastcall MAINMENUS_ConnectToRealm(const char* szName, int bFlag); // 0x004
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall TEXTBOX_GetCurrentLine(D2WinTextBoxStrc* ptTextData); // 0x004FB950
-int __fastcall sub_004FC620_GetValue(D2WinControlStrc* pControl); // 0x004FC620
 int __fastcall D2Win_10192(D2WinTextBoxStrc* ptTextData); // 0x004FC620
 int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControlList, int bDimBehind); // 0x004FA470
 int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int dwFlags, void** phFile); // 0x004192F0
@@ -193,15 +192,11 @@ void __fastcall AUTOMAP_InitCharSaveHeader(const char* szName, unsigned char nCl
 int __fastcall CHATDLG_WriteSaveHeader(const char* szName); // 0x0043C6B0
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
-void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl); // 0x004FB6A0
 int __fastcall TEXTBOX_ClearLines(D2WinTextBoxStrc* ptTextData); // 0x004FB6A0
-void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
 int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
 void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
-void __fastcall sub_004FD830(D2WinControlStrc* pControl); // 0x004FD830
 void __fastcall TIMER_DisableSpaceKey(D2WinTimerStrc* ptTimerData); // 0x004FD830
-void __fastcall sub_004FDA50(D2WinControlStrc* pControl); // 0x004FDA50
 void __fastcall TIMER_SetRepeating(D2WinTimerStrc* ptTimerData); // 0x004FDA50
 void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
 void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
