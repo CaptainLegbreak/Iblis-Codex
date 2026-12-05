@@ -2733,7 +2733,7 @@ int __stdcall CHATDLG_ReleaseAndRecreate(int nArg)
 // build: symbol ??_H@YGXPAXIHP6EPAX0@Z@Z 0x00403040
 
 // 0x0043F9B0
-int __stdcall CHATDLG_ChatEditKeyCallback(void* pArg, int nCursor, const char* pKey)
+int __stdcall CHATDLG_ChatEditKeyCallback(D2WinControlStrc* pControl, int nCursor, const char* pKey)
 {
     if (*pKey == 0x0E)
     {
@@ -2840,7 +2840,7 @@ void __cdecl CHATDLG_CreateChatScreen()
     CONTROL_SetEnabled(gapChatDlgControls[CHATINIT_CONTROL_7], 1);
 
     gpChatEdit = CONTROL_Create(&gtChatEditInit);
-    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChatEdit), sub_0043F9B0_EditKey);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChatEdit), CHATDLG_ChatEditKeyCallback);
     EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpChatEdit), CHATDLG_OnChatEditEnter);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0xC8);
@@ -4016,7 +4016,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     if (gpCharInfo->szRealm0x361[0])
     {
         gpChatEdit = CONTROL_Create(&gtChatEditInit);
-        EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChatEdit), sub_0043F9B0_EditKey);
+        EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChatEdit), CHATDLG_ChatEditKeyCallback);
         EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpChatEdit), CHATDLG_OnChatEditEnter);
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
         EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 200);
