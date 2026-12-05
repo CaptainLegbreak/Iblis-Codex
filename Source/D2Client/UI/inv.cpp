@@ -982,7 +982,7 @@ int __cdecl UI_GetPanelSlideMode(); // 0x0045AE90
 
 void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
 
-int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS*); // 0x00498DC0
+int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
 
 void __cdecl INV_ResetEquipSounds(); // 0x0048A730
 

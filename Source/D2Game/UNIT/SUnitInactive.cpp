@@ -1541,4 +1541,3 @@ void __fastcall SUNITINACTIVE_CompressUnitIfNeeded(D2GameStrc* pGame, D2UnitStrc
     }
 }
 
-#include "gen/data/Source/D2Game/UNIT/SUnitInactive.inc"

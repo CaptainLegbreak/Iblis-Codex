@@ -5772,21 +5772,21 @@ int __stdcall MAINMENUS_ShowInfoScreen(int); // 0x00437710
 int __stdcall MAINMENUS_OnPasswordScreen(int); // 0x00437720
 int __stdcall MAINMENUS_ChangePassword(int); // 0x00437730
 int __stdcall CHARSEL_SubmitPasswordReset(int); // 0x004378D0
-int __stdcall CHARSEL_OnNormalDifficulty(SMSGHANDLER_PARAMS*); // 0x00439B80
-int __stdcall CHARSEL_OnNightmareDifficulty(SMSGHANDLER_PARAMS*); // 0x00439BA0
-int __stdcall CHARSEL_OnHellDifficulty(SMSGHANDLER_PARAMS*); // 0x00439BC0
-int __stdcall CHARSEL_CreateExpansionControls(SMSGHANDLER_PARAMS*); // 0x00439BE0
-int __stdcall CHARSEL_DestroyIfExpansion(SMSGHANDLER_PARAMS*); // 0x00439CA0
-int __stdcall CHARSEL_OnClosePopup(SMSGHANDLER_PARAMS*); // 0x00439D40
-int __stdcall sub_00439D50_CreateControls(SMSGHANDLER_PARAMS*); // 0x00439D50
-int __stdcall CHARSEL_ScrollUp(SMSGHANDLER_PARAMS*); // 0x00439D60
-int __stdcall CHARSEL_ScrollDown(SMSGHANDLER_PARAMS*); // 0x00439DA0
-int __stdcall CHARSEL_OnScroll(SMSGHANDLER_PARAMS*); // 0x00439DF0
-int __stdcall CHARSEL_OnListKeyDown(SMSGHANDLER_PARAMS*); // 0x0043A0D0
+int __stdcall CHARSEL_OnNormalDifficulty(SMSGHANDLER_PARAMS* pMsg); // 0x00439B80
+int __stdcall CHARSEL_OnNightmareDifficulty(SMSGHANDLER_PARAMS* pMsg); // 0x00439BA0
+int __stdcall CHARSEL_OnHellDifficulty(SMSGHANDLER_PARAMS* pMsg); // 0x00439BC0
+int __stdcall CHARSEL_CreateExpansionControls(SMSGHANDLER_PARAMS* pMsg); // 0x00439BE0
+int __stdcall CHARSEL_DestroyIfExpansion(SMSGHANDLER_PARAMS* pMsg); // 0x00439CA0
+int __stdcall CHARSEL_OnClosePopup(SMSGHANDLER_PARAMS* pMsg); // 0x00439D40
+int __stdcall sub_00439D50_CreateControls(SMSGHANDLER_PARAMS* pMsg); // 0x00439D50
+int __stdcall CHARSEL_ScrollUp(SMSGHANDLER_PARAMS* pMsg); // 0x00439D60
+int __stdcall CHARSEL_ScrollDown(SMSGHANDLER_PARAMS* pMsg); // 0x00439DA0
+int __stdcall CHARSEL_OnScroll(SMSGHANDLER_PARAMS* pMsg); // 0x00439DF0
+int __stdcall CHARSEL_OnListKeyDown(SMSGHANDLER_PARAMS* pMsg); // 0x0043A0D0
 int __stdcall CHARSEL_CopyName(int); // 0x0043A9A0
-int __stdcall CHARSEL_OnListClick(SMSGHANDLER_PARAMS*); // 0x0043A9D0
+int __stdcall CHARSEL_OnListClick(SMSGHANDLER_PARAMS* pMsg); // 0x0043A9D0
 int __stdcall CHARSEL_PollConnect(int); // 0x0043AC00
-int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS*); // 0x0043B490
+int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS* pMsg); // 0x0043B490
 int __stdcall CHARSEL_OnCharSelect(int); // 0x0043B520
 int __stdcall CHARSEL_JoinSelected(int); // 0x0043B6B0
 int __stdcall CHARSEL_OnCharSelectOk(int); // 0x00439840

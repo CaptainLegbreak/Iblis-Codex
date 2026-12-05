@@ -1851,9 +1851,9 @@ extern "C" void __cdecl TEXT_EatMsg(); // 0x0049DA10
 extern "C" void __cdecl TEXT_KeyUpMsg(); // 0x004A1770
 extern "C" void __cdecl TEXT_HotkeyMsg(); // 0x004A1870
 extern "C" void __cdecl TEXT_KeyDownMsg(); // 0x004A18C0
-void __stdcall TEXT_WheelCaptureMsg(SMSGHANDLER_PARAMS*); // 0x004A6310
-void __stdcall TEXT_ButtonCaptureMsg(SMSGHANDLER_PARAMS*); // 0x004A6350
-void __stdcall TEXT_WheelMsgHandler(SMSGHANDLER_PARAMS*); // 0x004A63B0
+void __stdcall TEXT_WheelCaptureMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A6310
+void __stdcall TEXT_ButtonCaptureMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A6350
+void __stdcall TEXT_WheelMsgHandler(SMSGHANDLER_PARAMS* pMsg); // 0x004A63B0
 
 #pragma pack(push, 1)
 struct d2data_007246D8_t

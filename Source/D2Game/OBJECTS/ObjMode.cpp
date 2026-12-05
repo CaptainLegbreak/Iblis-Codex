@@ -3949,7 +3949,7 @@ int __fastcall OBJECTS_OperateFunction39_HoradricCubeChest(D2ObjOperateFnStrc*, 
 int __fastcall OBJECTS_OperateFunction40_HoradricScrollChest(D2ObjOperateFnStrc*, int); // 0x00599C10
 int __fastcall OBJECTS_OperateFunction42_SanctuaryTome(D2ObjOperateFnStrc*, int); // 0x0059B970
 int __fastcall OBJECTS_OperateFunction44_SewerStairs(D2ObjOperateFnStrc*, int); // 0x005B84E0
-int __fastcall OBJECTS_OperateFunction52_DiabloSeal(D2ObjOperateFnStrc*); // 0x005B5630
+int __fastcall OBJECTS_OperateFunction52_DiabloSeal(D2ObjOperateFnStrc* pOp); // 0x005B5630
 int __fastcall OBJECTS_OperateFunction53_CompellingOrb(D2ObjOperateFnStrc*, int); // 0x005BB980
 int __fastcall OBJECTS_OperateFunction54_DiabloSeal(D2ObjOperateFnStrc*, int); // 0x005B6B70
 int __fastcall OBJECTS_OperateFunction55_DiabloSeal(D2ObjOperateFnStrc*, int); // 0x005B6BC0
@@ -3973,9 +3973,9 @@ int __fastcall OBJECTS_OperateFunction64_AncientStatue(D2ObjOperateFnStrc*, int)
 int __fastcall OBJECTS_OperateFunction09_Monolith(D2ObjOperateFnStrc*, int); // 0x00593710
 extern "C" void __cdecl sub_00593AF0(); // 0x00593AF0
 int __fastcall OBJECTS_OperateFunction41_StaffOfKingsChest(D2ObjOperateFnStrc*, int); // 0x00599CF0
-int __fastcall OBJECTS_OperateFunction49_HellForge(D2ObjOperateFnStrc*); // 0x005B5C10
+int __fastcall OBJECTS_OperateFunction49_HellForge(D2ObjOperateFnStrc* pOp); // 0x005B5C10
 extern "C" void __cdecl sub_005B8530(); // 0x005B8530
-int __fastcall OBJECTS_OperateFunction31_GidbinnDecoy(D2ObjOperateFnStrc*); // 0x005B9B40
+int __fastcall OBJECTS_OperateFunction31_GidbinnDecoy(D2ObjOperateFnStrc* pOp); // 0x005B9B40
 extern "C" void __cdecl OBJMODE_ObjectTimer_Light(); // 0x00581250
 extern "C" void __cdecl OBJMODE_OpenLinkPortal(); // 0x00581410
 

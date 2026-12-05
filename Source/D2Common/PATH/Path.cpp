@@ -2060,10 +2060,10 @@ void __fastcall D2COMMON_10916_Return()
 {
 }
 
-int __fastcall PATH_AStar_ComputePath(D2PathInfoStrc*); // 0x0067B850
-int __fastcall PATH_BackupTurn_Compute(D2PathInfoStrc*); // 0x00679E60
-int __fastcall PATH_Knockback_Client(D2PathInfoStrc*); // 0x00679FD0
-int __fastcall PATH_Straight_Compute(D2PathInfoStrc*); // 0x00679ED0
+int __fastcall PATH_AStar_ComputePath(D2PathInfoStrc* pPathInfo); // 0x0067B850
+int __fastcall PATH_BackupTurn_Compute(D2PathInfoStrc* pPathInfo); // 0x00679E60
+int __fastcall PATH_Knockback_Client(D2PathInfoStrc* pPathInfo); // 0x00679FD0
+int __fastcall PATH_Straight_Compute(D2PathInfoStrc* pPathInfo); // 0x00679ED0
 int __fastcall PATH_Toward(D2PathInfoStrc* pPathInfo); // 0x00679C80
 int __fastcall PATH_RestartToward(D2PathInfoStrc* pPathInfo); // 0x00679E50
 int __fastcall PATH_Leap(D2PathInfoStrc* pPathInfo); // 0x00679F70
