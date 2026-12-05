@@ -284,7 +284,7 @@ extern "C" void* __fastcall UNITSND_GetLinkFirst(D2OwnerStrc_004CA990* pOwner)
 }
 
 
-void __cdecl sub_00650EA0_Nop(); // 0x00650EA0
+void __cdecl SEED_Return(); // 0x00650EA0
 
 
 // 0x00515110

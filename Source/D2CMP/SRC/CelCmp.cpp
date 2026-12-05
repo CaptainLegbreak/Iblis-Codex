@@ -2773,7 +2773,7 @@ void __stdcall sub_0066A210(int nUnused1, int nUnused2)
 }
 
 // 0x0066A220
-void __stdcall sub_0066A220(int nUnused1, int nUnused2)
+void __stdcall D2COMMON_11077_Return(int nUnused1, int nUnused2)
 {
 }
 

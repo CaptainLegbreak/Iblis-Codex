@@ -52,7 +52,7 @@ void __stdcall SBigMul(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigSt
 int __stdcall SBigIsPrime(D2StormBigStrc* pBig); // 0x004255C0
 int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType); // 0x004269C0
 void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0
-void __cdecl sub_00650EA0_Nop(); // 0x00650EA0
+void __cdecl SEED_Return(); // 0x00650EA0
 int __stdcall SCmdRegisterArgList(const D2SCmdArgStrc* pArgs, unsigned int nCount); // 0x006C4E50
 int __stdcall SUniConvertUTF16to8(char* pDest, unsigned int nDestSize, const unsigned short* pSrc, unsigned int nSrcLength, unsigned int* pDestWritten, unsigned int* pSrcRead); // 0x006C7130
 int __stdcall SUniConvertUTF8to16(unsigned short* pDst, unsigned int nDstMax, const unsigned char* pSrc, unsigned int nSrcMax, unsigned int* pnDstWritten, unsigned int* pnSrcRead); // 0x006C7410

@@ -113,7 +113,7 @@ char* __fastcall DRLGPRESET_GetLinkRawNext(D2StormLinkStrc* pLink)
     return pLink->m_next;
 }
 // 0x00650EA0
-void __cdecl sub_00650EA0_Nop()
+void __cdecl SEED_Return()
 {
 }
 

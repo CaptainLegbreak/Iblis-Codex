@@ -59547,7 +59547,7 @@
     {
      "va": "0x0066A220",
      "length": 3,
-     "name": "sub_0066A220"
+     "name": "D2COMMON_11077_Return"
     },
     {
      "va": "0x0066A230",
@@ -69192,7 +69192,7 @@
     {
      "va": "0x00650EA0",
      "length": 1,
-     "name": "?sub_00650EA0_Nop@@YAXXZ"
+     "name": "?SEED_Return@@YAXXZ"
     }
    ]
   },
