@@ -1894,16 +1894,15 @@
    "sourced": 4
   },
   "Source/D2Common/DATATBLS/LvlTbls.cpp": {
-   "bytes": 4,
-   "definitions": 1,
+   "bytes": 1016,
+   "definitions": 29,
    "externs": [
     "extern \"C\" char gData_0096C8C8[]; // 0x0096C8C8"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/DATATBLS/LvlTbls.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 28
+   "state": "included"
   },
   "Source/D2Common/UNITS/Units.cpp": {
    "bytes": 0,
@@ -2499,8 +2498,8 @@
    "sourced": 0
   },
   "Source/D2Client/Unknown_0047CC90.cpp": {
-   "bytes": 38080,
-   "definitions": 4,
+   "bytes": 60496,
+   "definitions": 22,
    "externs": [
     "extern \"C\" void __cdecl sub_0047CD80(); // 0x0047CD80",
     "extern \"C\" char gData_006D7280[]; // 0x006D7280",
@@ -2513,8 +2512,7 @@
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_0047CC90.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 18
+   "state": "included"
   },
   "Source/D2Client/Unknown_004A43E0.cpp": {
    "bytes": 108,
@@ -3766,8 +3764,7 @@
    "struct": null,
    "tail": "; // 0x006D9060",
    "type": "char",
-   "va": "0x006D9060",
-   "sourced": true
+   "va": "0x006D9060"
   },
   {
    "alias": false,
@@ -3798,8 +3795,7 @@
    "struct": null,
    "tail": "; // 0x006DCF44",
    "type": "char",
-   "va": "0x006DCF44",
-   "sourced": true
+   "va": "0x006DCF44"
   },
   {
    "alias": false,
@@ -3816,8 +3812,7 @@
    "size": 2,
    "struct": "#pragma pack(push, 1)\nstruct d2data_006E867A_t\n{\n    unsigned char b0[2];\n};\n#pragma pack(pop)",
    "tail": "; // 0x006E867A",
-   "va": "0x006E867A",
-   "sourced": true
+   "va": "0x006E867A"
   },
   {
    "alias": false,
@@ -3902,8 +3897,7 @@
    "struct": null,
    "tail": "; // 0x006E867C",
    "type": "char",
-   "va": "0x006E867C",
-   "sourced": true
+   "va": "0x006E867C"
   },
   {
    "alias": false,
@@ -39734,8 +39728,7 @@
    "size": 264,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00713058_t\n{\n    unsigned char b0[264];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00713058\n#pragma comment(linker, \"/alternatename:?gaEscMenuUIState@@3PAUD2EscMenuUIStateStrc@@A=_gData_00713058\")",
-   "va": "0x00713058",
-   "sourced": true
+   "va": "0x00713058"
   },
   {
    "alias": false,
@@ -40224,8 +40217,7 @@
    "size": 60,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00713008_t\n{\n    const void* p0;\n    const void* p1;\n    const void* p2;\n    const void* p3;\n    const void* p4;\n    const void* p5;\n    const void* p6;\n    const void* p7;\n    const void* p8;\n    const void* p9;\n    const void* p10;\n    const void* p11;\n    const void* p12;\n    const void* p13;\n    const void* p14;\n};\n#pragma pack(pop)",
    "tail": "; // 0x00713008",
-   "va": "0x00713008",
-   "sourced": true
+   "va": "0x00713008"
   },
   {
    "alias": false,
@@ -40353,8 +40345,7 @@
    "struct": null,
    "tail": "; // 0x00714210",
    "type": "D2OptionHeaderStrc",
-   "va": "0x00714210",
-   "sourced": true
+   "va": "0x00714210"
   },
   {
    "alias": false,
@@ -40430,8 +40421,7 @@
    "struct": null,
    "tail": "; // 0x00714224",
    "type": "D2OptionHeaderStrc",
-   "va": "0x00714224",
-   "sourced": true
+   "va": "0x00714224"
   },
   {
    "alias": false,
@@ -40905,8 +40895,7 @@
    "struct": null,
    "tail": "; // 0x00713044",
    "type": "D2OptionHeaderStrc",
-   "va": "0x00713044",
-   "sourced": true
+   "va": "0x00713044"
   },
   {
    "alias": false,
@@ -40923,8 +40912,7 @@
    "size": 16,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00713048_t\n{\n    unsigned char b0[16];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00713048",
-   "va": "0x00713048",
-   "sourced": true
+   "va": "0x00713048"
   },
   {
    "alias": false,
@@ -41146,8 +41134,7 @@
    "struct": null,
    "tail": "; // 0x00713220",
    "type": "D2OptionEntryStrc",
-   "va": "0x00713220",
-   "sourced": true
+   "va": "0x00713220"
   },
   {
    "alias": false,
@@ -41579,8 +41566,7 @@
    "struct": null,
    "tail": "; // 0x00718748",
    "type": "D2OptionHeaderStrc",
-   "va": "0x00718748",
-   "sourced": true
+   "va": "0x00718748"
   },
   {
    "alias": false,
@@ -41597,8 +41583,7 @@
    "size": 16,
    "struct": "#pragma pack(push, 1)\nstruct d2data_0071874C_t\n{\n    unsigned char b0[16];\n};\n#pragma pack(pop)",
    "tail": "; // 0x0071874C",
-   "va": "0x0071874C",
-   "sourced": true
+   "va": "0x0071874C"
   },
   {
    "alias": false,
@@ -41664,8 +41649,7 @@
    "struct": null,
    "tail": "; // 0x0071875C",
    "type": "D2OptionHeaderStrc",
-   "va": "0x0071875C",
-   "sourced": true
+   "va": "0x0071875C"
   },
   {
    "alias": false,
@@ -41682,8 +41666,7 @@
    "size": 16,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00718760_t\n{\n    unsigned char b0[16];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00718760",
-   "va": "0x00718760",
-   "sourced": true
+   "va": "0x00718760"
   },
   {
    "alias": false,
@@ -42369,8 +42352,7 @@
    "struct": null,
    "tail": "; // 0x0071D720",
    "type": "D2OptionHeaderStrc",
-   "va": "0x0071D720",
-   "sourced": true
+   "va": "0x0071D720"
   },
   {
    "alias": false,
@@ -42387,8 +42369,7 @@
    "size": 16,
    "struct": "#pragma pack(push, 1)\nstruct d2data_0071D724_t\n{\n    unsigned char b0[16];\n};\n#pragma pack(pop)",
    "tail": "; // 0x0071D724",
-   "va": "0x0071D724",
-   "sourced": true
+   "va": "0x0071D724"
   },
   {
    "alias": false,
@@ -42454,8 +42435,7 @@
    "struct": null,
    "tail": "; // 0x0071D734",
    "type": "D2OptionHeaderStrc",
-   "va": "0x0071D734",
-   "sourced": true
+   "va": "0x0071D734"
   },
   {
    "alias": false,
@@ -42472,8 +42452,7 @@
    "size": 16,
    "struct": "#pragma pack(push, 1)\nstruct d2data_0071D738_t\n{\n    unsigned char b0[16];\n};\n#pragma pack(pop)",
    "tail": "; // 0x0071D738",
-   "va": "0x0071D738",
-   "sourced": true
+   "va": "0x0071D738"
   },
   {
    "alias": false,
@@ -42783,8 +42762,7 @@
    "struct": null,
    "tail": "; // 0x0071D748",
    "type": "D2OptionEntryStrc",
-   "va": "0x0071D748",
-   "sourced": true
+   "va": "0x0071D748"
   },
   {
    "alias": false,
@@ -43110,8 +43088,7 @@
    "struct": null,
    "tail": "; // 0x0071F728",
    "type": "D2OptionEntryStrc",
-   "va": "0x0071F728",
-   "sourced": true
+   "va": "0x0071F728"
   },
   {
    "alias": false,
@@ -43192,8 +43169,7 @@
    "size": 192,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00713160_t\n{\n    unsigned char b0[192];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00713160",
-   "va": "0x00713160",
-   "sourced": true
+   "va": "0x00713160"
   },
   {
    "alias": false,
@@ -107166,8 +107142,7 @@
    "size": 576,
    "struct": "#pragma pack(push, 1)\nstruct d2data_006E7D50_t\n{\n    unsigned char b0[576];\n};\n#pragma pack(pop)",
    "tail": "; // 0x006E7D50\n#pragma comment(linker, \"/alternatename:?gszAutomapLevelNames@@3QAY0BA@$$CBDA=_gData_006E7D50\")",
-   "va": "0x006E7D50",
-   "sourced": true
+   "va": "0x006E7D50"
   },
   {
    "alias": false,
@@ -107184,8 +107159,7 @@
    "size": 160,
    "struct": "#pragma pack(push, 1)\nstruct d2data_006E7F90_t\n{\n    unsigned char b0[160];\n};\n#pragma pack(pop)",
    "tail": "; // 0x006E7F90\n#pragma comment(linker, \"/alternatename:?gszAutomapTileNames@@3QAY07$$CBDA=_gData_006E7F90\")",
-   "va": "0x006E7F90",
-   "sourced": true
+   "va": "0x006E7F90"
   },
   {
    "alias": false,
@@ -107250,8 +107224,7 @@
    "struct": null,
    "tail": "; // 0x006E88F8",
    "type": "char",
-   "va": "0x006E88F8",
-   "sourced": true
+   "va": "0x006E88F8"
   },
   {
    "alias": false,
@@ -107282,8 +107255,7 @@
    "struct": null,
    "tail": "; // 0x006E8900",
    "type": "char",
-   "va": "0x006E8900",
-   "sourced": true
+   "va": "0x006E8900"
   },
   {
    "alias": false,
@@ -107314,8 +107286,7 @@
    "struct": null,
    "tail": "; // 0x006E8908",
    "type": "char",
-   "va": "0x006E8908",
-   "sourced": true
+   "va": "0x006E8908"
   },
   {
    "alias": false,
@@ -107346,8 +107317,7 @@
    "struct": null,
    "tail": "; // 0x006E8910",
    "type": "char",
-   "va": "0x006E8910",
-   "sourced": true
+   "va": "0x006E8910"
   },
   {
    "alias": false,
@@ -107378,8 +107348,7 @@
    "struct": null,
    "tail": "; // 0x006E8918",
    "type": "char",
-   "va": "0x006E8918",
-   "sourced": true
+   "va": "0x006E8918"
   },
   {
    "alias": false,
@@ -107410,8 +107379,7 @@
    "struct": null,
    "tail": "; // 0x006E8920",
    "type": "char",
-   "va": "0x006E8920",
-   "sourced": true
+   "va": "0x006E8920"
   },
   {
    "alias": false,
@@ -107442,8 +107410,7 @@
    "struct": null,
    "tail": "; // 0x006E8928",
    "type": "char",
-   "va": "0x006E8928",
-   "sourced": true
+   "va": "0x006E8928"
   },
   {
    "alias": false,
@@ -107474,8 +107441,7 @@
    "struct": null,
    "tail": "; // 0x006E8930",
    "type": "char",
-   "va": "0x006E8930",
-   "sourced": true
+   "va": "0x006E8930"
   },
   {
    "alias": false,
@@ -107506,8 +107472,7 @@
    "struct": null,
    "tail": "; // 0x006E8938",
    "type": "char",
-   "va": "0x006E8938",
-   "sourced": true
+   "va": "0x006E8938"
   },
   {
    "alias": false,
@@ -107538,8 +107503,7 @@
    "struct": null,
    "tail": "; // 0x006E8940",
    "type": "char",
-   "va": "0x006E8940",
-   "sourced": true
+   "va": "0x006E8940"
   },
   {
    "alias": false,
@@ -107570,8 +107534,7 @@
    "struct": null,
    "tail": "; // 0x006E8948",
    "type": "char",
-   "va": "0x006E8948",
-   "sourced": true
+   "va": "0x006E8948"
   },
   {
    "alias": false,
@@ -107602,8 +107565,7 @@
    "struct": null,
    "tail": "; // 0x006E8950",
    "type": "char",
-   "va": "0x006E8950",
-   "sourced": true
+   "va": "0x006E8950"
   },
   {
    "alias": false,
@@ -107634,8 +107596,7 @@
    "struct": null,
    "tail": "; // 0x006E8958",
    "type": "char",
-   "va": "0x006E8958",
-   "sourced": true
+   "va": "0x006E8958"
   },
   {
    "alias": false,
@@ -107666,8 +107627,7 @@
    "struct": null,
    "tail": "; // 0x006E8960",
    "type": "char",
-   "va": "0x006E8960",
-   "sourced": true
+   "va": "0x006E8960"
   },
   {
    "alias": false,
@@ -107698,8 +107658,7 @@
    "struct": null,
    "tail": "; // 0x006E8968",
    "type": "char",
-   "va": "0x006E8968",
-   "sourced": true
+   "va": "0x006E8968"
   },
   {
    "alias": false,
@@ -107730,8 +107689,7 @@
    "struct": null,
    "tail": "; // 0x006E8970",
    "type": "char",
-   "va": "0x006E8970",
-   "sourced": true
+   "va": "0x006E8970"
   },
   {
    "alias": false,
@@ -107762,8 +107720,7 @@
    "struct": null,
    "tail": "; // 0x006E8978",
    "type": "char",
-   "va": "0x006E8978",
-   "sourced": true
+   "va": "0x006E8978"
   },
   {
    "alias": false,
@@ -107794,8 +107751,7 @@
    "struct": null,
    "tail": "; // 0x006E8984",
    "type": "char",
-   "va": "0x006E8984",
-   "sourced": true
+   "va": "0x006E8984"
   },
   {
    "alias": false,
@@ -107826,8 +107782,7 @@
    "struct": null,
    "tail": "; // 0x006E8990",
    "type": "char",
-   "va": "0x006E8990",
-   "sourced": true
+   "va": "0x006E8990"
   },
   {
    "alias": false,
@@ -107858,8 +107813,7 @@
    "struct": null,
    "tail": "; // 0x006E899C",
    "type": "char",
-   "va": "0x006E899C",
-   "sourced": true
+   "va": "0x006E899C"
   },
   {
    "alias": false,
@@ -107890,8 +107844,7 @@
    "struct": null,
    "tail": "; // 0x006E89A4",
    "type": "char",
-   "va": "0x006E89A4",
-   "sourced": true
+   "va": "0x006E89A4"
   },
   {
    "alias": false,
@@ -108029,8 +107982,7 @@
    "fwd": "extern \"C\" struct d2data_007444C8_t gData_007444C8; // 0x007444C8",
    "struct": "#pragma pack(push, 1)\nstruct d2data_007444C8_t\n{\n    const void* p0;\n    const void* p1;\n    const void* p2;\n    const void* p3;\n    const void* p4;\n    const void* p5;\n    const void* p6;\n    const void* p7;\n    const void* p8;\n    const void* p9;\n    const void* p10;\n    const void* p11;\n    const void* p12;\n    const void* p13;\n    const void* p14;\n};\n#pragma pack(pop)",
    "head": "extern \"C\" struct d2data_007444C8_t gData_007444C8 = ",
-   "tail": "; // 0x007444C8",
-   "sourced": true
+   "tail": "; // 0x007444C8"
   },
   {
    "alias": false,
