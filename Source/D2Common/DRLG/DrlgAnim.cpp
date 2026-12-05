@@ -301,4 +301,6 @@ void __fastcall DRLGANIM_TileToClientCoords(int* pX, int* pY)
     *pY += 0x28;
 }
 
-#include "gen/data/Source/D2Common/DRLG/DrlgAnim.inc"
+extern "C" const char gszDrlgAnimSourceFile[20] = ".\\DRLG\\DrlgAnim.cpp"; // 0x006EEF08
+
+extern const int gnTileTypeTable[16] = { 0, 1, 2, 5, 5, 7, 9, 11, 13, 14, 15, 16, 17, 18, 19, 20 }; // 0x006EEF88

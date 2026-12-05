@@ -8133,4 +8133,4 @@ int __fastcall ITEMS_GetRequiredLevel(D2UnitStrc* pItem, D2UnitStrc* pPlayer)
     return nRequiredLevel > 0 ? nRequiredLevel : 0;
 }
 
-#include "gen/data/Source/D2Common/ITEMS/Items.inc"
+extern const int gnItemSetStatesBySetIndex[5] = { 165, 166, 167, 168, 169 }; // 0x006E90B8

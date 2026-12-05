@@ -428,4 +428,17 @@ int __fastcall PARTYSCREEN_CommandHandler(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 }
 
 
-#include "gen/data/Source/D2Game/PLAYER/PartyScreen.inc"
+extern "C" void __cdecl PARTYSCREEN_InvitationCancelled(); // 0x005A5B30
+extern "C" void __cdecl PARTYSCREEN_PlayerLeftParty(); // 0x005A5D20
+extern "C" void __cdecl PARTYSCREEN_ReceivedInvitation(); // 0x005A5BE0
+void __fastcall PARTYSCREEN_ToggleHostile(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int, int*); // 0x005A5E50
+extern "C" void __cdecl PARTYSCREEN_ToggleIgnore(); // 0x005A5840
+extern "C" void __cdecl PARTYSCREEN_ToggleLootability(); // 0x005A57B0
+extern "C" void __cdecl PARTYSCREEN_ToggleSquelch(); // 0x005A58A0
+extern "C" void __cdecl PARTYSCREEN_AcceptInvitation(); // 0x005A5A30
+
+extern const PartyCommandFunc gpfnPartyCommands[10] = { // 0x006E2218
+    0, (PartyCommandFunc)&PARTYSCREEN_ToggleLootability, (PartyCommandFunc)&PARTYSCREEN_ToggleIgnore, (PartyCommandFunc)&PARTYSCREEN_ToggleSquelch,
+    &PARTYSCREEN_ToggleHostile, 0, (PartyCommandFunc)&PARTYSCREEN_ReceivedInvitation, (PartyCommandFunc)&PARTYSCREEN_InvitationCancelled,
+    (PartyCommandFunc)&PARTYSCREEN_AcceptInvitation, (PartyCommandFunc)&PARTYSCREEN_PlayerLeftParty
+};

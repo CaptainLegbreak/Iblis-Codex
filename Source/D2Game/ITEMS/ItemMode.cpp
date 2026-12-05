@@ -6171,4 +6171,11 @@ void __fastcall ITEMMODE_DetachItemFromOwner(D2GameStrc* pGame, D2UnitStrc* pUni
     }
 }
 
-#include "gen/data/Source/D2Game/ITEMS/ItemMode.inc"
+extern const EventCallbackFunction gpfnItemEventFunctions[15] = { // 0x006E117C
+    0, 0, 0, &ITEMMODE_ReplenishItem,
+    (EventCallbackFunction)&ITEMMODE_EventFn4_Return, 0, 0, 0,
+    0, 0, 0, 0,
+    &ITEMMODE_UpdateItemStatListExpiration, 0, 0
+};
+
+D2QuestItemPairStrc gaQuestItemPairs[4] = { { 0x3, 4, "" }, { 0x12, 17, "" }, { 0x13, 18, "" }, { 0x1B, 25, "" } }; // 0x00731FEC

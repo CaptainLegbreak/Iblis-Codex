@@ -1126,6 +1126,46 @@ void __fastcall PLRSKILLS_SendPositionEvent(D2UnitStrc* pUnit)
 
 
 
+extern const unsigned char gabFrameDirections[8][9] = { // 0x006DBA08
+    { 27, 14, 15, 3, 99, 7, 21, 22, 31 },
+    { 26, 12, 13, 2, 99, 6, 19, 20, 30 },
+    { 25, 10, 11, 1, 99, 5, 17, 18, 29 },
+    { 24, 8, 9, 0, 99, 4, 15, 16, 28 },
+    { 31, 22, 23, 7, 99, 3, 13, 14, 27 },
+    { 30, 20, 7, 6, 99, 2, 1, 12, 26 },
+    { 29, 18, 19, 5, 99, 1, 9, 10, 25 },
+    { 28, 16, 17, 4, 99, 0, 23, 8, 24 }
+};
+
+extern const unsigned char gabBaseDirections[8] = { 29, 28, 27, 26, 25, 24, 31, 30 }; // 0x006DBA50
+
+extern "C" const char* gData_0072A650[16] = { // 0x0072A650
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};
+
+CLIENTSTATEFN gpfnClientStateSetFuncs[32] = { // 0x0072A690
+    0, &PLRSKILLS_StatePrgOverlayLevel, &PLRSKILLS_StateAuraEffect, &PLRSKILLS_StateSkillLevel,
+    &PLRSKILLS_StateStoreOwner, &PLRSKILLS_ApplyStateMonster, &PLRSKILLS_StateTieredOverlays, &PLRSKILLS_StatePlaySkillSound,
+    &PLRSKILLS_StateTieredOverlayPairs, (CLIENTSTATEFN)&PLRSKILLS_RefreshPassiveSkills, &PLRSKILLS_StateStartMissile, &PLRSKILLS_StateSetFlagEx,
+    &PLRSKILLS_StateSetFlags, &PLRSKILLS_StateResetGfxMotion, (CLIENTSTATEFN)&PLRSKILLS_SendPositionEvent, &PLRSKILLS_StateSetMode,
+    &PLRSKILLS_StateOverlaySpread, &PLRSKILLS_StateMissile, &PLRSKILLS_StateCreateMissile, &PLRSKILLS_StateResetValue
+};
+
 #include "gen/data/Source/D2Client/UNIT/PlrSkills.inc"
 
 static inline D2StatesTxt* STATES_GetStatesTxtRecord_J03(int nState)

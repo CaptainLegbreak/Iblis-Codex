@@ -1535,4 +1535,19 @@ int __fastcall SKILLS_EventFunc03_ShiverArmor(D2GameStrc* pGame, int nEvent, D2U
     return 1;
 }
 
-#include "gen/data/Source/D2Game/SKILLS/SkillSor.inc"
+extern "C" const char gszSkillSorSourceFile[22] = ".\\SKILLS\\SkillSor.cpp"; // 0x006E30C4
+
+extern const D2EnergyShieldDataStrc gaEnergyShieldData[8] = { // 0x006E30E0
+    { 8, 0 },
+    { 16, 0 },
+    { 28, 0 },
+    { 36, 0 },
+    { 32, 0 },
+    { 56, 1 },
+    { 60, 1 },
+    { 64, 1 }
+};
+
+extern const int gnHydraOffsetY[3] = { -1, 0, -1 }; // 0x006E3120
+
+extern const int gnHydraOffsetX[3] = { -1, 0, 1 }; // 0x006E312C

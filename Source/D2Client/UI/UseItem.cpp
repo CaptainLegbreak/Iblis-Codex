@@ -640,4 +640,13 @@ void __fastcall USEITEM_OpenNpcItemPanel(int nValue)
     USEITEM_OpenPanel();
 }
 
+extern const char gszUseItemCpp[17] = ".\\UI\\UseItem.cpp"; // 0x006DAB50
+
+int gnHotspotCount = 2; // 0x007278FC
+
+D2HotspotStrc gaUseItemHotspots[2] = { // 0x00727900
+    { 4017, 122, 256, 122, 256, 122, 154, 224, 256, 16, 0, 0 },
+    { 4143, 177, 256, 177, 256, 177, 209, 224, 256, 10, 0, 0 }
+};
+
 #include "gen/data/Source/D2Client/UI/UseItem.inc"

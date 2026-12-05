@@ -2772,4 +2772,4 @@ int __fastcall SUNITDMG_SetHitClass(D2DamageStrc* pDamage, unsigned int nHitClas
     return 1;
 }
 
-#include "gen/data/Source/D2Game/UNIT/SUnit.inc"
+extern const int gnUnitListOffsets[6] = { 4384, 4896, 5408, 6432, 5920, 0 }; // 0x006E10E0

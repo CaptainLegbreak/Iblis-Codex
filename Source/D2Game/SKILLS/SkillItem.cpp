@@ -2286,4 +2286,12 @@ int __fastcall MONSTERSPAWN_CanSpawnAtSpawnerExit(int nMonsterId, D2ActiveRoomSt
     return 1;
 }
 
+extern "C" void __cdecl SKILLITEM_pSpell08_ExperienceElixir(); // 0x005BF060
+extern "C" void __cdecl SKILLITEM_pSpell09_AntidoteThawingPotion(); // 0x005BEF90
+int __fastcall SKILLITEM_pSpell03_Potion(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int pTarget, int nX, int nY, int nSkillId); // 0x005BE3F0
+int __fastcall SKILLITEM_pSpell04_ApplyPotionStats(D2GameStrc* game,D2UnitStrc* unit,D2UnitStrc* item,D2UnitStrc* target,int x,int y,int skillId); // 0x005BE7B0
+int __fastcall SKILLITEM_pSpell05_RejuvPotion(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pTarget, int nX, int nY, int nSkillId); // 0x005BEAC0
+
+int gnPSpellTableCount = 31; // 0x0074178C
+
 #include "gen/data/Source/D2Game/SKILLS/SkillItem.inc"

@@ -1915,4 +1915,416 @@ found:
     UNITSND_PlayPlayerSpeech(pPlayer, pEntry->f_2C);
 }
 
+extern "C" unsigned char gData_00727EAC[44] = { // 0x00727EAC
+    0x3E, 0x0B, 0x00, 0x00, 0x43, 0x0B, 0x00, 0x00, 0x89, 0x0B, 0x00, 0x00, 0x8D, 0x0B, 0x00, 0x00,
+    0x8B, 0x0B, 0x00, 0x00, 0x76, 0x0B, 0x00, 0x00, 0x78, 0x0B, 0x00, 0x00, 0x8F, 0x0B, 0x00, 0x00,
+    0x79, 0x0B, 0x00, 0x00, 0x91, 0x0B, 0x00, 0x00, 0xD0, 0x0A, 0x00, 0x00
+};
+
+D2DirRateStrc gaDirRate[14] = { // 0x00727ED8
+    { 0 },
+    { 251, 6 },
+    { 262, 6 },
+    { 268, 6 },
+    { 274, 8 },
+    { 280, 8 },
+    { 286, 6 },
+    { 292, 8 },
+    { 268, 6 },
+    { 298, 6 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 }
+};
+
+D2UnitSndObjectStrc gaUnitSndObjects[121] = { // 0x00727F48
+    { { 0 }, 2532, 8, 0, 0 },
+    { { 0, 0, 2533, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2645, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2623, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2534, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 0, 525, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 0, 526, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 0, 528, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2535, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2540, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2548, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2570, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2622, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2541, 8, 0, 0 },
+    { { 0 }, 2574, 1, 2574, 2 },
+    { { 0, 0, 2542, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 2552, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2574, 8, 0, 0 },
+    { { 0 }, 2544, 8, 0, 0 },
+    { { 0 }, 2574, 2, 0, 0 },
+    { { 0 }, 2574, 0, 0, 0 },
+    { { 0, 413, 414, 415, 416, 417, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 0, 0, 0, 0, 418, 0 }, 0, 0, 0, 0 },
+    { { 0, 4, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2545, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2546, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2546, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2547, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2548, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2600, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 2547, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2548, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2549, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2552, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2554, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 407, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2555, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2556, 0, 0, 0, 0, 0, 0 }, 2557, 2, 0, 0 },
+    { { 2569, 2568, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2558, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 2560, 0, 2559, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2561, 0, 0, 0, 0, 0, 0 }, 2562, 2, 0, 0 },
+    { { 2564, 0, 2563, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2565, 0, 2565, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2566, 0, 2566, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 2567, 2567, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 2569, 0, 2568, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2601, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2570, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2571, 0, 0, 0, 0, 0, 0 }, 2572, 0, 0, 0 },
+    { { 0 }, 2576, 8, 0, 0 },
+    { { 0, 2579, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2622, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2583, 8, 0, 0 },
+    { { 0, 2635, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2573, 8, 0, 0 },
+    { { 0, 2584, 0, 2585, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2586, 1, 2586, 2 },
+    { { 0, 2590, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2645, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2593, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2575, 8, 0, 0 },
+    { { 0, 34, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 1786, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 45, 8, 0, 0 },
+    { { 0, 2601, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 2594, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2543, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 667, 8, 0, 0 },
+    { { 0, 2596, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2599, 8, 0, 0 },
+    { { 0, 2600, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2603, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2604, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2605, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2606, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2607, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2608, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2609, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2610, 0, 0, 0, 0, 0, 0 }, 2611, 0, 0, 0 },
+    { { 0, 2579, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2612, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2617, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2618, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2619, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2620, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2621, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2622, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2623, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2624, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2625, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2626, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2627, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 1981, 0, 0, 0, 1981, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2628, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2629, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2630, 0, 0, 0, 0, 0, 0 }, 45, 2, 0, 0 },
+    { { 0 }, 2631, 8, 0, 0 },
+    { { 0, 2632, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2578, 8, 0, 0 },
+    { { 0, 2633, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2636, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2534, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 46, 0, 0, 0, 0, 0 }, 49, 1, 0, 0 },
+    { { 0, 2642, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 2643, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2644, 2644, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2662, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 0, 0, 30, 0, 0, 0, 0 }, 2555, 4, 0, 0 },
+    { { 0, 2650, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2661, 1, 2661, 2 },
+    { { 0, 2651, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2652, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2653, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2654, 1, 0, 0 },
+    { { 0, 2658, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2659, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2663, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0, 2655, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0 },
+    { { 0 }, 2656, 1, 2656, 0 },
+    { { 0, 2657, 0, 0, 0, 2657, 0, 0 }, 0, 0, 0, 0 }
+};
+
+D2UnitSndObjectStrc* gapUnitSndObjects[578] = { // 0x007295F8
+    0, &gaUnitSndObjects[24], &gaUnitSndObjects[73], &gaUnitSndObjects[24],
+    &gaUnitSndObjects[101], &gaUnitSndObjects[30], &gaUnitSndObjects[30], &gaUnitSndObjects[2],
+    &gaUnitSndObjects[98], &gaUnitSndObjects[101], 0, &gaUnitSndObjects[4],
+    &gaUnitSndObjects[55], &gaUnitSndObjects[42], &gaUnitSndObjects[42], &gaUnitSndObjects[46],
+    &gaUnitSndObjects[46], &gaUnitSndObjects[23], &gaUnitSndObjects[23], &gaUnitSndObjects[23],
+    &gaUnitSndObjects[23], &gaUnitSndObjects[23], &gaUnitSndObjects[23], &gaUnitSndObjects[40],
+    &gaUnitSndObjects[40], &gaUnitSndObjects[40], &gaUnitSndObjects[56], &gaUnitSndObjects[38],
+    &gaUnitSndObjects[60], &gaUnitSndObjects[17], 0, 0,
+    0, 0, 0, 0,
+    0, &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[14],
+    0, 0, 0, 0,
+    0, 0, &gaUnitSndObjects[2], &gaUnitSndObjects[40],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[24], &gaUnitSndObjects[24],
+    &gaUnitSndObjects[101], &gaUnitSndObjects[24], &gaUnitSndObjects[34], &gaUnitSndObjects[34],
+    &gaUnitSndObjects[34], &gaUnitSndObjects[33], &gaUnitSndObjects[33], &gaUnitSndObjects[100],
+    &gaUnitSndObjects[100], &gaUnitSndObjects[22], &gaUnitSndObjects[46], &gaUnitSndObjects[46],
+    &gaUnitSndObjects[46], &gaUnitSndObjects[70], &gaUnitSndObjects[70], 0,
+    0, 0, 0, 0,
+    0, 0, &gaUnitSndObjects[46], &gaUnitSndObjects[46],
+    0, &gaUnitSndObjects[72], 0, &gaUnitSndObjects[24],
+    0, 0, &gaUnitSndObjects[13], &gaUnitSndObjects[73],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[72], &gaUnitSndObjects[73], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[27], &gaUnitSndObjects[24], 0, &gaUnitSndObjects[45],
+    &gaUnitSndObjects[45], &gaUnitSndObjects[72], &gaUnitSndObjects[101], &gaUnitSndObjects[101],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[74], &gaUnitSndObjects[45], &gaUnitSndObjects[45],
+    &gaUnitSndObjects[39], &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[53],
+    &gaUnitSndObjects[1], &gaUnitSndObjects[1], &gaUnitSndObjects[105], &gaUnitSndObjects[105],
+    &gaUnitSndObjects[66], &gaUnitSndObjects[72], &gaUnitSndObjects[5], &gaUnitSndObjects[106],
+    &gaUnitSndObjects[6], &gaUnitSndObjects[106], &gaUnitSndObjects[7], &gaUnitSndObjects[106],
+    &gaUnitSndObjects[79], &gaUnitSndObjects[99], 0, &gaUnitSndObjects[104],
+    &gaUnitSndObjects[72], 0, 0, &gaUnitSndObjects[75],
+    &gaUnitSndObjects[76], &gaUnitSndObjects[84], &gaUnitSndObjects[81], &gaUnitSndObjects[86],
+    &gaUnitSndObjects[85], &gaUnitSndObjects[43], &gaUnitSndObjects[106], &gaUnitSndObjects[103],
+    &gaUnitSndObjects[106], &gaUnitSndObjects[75], 0, 0,
+    0, &gaUnitSndObjects[106], &gaUnitSndObjects[106], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[25], &gaUnitSndObjects[25], &gaUnitSndObjects[101], &gaUnitSndObjects[101],
+    &gaUnitSndObjects[27], &gaUnitSndObjects[104], &gaUnitSndObjects[25], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[27], &gaUnitSndObjects[96], 0, 0,
+    &gaUnitSndObjects[64], &gaUnitSndObjects[39], &gaUnitSndObjects[34], &gaUnitSndObjects[95],
+    &gaUnitSndObjects[104], &gaUnitSndObjects[104], &gaUnitSndObjects[34], &gaUnitSndObjects[95],
+    &gaUnitSndObjects[50], &gaUnitSndObjects[50], &gaUnitSndObjects[50], &gaUnitSndObjects[75],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[72], &gaUnitSndObjects[72], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[63], &gaUnitSndObjects[72], &gaUnitSndObjects[34],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[72], &gaUnitSndObjects[94], &gaUnitSndObjects[94],
+    &gaUnitSndObjects[25], &gaUnitSndObjects[25], &gaUnitSndObjects[33], &gaUnitSndObjects[15],
+    &gaUnitSndObjects[15], &gaUnitSndObjects[27], &gaUnitSndObjects[31], &gaUnitSndObjects[25],
+    &gaUnitSndObjects[73], &gaUnitSndObjects[87], &gaUnitSndObjects[88], &gaUnitSndObjects[89],
+    &gaUnitSndObjects[90], &gaUnitSndObjects[104], &gaUnitSndObjects[73], &gaUnitSndObjects[73],
+    &gaUnitSndObjects[97], &gaUnitSndObjects[98], &gaUnitSndObjects[82], &gaUnitSndObjects[82],
+    &gaUnitSndObjects[54], &gaUnitSndObjects[73], &gaUnitSndObjects[25], &gaUnitSndObjects[73],
+    &gaUnitSndObjects[73], 0, &gaUnitSndObjects[72], &gaUnitSndObjects[91],
+    &gaUnitSndObjects[92], &gaUnitSndObjects[87], &gaUnitSndObjects[72], &gaUnitSndObjects[45],
+    &gaUnitSndObjects[8], &gaUnitSndObjects[8], 0, 0,
+    &gaUnitSndObjects[18], 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, &gaUnitSndObjects[84], &gaUnitSndObjects[32],
+    &gaUnitSndObjects[32], &gaUnitSndObjects[81], &gaUnitSndObjects[75], 0,
+    &gaUnitSndObjects[44], &gaUnitSndObjects[44], &gaUnitSndObjects[44], &gaUnitSndObjects[75],
+    &gaUnitSndObjects[76], &gaUnitSndObjects[83], &gaUnitSndObjects[44], &gaUnitSndObjects[44],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[104], &gaUnitSndObjects[104], &gaUnitSndObjects[19],
+    &gaUnitSndObjects[27], &gaUnitSndObjects[25], &gaUnitSndObjects[25], &gaUnitSndObjects[25],
+    &gaUnitSndObjects[69], &gaUnitSndObjects[20], &gaUnitSndObjects[69], &gaUnitSndObjects[9],
+    &gaUnitSndObjects[9], &gaUnitSndObjects[72], &gaUnitSndObjects[35], 0,
+    &gaUnitSndObjects[57], 0, 0, 0,
+    0, 0, 0, &gaUnitSndObjects[80],
+    &gaUnitSndObjects[77], &gaUnitSndObjects[54], 0, 0,
+    0, 0, &gaUnitSndObjects[58], 0,
+    0, 0, &gaUnitSndObjects[34], &gaUnitSndObjects[34],
+    &gaUnitSndObjects[34], &gaUnitSndObjects[99], 0, &gaUnitSndObjects[72],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[73], &gaUnitSndObjects[72], &gaUnitSndObjects[73],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[72], 0, &gaUnitSndObjects[99],
+    &gaUnitSndObjects[24], &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[99],
+    &gaUnitSndObjects[104], &gaUnitSndObjects[9], &gaUnitSndObjects[42], &gaUnitSndObjects[42],
+    &gaUnitSndObjects[42], &gaUnitSndObjects[42], &gaUnitSndObjects[46], &gaUnitSndObjects[46],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[37], &gaUnitSndObjects[75],
+    &gaUnitSndObjects[75], &gaUnitSndObjects[72], &gaUnitSndObjects[72], &gaUnitSndObjects[73],
+    &gaUnitSndObjects[97], &gaUnitSndObjects[97], &gaUnitSndObjects[97], gaUnitSndObjects,
+    gaUnitSndObjects, gaUnitSndObjects, gaUnitSndObjects, gaUnitSndObjects,
+    gaUnitSndObjects, gaUnitSndObjects, &gaUnitSndObjects[34], &gaUnitSndObjects[34],
+    &gaUnitSndObjects[34], &gaUnitSndObjects[34], &gaUnitSndObjects[34], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[100], &gaUnitSndObjects[106], &gaUnitSndObjects[104],
+    &gaUnitSndObjects[104], &gaUnitSndObjects[73], &gaUnitSndObjects[34], &gaUnitSndObjects[99],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[27], &gaUnitSndObjects[27], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[27], &gaUnitSndObjects[27], &gaUnitSndObjects[27], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[27], 0, 0, 0,
+    0, &gaUnitSndObjects[67], &gaUnitSndObjects[41], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[17], &gaUnitSndObjects[17], &gaUnitSndObjects[17],
+    0, 0, 0, 0,
+    0, 0, &gaUnitSndObjects[31], &gaUnitSndObjects[31],
+    &gaUnitSndObjects[31], &gaUnitSndObjects[98], &gaUnitSndObjects[61], &gaUnitSndObjects[61],
+    &gaUnitSndObjects[71], 0, &gaUnitSndObjects[48], &gaUnitSndObjects[34],
+    &gaUnitSndObjects[49], &gaUnitSndObjects[24], &gaUnitSndObjects[82], &gaUnitSndObjects[65],
+    0, &gaUnitSndObjects[93], &gaUnitSndObjects[99], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[81], &gaUnitSndObjects[80], 0, &gaUnitSndObjects[27],
+    &gaUnitSndObjects[62], &gaUnitSndObjects[100], 0, 0,
+    &gaUnitSndObjects[93], &gaUnitSndObjects[93], 0, &gaUnitSndObjects[93],
+    &gaUnitSndObjects[93], 0, &gaUnitSndObjects[82], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[27], &gaUnitSndObjects[27], &gaUnitSndObjects[27], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[36], &gaUnitSndObjects[36], &gaUnitSndObjects[36], &gaUnitSndObjects[36],
+    &gaUnitSndObjects[36], &gaUnitSndObjects[27], &gaUnitSndObjects[104], &gaUnitSndObjects[51],
+    &gaUnitSndObjects[17], 0, &gaUnitSndObjects[104], &gaUnitSndObjects[17],
+    &gaUnitSndObjects[68], &gaUnitSndObjects[27], &gaUnitSndObjects[27], &gaUnitSndObjects[27],
+    &gaUnitSndObjects[17], &gaUnitSndObjects[99], 0, &gaUnitSndObjects[99],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[25], &gaUnitSndObjects[72], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[120], 0, &gaUnitSndObjects[118], &gaUnitSndObjects[118],
+    &gaUnitSndObjects[117], &gaUnitSndObjects[72], &gaUnitSndObjects[72], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[111], &gaUnitSndObjects[111], &gaUnitSndObjects[106], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[104], &gaUnitSndObjects[29], &gaUnitSndObjects[117],
+    &gaUnitSndObjects[29], &gaUnitSndObjects[29], &gaUnitSndObjects[17], &gaUnitSndObjects[99],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[17],
+    0, 0, 0, &gaUnitSndObjects[101],
+    &gaUnitSndObjects[101], &gaUnitSndObjects[101], 0, 0,
+    &gaUnitSndObjects[113], &gaUnitSndObjects[107], 0, &gaUnitSndObjects[119],
+    0, 0, &gaUnitSndObjects[102], &gaUnitSndObjects[28],
+    0, 0, 0, 0,
+    0, 0, 0, &gaUnitSndObjects[12],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[72], &gaUnitSndObjects[10], &gaUnitSndObjects[101],
+    &gaUnitSndObjects[101], &gaUnitSndObjects[101], &gaUnitSndObjects[101], &gaUnitSndObjects[101],
+    &gaUnitSndObjects[72], 0, &gaUnitSndObjects[108], &gaUnitSndObjects[108],
+    &gaUnitSndObjects[108], &gaUnitSndObjects[34], 0, &gaUnitSndObjects[72],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[24], &gaUnitSndObjects[24], &gaUnitSndObjects[24],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[99], &gaUnitSndObjects[99], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[106], &gaUnitSndObjects[104], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[104], &gaUnitSndObjects[72], &gaUnitSndObjects[106], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[120], &gaUnitSndObjects[27], &gaUnitSndObjects[27], &gaUnitSndObjects[72],
+    &gaUnitSndObjects[26], &gaUnitSndObjects[27], 0, 0,
+    &gaUnitSndObjects[112], &gaUnitSndObjects[72], 0, &gaUnitSndObjects[104],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[106], &gaUnitSndObjects[99], &gaUnitSndObjects[99],
+    &gaUnitSndObjects[52], &gaUnitSndObjects[52], &gaUnitSndObjects[59], &gaUnitSndObjects[106],
+    &gaUnitSndObjects[72], &gaUnitSndObjects[72], &gaUnitSndObjects[72], 0,
+    &gaUnitSndObjects[24], &gaUnitSndObjects[24], &gaUnitSndObjects[24], &gaUnitSndObjects[99],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[24], &gaUnitSndObjects[24], &gaUnitSndObjects[24],
+    &gaUnitSndObjects[24], &gaUnitSndObjects[24], &gaUnitSndObjects[24], &gaUnitSndObjects[59],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[99], 0, &gaUnitSndObjects[104],
+    &gaUnitSndObjects[115], &gaUnitSndObjects[71], 0, 0,
+    &gaUnitSndObjects[71], &gaUnitSndObjects[116], 0, &gaUnitSndObjects[109],
+    &gaUnitSndObjects[105], &gaUnitSndObjects[105], &gaUnitSndObjects[1], &gaUnitSndObjects[1],
+    &gaUnitSndObjects[99], &gaUnitSndObjects[17], &gaUnitSndObjects[99], 0,
+    &gaUnitSndObjects[116], 0, 0, &gaUnitSndObjects[99],
+    &gaUnitSndObjects[50], 0, 0, &gaUnitSndObjects[110],
+    &gaUnitSndObjects[114], &gaUnitSndObjects[100], &gaUnitSndObjects[100]
+};
+
+extern "C" unsigned char gData_00729F00[44] = { // 0x00729F00
+    0x56, 0x0B, 0x00, 0x00, 0x5B, 0x0B, 0x00, 0x00, 0xD7, 0x0B, 0x00, 0x00, 0xDB, 0x0B, 0x00, 0x00,
+    0xD9, 0x0B, 0x00, 0x00, 0xC4, 0x0B, 0x00, 0x00, 0xC6, 0x0B, 0x00, 0x00, 0xDD, 0x0B, 0x00, 0x00,
+    0xC7, 0x0B, 0x00, 0x00, 0xDF, 0x0B, 0x00, 0x00, 0x00, 0x0B, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_00729F2C[44] = { // 0x00729F2C
+    0x4E, 0x0B, 0x00, 0x00, 0x53, 0x0B, 0x00, 0x00, 0x25, 0x0C, 0x00, 0x00, 0x29, 0x0C, 0x00, 0x00,
+    0x27, 0x0C, 0x00, 0x00, 0x12, 0x0C, 0x00, 0x00, 0x14, 0x0C, 0x00, 0x00, 0x2B, 0x0C, 0x00, 0x00,
+    0x15, 0x0C, 0x00, 0x00, 0x2D, 0x0C, 0x00, 0x00, 0xA0, 0x0A, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_00729F58[44] = { // 0x00729F58
+    0x46, 0x0B, 0x00, 0x00, 0x4B, 0x0B, 0x00, 0x00, 0x73, 0x0C, 0x00, 0x00, 0x77, 0x0C, 0x00, 0x00,
+    0x75, 0x0C, 0x00, 0x00, 0x60, 0x0C, 0x00, 0x00, 0x62, 0x0C, 0x00, 0x00, 0x79, 0x0C, 0x00, 0x00,
+    0x63, 0x0C, 0x00, 0x00, 0x7B, 0x0C, 0x00, 0x00, 0xD0, 0x0A, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_00729F84[44] = { // 0x00729F84
+    0x5E, 0x0B, 0x00, 0x00, 0x63, 0x0B, 0x00, 0x00, 0xC1, 0x0C, 0x00, 0x00, 0xC5, 0x0C, 0x00, 0x00,
+    0xC3, 0x0C, 0x00, 0x00, 0xAE, 0x0C, 0x00, 0x00, 0xB0, 0x0C, 0x00, 0x00, 0xC7, 0x0C, 0x00, 0x00,
+    0xB1, 0x0C, 0x00, 0x00, 0xC9, 0x0C, 0x00, 0x00, 0xA0, 0x0A, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_00729FB0[44] = { // 0x00729FB0
+    0x66, 0x0B, 0x00, 0x00, 0x6B, 0x0B, 0x00, 0x00, 0x0F, 0x0D, 0x00, 0x00, 0x13, 0x0D, 0x00, 0x00,
+    0x11, 0x0D, 0x00, 0x00, 0xFC, 0x0C, 0x00, 0x00, 0xFE, 0x0C, 0x00, 0x00, 0x15, 0x0D, 0x00, 0x00,
+    0xFF, 0x0C, 0x00, 0x00, 0x17, 0x0D, 0x00, 0x00, 0xA0, 0x0A, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_00729FDC[44] = { // 0x00729FDC
+    0x6E, 0x0B, 0x00, 0x00, 0x73, 0x0B, 0x00, 0x00, 0x5D, 0x0D, 0x00, 0x00, 0x61, 0x0D, 0x00, 0x00,
+    0x5F, 0x0D, 0x00, 0x00, 0x4A, 0x0D, 0x00, 0x00, 0x4C, 0x0D, 0x00, 0x00, 0x63, 0x0D, 0x00, 0x00,
+    0x4D, 0x0D, 0x00, 0x00, 0x65, 0x0D, 0x00, 0x00, 0xA0, 0x0A, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A024[48] = { // 0x0072A024
+    0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A054[48] = { // 0x0072A054
+    0x22, 0x00, 0x00, 0x00, 0x23, 0x00, 0x00, 0x00, 0x24, 0x00, 0x00, 0x00, 0x25, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A084[48] = { // 0x0072A084
+    0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x29, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A0B4[48] = { // 0x0072A0B4
+    0x1D, 0x00, 0x00, 0x00, 0x1E, 0x00, 0x00, 0x00, 0x1F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x2A, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A0E4[48] = { // 0x0072A0E4
+    0x1A, 0x00, 0x00, 0x00, 0x1B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x2B, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A114[48] = { // 0x0072A114
+    0x14, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00,
+    0x18, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x2C, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A144[48] = { // 0x0072A144
+    0x26, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x2E, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A174[48] = { // 0x0072A174
+    0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00,
+    0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x2F, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A1A4[48] = { // 0x0072A1A4
+    0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x37, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A1D4[48] = { // 0x0072A1D4
+    0x3A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x38, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A204[48] = { // 0x0072A204
+    0x6E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1F, 0x00, 0x00, 0x00, 0x4C, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A234[48] = { // 0x0072A234
+    0x78, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x00, 0x00, 0x00, 0x4E, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A264[48] = { // 0x0072A264
+    0x79, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x4D, 0x00, 0x00, 0x00
+};
+
+extern "C" unsigned char gData_0072A294[48] = { // 0x0072A294
+    0x84, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x24, 0x00, 0x00, 0x00, 0x4F, 0x00, 0x00, 0x00
+};
+
 #include "gen/data/Source/D2Client/UNIT/UnitSnd.inc"

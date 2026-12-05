@@ -126,4 +126,21 @@ void __stdcall TEXT_WheelMsgHandler(SMSGHANDLER_PARAMS* pMsg)
 
 
 
-#include "gen/data/Source/D2Client/Unknown_004A6260.inc"
+extern "C" const char* gData_00724798[16] = { // 0x00724798
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};

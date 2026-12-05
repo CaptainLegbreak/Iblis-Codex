@@ -1360,4 +1360,4 @@ void __stdcall DUNGEON_SaveKilledUnitGUID(D2ActiveRoomStrc* pRoom, int nUnitGUID
 
 void __fastcall DRLGACTIVATE_GetRoomsAllocationStats(int* pOutStatsClientAllocatedRooms, int* pOutStatsClientFreedRooms, int* pOutStatsAllocatedRooms, int* pOutStatsFreedRooms); // 0x0061B8F0
 
-#include "gen/data/Source/D2Common/DUNGEON/Dungeon.inc"
+extern const int gnTownLevelIdsByAct[5] = { 1, 40, 75, 103, 109 }; // 0x006E7D1C

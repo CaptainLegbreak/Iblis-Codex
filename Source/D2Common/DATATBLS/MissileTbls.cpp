@@ -649,4 +649,302 @@ int __stdcall DATATBLS_GetMissileVelocityFromMissilesTxt(int nMissileId, int nLe
 // (docs/declaration-order.md).
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00746660
-#include "gen/data/Source/D2Common/DATATBLS/MissileTbls.inc"
+extern "C" const char gszTxtField_ELevLen3[9] = "ELevLen3"; // 0x006E68B0
+
+extern "C" const char gszTxtField_ELevLen2[9] = "ELevLen2"; // 0x006E68BC
+
+extern "C" const char gszTxtField_ELevLen1[9] = "ELevLen1"; // 0x006E68C8
+
+extern "C" const char gszTxtField_ELen[5] = "ELen"; // 0x006E68D4
+
+extern "C" const char gszTxtField_EDmgSymPerCalc[15] = "EDmgSymPerCalc"; // 0x006E68DC
+
+extern "C" const char gszTxtField_EMax[5] = "EMax"; // 0x006E6928
+
+extern "C" const char gszTxtField_EMin[5] = "EMin"; // 0x006E696C
+
+extern "C" const char gszTxtField_EType[6] = "EType"; // 0x006E6974
+
+extern "C" const char gszTxtField_DmgSymPerCalc[14] = "DmgSymPerCalc"; // 0x006E697C
+
+extern "C" const char gszTxtField_MaxLevDam5[11] = "MaxLevDam5"; // 0x006E698C
+
+extern "C" const char gszTxtField_MaxLevDam4[11] = "MaxLevDam4"; // 0x006E6998
+
+extern "C" const char gszTxtField_MaxLevDam3[11] = "MaxLevDam3"; // 0x006E69A4
+
+extern "C" const char gszTxtField_MaxLevDam2[11] = "MaxLevDam2"; // 0x006E69B0
+
+extern "C" const char gszTxtField_MaxLevDam1[11] = "MaxLevDam1"; // 0x006E69BC
+
+extern "C" const char gszTxtField_MinLevDam5[11] = "MinLevDam5"; // 0x006E69D0
+
+extern "C" const char gszTxtField_MinLevDam4[11] = "MinLevDam4"; // 0x006E69DC
+
+extern "C" const char gszTxtField_MinLevDam3[11] = "MinLevDam3"; // 0x006E69E8
+
+extern "C" const char gszTxtField_MinLevDam2[11] = "MinLevDam2"; // 0x006E69F4
+
+extern "C" const char gszTxtField_MinLevDam1[11] = "MinLevDam1"; // 0x006E6A00
+
+extern "C" const char gszTxtField_HitShift[9] = "HitShift"; // 0x006E6A1C
+
+extern "C" const char gszTxtField_ToHit[6] = "ToHit"; // 0x006E6A40
+
+extern "C" const char gszTxtField_Param5[7] = "Param5"; // 0x006E6A80
+
+extern "C" const char gszTxtField_Param4[7] = "Param4"; // 0x006E6A88
+
+extern "C" const char gszTxtField_Param3[7] = "Param3"; // 0x006E6A90
+
+extern "C" const char gszTxtField_Param2[7] = "Param2"; // 0x006E6A98
+
+extern "C" const char gszTxtField_Param1[7] = "Param1"; // 0x006E6AA0
+
+extern "C" const char gszTxtField_HitClass[9] = "HitClass"; // 0x006E6D10
+
+extern "C" const char gszTxtField_HitFlags[9] = "HitFlags"; // 0x006E6D1C
+
+extern "C" const char gszTxtField_ResultFlags[12] = "ResultFlags"; // 0x006E6D28
+
+extern "C" const char gszTxtField_Blue[5] = "Blue"; // 0x006E8520
+
+extern "C" const char gszTxtField_Green[6] = "Green"; // 0x006E8528
+
+extern "C" const char gszTxtField_Red[4] = "Red"; // 0x006E8530
+
+extern "C" const char gszTxtField_Trans[6] = "Trans"; // 0x006EAC64
+
+extern "C" const char gszTxtField_HitSound[9] = "HitSound"; // 0x006ECE08
+
+extern "C" const char gszMissCodeName[12] = "misscode"; // 0x006EDEB8
+
+extern "C" const char gszMissilesTxtName[12] = "missiles"; // 0x006EDEC4
+
+extern "C" const char gszTxtField_DamageRate[12] = "DamageRate"; // 0x006EDED0
+
+extern "C" const char gszTxtField_LocalBlood[11] = "LocalBlood"; // 0x006EDEDC
+
+extern "C" const char gszTxtField_AnimSpeed[12] = "AnimSpeed"; // 0x006EDEE8
+
+extern "C" const char gszMissileTblsSourceFile[27] = ".\\DATATBLS\\MissileTbls.cpp"; // 0x006EDEF4
+
+extern "C" const char gszTxtField_NumDirections[14] = "NumDirections"; // 0x006EDF10
+
+extern "C" const char gszTxtField_SpecialSetup[16] = "SpecialSetup"; // 0x006EDF20
+
+extern "C" const char gszTxtField_Qty[4] = "Qty"; // 0x006EDF30
+
+extern "C" const char gszTxtField_AlwaysExplode[16] = "AlwaysExplode"; // 0x006EDF34
+
+extern "C" const char gszTxtField_Size[8] = "Size"; // 0x006EDF44
+
+extern "C" const char gszTxtField_NextDelay[12] = "NextDelay"; // 0x006EDF4C
+
+extern "C" const char gszTxtField_NextHit[8] = "NextHit"; // 0x006EDF58
+
+extern "C" const char gszTxtField_ClientCol[12] = "ClientCol"; // 0x006EDF60
+
+extern "C" const char gszTxtField_Collision[12] = "Collision"; // 0x006EDF6C
+
+extern "C" const char gszTxtField_CollideFriend[16] = "CollideFriend"; // 0x006EDF78
+
+extern "C" const char gszTxtField_CollideKill[12] = "CollideKill"; // 0x006EDF88
+
+extern "C" const char gszTxtField_CollideType[12] = "CollideType"; // 0x006EDF94
+
+extern "C" const char gszTxtField_SubStop[8] = "SubStop"; // 0x006EDFA0
+
+extern "C" const char gszTxtField_SubStart[12] = "SubStart"; // 0x006EDFA8
+
+extern "C" const char gszTxtField_SubLoop[8] = "SubLoop"; // 0x006EDFB4
+
+extern "C" const char gszTxtField_RandStart[12] = "RandStart"; // 0x006EDFBC
+
+extern "C" const char gszTxtField_AnimLen[8] = "AnimLen"; // 0x006EDFC8
+
+extern "C" const char gszTxtField_CelFile[8] = "CelFile"; // 0x006EDFD0
+
+extern "C" const char gszTxtField_LoopAnim[12] = "LoopAnim"; // 0x006EDFD8
+
+extern "C" const char gszTxtField_Activate[12] = "Activate"; // 0x006EDFE4
+
+extern "C" const char gszTxtField_InitSteps[12] = "InitSteps"; // 0x006EDFF0
+
+extern "C" const char gszTxtField_Flicker[8] = "Flicker"; // 0x006EDFFC
+
+extern "C" const char gszTxtField_Light[8] = "Light"; // 0x006EE004
+
+extern "C" const char gszTxtField_Holy[8] = "Holy"; // 0x006EE00C
+
+extern "C" const char gszTxtField_Accel[8] = "Accel"; // 0x006EE014
+
+extern "C" const char gszTxtField_MaxVel[8] = "MaxVel"; // 0x006EE01C
+
+extern "C" const char gszTxtField_VelLev[8] = "VelLev"; // 0x006EE024
+
+extern "C" const char gszTxtField_Vel[4] = "Vel"; // 0x006EE02C
+
+extern "C" const char gszTxtField_Half2HSrc[12] = "Half2HSrc"; // 0x006EE030
+
+extern "C" const char gszTxtField_SrcMissDmg[12] = "SrcMissDmg"; // 0x006EE03C
+
+extern "C" const char gszTxtField_SrcDamage[12] = "SrcDamage"; // 0x006EE048
+
+extern "C" const char gszTxtField_CltSrcTown[12] = "CltSrcTown"; // 0x006EE054
+
+extern "C" const char gszTxtField_MaxELev5[12] = "MaxELev5"; // 0x006EE060
+
+extern "C" const char gszTxtField_MaxELev4[12] = "MaxELev4"; // 0x006EE06C
+
+extern "C" const char gszTxtField_MaxELev3[12] = "MaxELev3"; // 0x006EE078
+
+extern "C" const char gszTxtField_MaxELev2[12] = "MaxELev2"; // 0x006EE084
+
+extern "C" const char gszTxtField_MaxELev1[12] = "MaxELev1"; // 0x006EE090
+
+extern "C" const char gszTxtField_MinELev5[12] = "MinELev5"; // 0x006EE09C
+
+extern "C" const char gszTxtField_MinELev4[12] = "MinELev4"; // 0x006EE0A8
+
+extern "C" const char gszTxtField_MinELev3[12] = "MinELev3"; // 0x006EE0B4
+
+extern "C" const char gszTxtField_MinELev2[12] = "MinELev2"; // 0x006EE0C0
+
+extern "C" const char gszTxtField_MinELev1[12] = "MinELev1"; // 0x006EE0CC
+
+extern "C" const char gszTxtField_MaxDamage[12] = "MaxDamage"; // 0x006EE0D8
+
+extern "C" const char gszTxtField_MinDamage[12] = "MinDamage"; // 0x006EE0E4
+
+extern "C" const char gszTxtField_Skill[8] = "Skill"; // 0x006EE0F0
+
+extern "C" const char gszTxtField_MissileSkill[16] = "MissileSkill"; // 0x006EE0F8
+
+extern "C" const char gszTxtField_zoffset[8] = "zoffset"; // 0x006EE108
+
+extern "C" const char gszTxtField_yoffset[8] = "yoffset"; // 0x006EE110
+
+extern "C" const char gszTxtField_xoffset[8] = "xoffset"; // 0x006EE118
+
+extern "C" const char gszTxtField_animrate[12] = "animrate"; // 0x006EE120
+
+extern "C" const char gszTxtField_KnockBack[12] = "KnockBack"; // 0x006EE12C
+
+extern "C" const char gszTxtField_LevRange[12] = "LevRange"; // 0x006EE138
+
+extern "C" const char gszTxtField_Range[8] = "Range"; // 0x006EE144
+
+extern "C" const char gszTxtField_CltHitSubMissile4[20] = "CltHitSubMissile4"; // 0x006EE14C
+
+extern "C" const char gszTxtField_CltHitSubMissile3[20] = "CltHitSubMissile3"; // 0x006EE160
+
+extern "C" const char gszTxtField_CltHitSubMissile2[20] = "CltHitSubMissile2"; // 0x006EE174
+
+extern "C" const char gszTxtField_CltHitSubMissile1[20] = "CltHitSubMissile1"; // 0x006EE188
+
+extern "C" const char gszTxtField_CltSubMissile3[16] = "CltSubMissile3"; // 0x006EE19C
+
+extern "C" const char gszTxtField_CltSubMissile2[16] = "CltSubMissile2"; // 0x006EE1AC
+
+extern "C" const char gszTxtField_CltSubMissile1[16] = "CltSubMissile1"; // 0x006EE1BC
+
+extern "C" const char gszTxtField_HitSubMissile4[16] = "HitSubMissile4"; // 0x006EE1CC
+
+extern "C" const char gszTxtField_HitSubMissile3[16] = "HitSubMissile3"; // 0x006EE1DC
+
+extern "C" const char gszTxtField_HitSubMissile2[16] = "HitSubMissile2"; // 0x006EE1EC
+
+extern "C" const char gszTxtField_HitSubMissile1[16] = "HitSubMissile1"; // 0x006EE1FC
+
+extern "C" const char gszTxtField_SubMissile3[12] = "SubMissile3"; // 0x006EE20C
+
+extern "C" const char gszTxtField_SubMissile2[12] = "SubMissile2"; // 0x006EE218
+
+extern "C" const char gszTxtField_SubMissile1[12] = "SubMissile1"; // 0x006EE224
+
+extern "C" const char gszTxtField_ExplosionMissile[20] = "ExplosionMissile"; // 0x006EE230
+
+extern "C" const char gszTxtField_ProgOverlay[12] = "ProgOverlay"; // 0x006EE244
+
+extern "C" const char gszTxtField_ProgSound[12] = "ProgSound"; // 0x006EE250
+
+extern "C" const char gszTxtField_TravelSound[12] = "TravelSound"; // 0x006EE25C
+
+extern "C" const char gszTxtField_DmgCalc1[12] = "DmgCalc1"; // 0x006EE268
+
+extern "C" const char gszTxtField_dParam2[8] = "dParam2"; // 0x006EE274
+
+extern "C" const char gszTxtField_dParam1[8] = "dParam1"; // 0x006EE27C
+
+extern "C" const char gszTxtField_CHitCalc1[12] = "CHitCalc1"; // 0x006EE284
+
+extern "C" const char gszTxtField_cHitPar3[12] = "cHitPar3"; // 0x006EE290
+
+extern "C" const char gszTxtField_cHitPar2[12] = "cHitPar2"; // 0x006EE29C
+
+extern "C" const char gszTxtField_cHitPar1[12] = "cHitPar1"; // 0x006EE2A8
+
+extern "C" const char gszTxtField_SHitCalc1[12] = "SHitCalc1"; // 0x006EE2B4
+
+extern "C" const char gszTxtField_sHitPar3[12] = "sHitPar3"; // 0x006EE2C0
+
+extern "C" const char gszTxtField_sHitPar2[12] = "sHitPar2"; // 0x006EE2CC
+
+extern "C" const char gszTxtField_sHitPar1[12] = "sHitPar1"; // 0x006EE2D8
+
+extern "C" const char gszTxtField_CltCalc1[12] = "CltCalc1"; // 0x006EE2E4
+
+extern "C" const char gszTxtField_CltParam5[12] = "CltParam5"; // 0x006EE2F0
+
+extern "C" const char gszTxtField_CltParam4[12] = "CltParam4"; // 0x006EE2FC
+
+extern "C" const char gszTxtField_CltParam3[12] = "CltParam3"; // 0x006EE308
+
+extern "C" const char gszTxtField_CltParam2[12] = "CltParam2"; // 0x006EE314
+
+extern "C" const char gszTxtField_CltParam1[12] = "CltParam1"; // 0x006EE320
+
+extern "C" const char gszTxtField_SrvCalc1[12] = "SrvCalc1"; // 0x006EE32C
+
+extern "C" const char gszTxtField_pSrvDmgFunc[12] = "pSrvDmgFunc"; // 0x006EE338
+
+extern "C" const char gszTxtField_pSrvHitFunc[12] = "pSrvHitFunc"; // 0x006EE344
+
+extern "C" const char gszTxtField_pSrvDoFunc[12] = "pSrvDoFunc"; // 0x006EE350
+
+extern "C" const char gszTxtField_pCltHitFunc[12] = "pCltHitFunc"; // 0x006EE35C
+
+extern "C" const char gszTxtField_pCltDoFunc[12] = "pCltDoFunc"; // 0x006EE368
+
+extern "C" const char gszTxtField_SrcTown[8] = "SrcTown"; // 0x006EE374
+
+extern "C" const char gszTxtField_Town[8] = "Town"; // 0x006EE37C
+
+extern "C" const char gszTxtField_ReturnFire[12] = "ReturnFire"; // 0x006EE384
+
+extern "C" const char gszTxtField_ApplyMastery[16] = "ApplyMastery"; // 0x006EE390
+
+extern "C" const char gszTxtField_SoftHit[8] = "SoftHit"; // 0x006EE3A0
+
+extern "C" const char gszTxtField_GetHit[8] = "GetHit"; // 0x006EE3A8
+
+extern "C" const char gszTxtField_ClientSend[12] = "ClientSend"; // 0x006EE3B0
+
+extern "C" const char gszTxtField_NoUniqueMod[12] = "NoUniqueMod"; // 0x006EE3BC
+
+extern "C" const char gszTxtField_NoMultiShot[12] = "NoMultiShot"; // 0x006EE3C8
+
+extern "C" const char gszTxtField_CanDestroy[12] = "CanDestroy"; // 0x006EE3D4
+
+extern "C" const char gszTxtField_CanSlow[8] = "CanSlow"; // 0x006EE3E0
+
+extern "C" const char gszTxtField_Pierce[8] = "Pierce"; // 0x006EE3E8
+
+extern "C" const char gszTxtField_Explosion[12] = "Explosion"; // 0x006EE3F0
+
+extern "C" const char gszTxtField_LastCollide[12] = "LastCollide"; // 0x006EE3FC
+
+extern "C" const char gszTxtField_Missile[8] = "Missile"; // 0x006EE408
+
+extern "C" unsigned char gData_0074669C[4] = { 0 }; // 0x0074669C

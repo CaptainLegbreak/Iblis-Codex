@@ -1300,4 +1300,24 @@ int gaDDrawCapsTypes[8] = { 2, 2, 2, 1, 1, 0, 1, 0 }; // 0x0072F7D0
 
 unsigned long gdwDDrawDebugFontTextColor = 0xFFFFFF; // 0x0072F7F0
 
+extern "C" void __cdecl DDDEBUGFONT_DebugPrintf(); // 0x00512680
+void __stdcall DDRAW_CelDrawHilight(int, int); // 0x005123A0
+void __fastcall DDSMACK_DecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x00513400
+void __fastcall DDSMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x005135F0
+int __fastcall DDRAW_CelDraw(void*, int, int, unsigned int, int, void*); // 0x00511FB0
+int __fastcall DDRAW_CelDrawColor(void*, int, int, unsigned int, int, int); // 0x005120A0
+void __fastcall DDRAW_CelDrawEx(D2GfxDataStrc*, int, int, int, int, int); // 0x005121A0
+void __fastcall DDRAW_CelDrawClipped(D2GfxDataStrc*, int, int, const D2BoundsStrc*, int); // 0x00512250
+void __fastcall DDRAW_CelDrawShadow(D2GfxDataStrc*, int, int); // 0x005122E0
+extern "C" void __cdecl DDRAW_DebugFillBackBuffer(); // 0x005123B0
+void __fastcall DDRAW_DrawLine(int, int, int, int, unsigned char, int); // 0x00512930
+void __fastcall DDRAW_UtilDiamond(tagRECT*, int); // 0x00512C20
+void __fastcall DDRAW_UtilRect(tagRECT*, int); // 0x00512CE0
+int __fastcall DDRAW_ShadowTileDraw(D2TileLibraryEntryStrc*, int, int, void*, int); // 0x00512F90
+int __fastcall DDRAW_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, unsigned char*, int, int); // 0x005130A0
+int __fastcall DDRAW_TileDrawLit(D2TileLibraryEntryStrc*, int, int, unsigned char*, int); // 0x005131B0
+int __fastcall GLVERTEX_CelFlatSpriteDraw(void*, int, int, unsigned int, int, int, void*); // 0x00512410
+
+extern "C" const char gszDirectDrawCreateFailed[25] = "DirectDrawCreate failed!"; // 0x006DE1B4
+
 #include "gen/data/Source/D2DDraw/Src/ddCore.inc"

@@ -1309,4 +1309,6 @@ void __cdecl SOUNDINST_ToggleHints()
 }
 
 
-#include "gen/data/Source/D2Client/Sound/SoundInst.inc"
+int gnSfxVolume = 100; // 0x00727564
+
+int gnEnvVolume = 100; // 0x00727568

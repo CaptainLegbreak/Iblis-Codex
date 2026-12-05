@@ -1946,6 +1946,6 @@ void __cdecl HIREABLES_DrawPetIcons()
     }
 }
 
-#include "gen/data/Source/D2Client/UI/Hireables.inc"
+unsigned long gdwHelpMenu = 0xFFFFFFFF; // 0x00722310
 unsigned long gdwShowHpText_007BEFDC; // 0x007BEFDC
 unsigned long gdwShowMpText_007BEFE0; // 0x007BEFE0

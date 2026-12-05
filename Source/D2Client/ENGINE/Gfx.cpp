@@ -4677,4 +4677,28 @@ void __fastcall GFX_RefreshPathTarget(D2UnitStrc* pUnit)
     }
 }
 
-#include "gen/data/Source/D2Client/ENGINE/Gfx.inc"
+extern "C" const char gszPathFormat[6] = "%s\\%s"; // 0x006D4124
+
+extern const char* const gaszHashedFileNames[5] = { // 0x006D6C30
+    "cmncof_a1.d2",
+    "cmncof_a2.d2",
+    "cmncof_a3.d2",
+    "cmncof_a4.d2",
+    "cmncof_a6.d2"
+};
+
+extern "C" const char gszMonstersDir[21] = "DATA\\GLOBAL\\MONSTERS"; // 0x006D6CAC
+
+extern "C" const char gszAsyncLoadFailed[100] = "sAsyncLoadBlock failed on async:%d unittype:%d unitclass:%d unitmode:%d weaponclass:%d wclass:%d\n"; // 0x006D6CC8
+
+int gaPlayerModes[8] = { 5, 6, 1, 2, 3, 7, 10, 4 }; // 0x00712AA0
+
+unsigned int gnPlayerModeCount = 8; // 0x00712AC0
+
+int gaCofModes[15] = { 12, 0, 1, 2, 15, 4, 3, 5, 7, 6, 13, 8, 9, 10, 11 }; // 0x00712AC4
+
+int gnCofModeCount = 15; // 0x00712B00
+
+D2CofModeEntryStrc gaCofModeCodes[1] = { { 0x20206867, 13 } }; // 0x00712B04
+
+unsigned int gnCofModeCodeCount = 1; // 0x00712B0C

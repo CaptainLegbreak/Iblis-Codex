@@ -183,4 +183,4 @@ int __fastcall DRLGOUTDOORS_TestOutdoorLevelPreset(D2DrlgLevelStrc* pLevel, int 
     return 1;
 }
 
-#include "gen/data/Source/D2Common/DRLG/Outdoors_00674040.inc"
+extern const D2OutdoorOffsetStrc gaOutLinkVisOffsets[4] = { { -4, 4 }, { 4, -4 }, { 12, 4 }, { 4, 12 } }; // 0x006F05D8

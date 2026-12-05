@@ -735,4 +735,21 @@ void __cdecl SOUNDHDR_TickSound()
     }
 }
 
-#include "gen/data/Source/D2Client/Sound/SoundHdr.inc"
+extern "C" const char* gData_00721D18[16] = { // 0x00721D18
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};

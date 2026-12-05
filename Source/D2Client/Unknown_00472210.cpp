@@ -1489,7 +1489,21 @@ void __cdecl GFX_UpdateWeather()
     }
 }
 
-#include "gen/data/Source/D2Client/Unknown_00472210.inc"
+extern const D2PeriodLightStrc gaPeriodLights[4] = { { 80, 200 }, { 64, 160 }, { 32, 80 }, { 64, 160 } }; // 0x006D6E40
+
+extern const D2WeatherLineStrc gaWeatherLines[9] = { // 0x006D6E78
+    { 0, 0, 0, 1 },
+    { -1, -1, 0, 0 },
+    { 0, -1, 0, 1 },
+    { 1, 0, -1, 1 },
+    { 1, 0, 0, 1 },
+    { 2, -1, -1, 1 },
+    { 1, 1, -2, -1 },
+    { 2, 1, -2, -1 },
+    { 2, -1, -2, 2 }
+};
+
+int gbPlayThunderSound = 1; // 0x00712B4C
 int gnWeatherAngle; // 0x007A89C4
 int gnPhaseLevel; // 0x007A89E0
 int gnTargetAngle; // 0x007A89F8

@@ -3109,4 +3109,11 @@ char gszEnumerationClass[20] = "Enumeration Class"; // 0x0074C044
 
 char gszEnumerationWindow[24] = "Direct3D Enumeration"; // 0x0074C058
 
+void __cdecl D3DSPRITE_DebugFillBackBuffer(); // 0x006B7100
+void __cdecl D3D_PerspectiveClearScale(); // 0x006B9A00
+
+extern const char gszCutscene[47] = "Failed to create primary surface for cutscenes"; // 0x006DE0F4
+
+extern "C" const char gszD3DCoreFile[18] = ".\\Src\\d3dCore.cpp"; // 0x006FC120
+
 #include "gen/data/Source/D2Direct3D/Src/d3dCore.inc"

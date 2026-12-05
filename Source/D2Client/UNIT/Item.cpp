@@ -3483,4 +3483,34 @@ int __fastcall ITEM_GetTargetPosition(D2UnitStrc* pUnit, int* pX, int* pY)
     return 1;
 }
 
+int __fastcall SKILLDESC_OwnerMissileEvent(int, D2UnitStrc*, D2UnitStrc*, int, int, int); // 0x004E3D70
+
+extern "C" const char* gData_007279EC[15] = { // 0x007279EC
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+extern "C" int gnTable_00727A28[5] = { 0, 1, 4, 2, 6 }; // 0x00727A28
+
+extern "C" unsigned int gnTableCount = 5; // 0x00727A3C
+
+int gaCursorKind[2] = { 0, 2 }; // 0x00727A40
+
+unsigned int gnCursorKindCount = 2; // 0x00727A48
+
+extern "C" unsigned char gData_00727A4C[4] = { 0 }; // 0x00727A4C
+
 #include "gen/data/Source/D2Client/UNIT/Item.inc"

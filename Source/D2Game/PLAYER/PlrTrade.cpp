@@ -2907,4 +2907,6 @@ int __fastcall D2GAME_PLRTRADE_IsInteractingWithPlayer(D2GameStrc* pGame, D2Unit
     return 0;
 }
 
-#include "gen/data/Source/D2Game/PLAYER/PlrTrade.inc"
+extern const CubeOutputFunc gpfnCubeOutputFunctions[4] = { // 0x006E11C8
+    0, &PLRTRADE_CreateCowPortal, &PLRTRADE_CreateUberRunPortal, &PLRTRADE_CreateUberFinalePortal
+};

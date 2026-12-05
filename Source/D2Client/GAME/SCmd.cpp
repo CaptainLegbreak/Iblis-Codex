@@ -3123,4 +3123,25 @@ void __fastcall SCMD_ProcessPackets(unsigned char* pData, int nSize)
 
 
 
+extern "C" void __cdecl sub_0045F190(); // 0x0045F190
+
+extern "C" const char* gData_00711490[16] = { // 0x00711490
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};
+
 #include "gen/data/Source/D2Client/GAME/SCmd.inc"

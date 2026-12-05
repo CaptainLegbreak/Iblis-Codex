@@ -182,7 +182,9 @@ int __stdcall DATATBLS_IsFieldPathBlocked(D2FieldStrc* pField, D2ActiveRoomStrc*
     return 0;
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/FieldTbls.inc"
+int gnFieldXOffsets[9] = { 0, 1, 1, 1, 0, -1, -1, -1, 0 }; // 0x00749780
+
+int gnFieldYOffsets[9] = { -1, -1, 0, 1, 1, 1, 0, -1, 0 }; // 0x007497A4
 
 // 0x0066A700
 int __fastcall DATATBLS_LoadExpFieldD2(void* hArchive)

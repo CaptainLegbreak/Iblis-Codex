@@ -1048,4 +1048,33 @@ void __fastcall SPELLSEL_DrawSkillSlot(D2SkillsTxt* skills,int owner,int charges
  }
 }
 
-#include "gen/data/Source/D2Client/UI/spellsel.inc"
+extern "C" const char gszFormatI[3] = "%i"; // 0x006D6454
+
+extern "C" const char* gData_00724A80[16] = { // 0x00724A80
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};
+
+D2UiCelFileStrc gaSkillIconCels[7] = { // 0x00724AC0
+    { 0, "Spells\\AmSkillicon" },
+    { 0, "Spells\\SoSkillicon" },
+    { 0, "Spells\\NeSkillicon" },
+    { 0, "Spells\\PaSkillicon" },
+    { 0, "Spells\\BaSkillicon" },
+    { 0, "Spells\\DrSkillicon" },
+    { 0, "Spells\\AsSkillicon" }
+};

@@ -3036,5 +3036,7 @@ int __stdcall ITEMMODS_EvaluateItemFormula(D2UnitStrc* pUnit, D2UnitStrc* pItem,
     return DATATBLS_CalcEvaluateExpression(&sgptDataTables->pItemsCode[nCalc], sgptDataTables->nItemsCodeSize - nCalc, STATLIST_ReturnZero, gpItemsCalcFunctions, gnItemsCalcFunctions, &pItemCalc);
 }
 
+int gnItemsCalcFunctions = 4; // 0x0074465C
+
 #include "gen/data/Source/D2Common/Stats/StatsEx.inc"
 #include "D2CommonApi.h"

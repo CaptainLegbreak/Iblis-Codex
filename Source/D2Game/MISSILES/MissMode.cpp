@@ -5827,4 +5827,394 @@ int __fastcall MISSMODE_SrvDo01_BasicMissile(D2GameStrc* pGame, D2UnitStrc* pMis
 struct D2LevelsTxt;
 
 
+extern "C" void __cdecl MISSMODE_SrvDo37_Unused(); // 0x005B0AA0
+extern "C" void __cdecl sub_005AE520(); // 0x005AE520
+extern "C" void __cdecl sub_005AFB80(); // 0x005AFB80
+extern "C" void __cdecl AITHINK_Fn002_Skeleton(); // 0x005EFCF0
+extern "C" void __cdecl AITHINK_Fn004_Bighead(); // 0x005EFF50
+extern "C" void __cdecl AITHINK_Fn005_BloodHawk(); // 0x005F00E0
+extern "C" void __cdecl AITHINK_Fn006_Fallen(); // 0x005F02C0
+extern "C" void __cdecl AITHINK_Fn007_Brute(); // 0x005EFB80
+extern "C" void __cdecl AITHINK_Fn010_CorruptRogue(); // 0x005F0B00
+extern "C" void __cdecl AITHINK_Fn011_Baboon(); // 0x005F0CD0
+extern "C" void __cdecl AITHINK_Fn013_FallenShaman(); // 0x005F1440
+extern "C" void __cdecl AITHINK_Fn014_QuillRat(); // 0x005F1140
+extern "C" void __cdecl AITHINK_Fn015_SandMaggot(); // 0x005F1800
+extern "C" void __cdecl AITHINK_Fn016_ClawViper(); // 0x005F1B60
+extern "C" void __cdecl AITHINK_Fn017_SandLeaper(); // 0x005F20A0
+extern "C" void __cdecl AITHINK_Fn020_Scarab(); // 0x005F2540
+extern "C" void __cdecl AITHINK_Fn021_Mummy(); // 0x005F2850
+extern "C" void __cdecl AITHINK_Fn024_Mosquito(); // 0x005F3730
+extern "C" void __cdecl AITHINK_Fn026_Arach(); // 0x005F4510
+extern "C" void __cdecl AITHINK_Fn027_ThornHulk(); // 0x005F4850
+extern "C" void __cdecl AITHINK_Fn029_BatDemon(); // 0x005F5040
+extern "C" void __cdecl AITHINK_Fn032_Npc(); // 0x005E7130
+extern "C" void __cdecl AITHINK_Fn033_HellMeteor(); // 0x005F56D0
+extern "C" void __cdecl AITHINK_Fn034_Andariel(); // 0x005F5830
+extern "C" void __cdecl AITHINK_Fn035_CorruptArcher(); // 0x005F5A20
+extern "C" void __cdecl AITHINK_Fn036_CorruptLancer(); // 0x005F5D50
+extern "C" void __cdecl AITHINK_Fn037_SkeletonBow(); // 0x005F6070
+extern "C" void __cdecl AITHINK_Fn038_MaggotLarva(); // 0x005F6220
+extern "C" void __cdecl AITHINK_Fn039_PinHead(); // 0x005F6340
+extern "C" void __cdecl AITHINK_Fn040_MaggotEgg(); // 0x005F6530
+extern "C" void __cdecl AITHINK_Fn041_Towner(); // 0x005E7540
+extern "C" void __cdecl AITHINK_Fn042_Vendor(); // 0x005E9E00
+extern "C" void __cdecl AITHINK_Fn043_FoulCrowNest(); // 0x005F6650
+extern "C" void __cdecl AITHINK_Fn044_Duriel(); // 0x005F67B0
+extern "C" void __cdecl AITHINK_Fn045_Sarcophagus(); // 0x005F6A10
+extern "C" void __cdecl AITHINK_Fn047_FlyingScimitar(); // 0x005F6CA0
+extern "C" void __cdecl AITHINK_Fn048_ZakarumZealot(); // 0x005F6E60
+extern "C" void __cdecl AITHINK_Fn049_ZakarumPriest(); // 0x005F72D0
+extern "C" void __cdecl AITHINK_Fn052_FrogDemon(); // 0x005F8260
+extern "C" void __cdecl AITHINK_Fn053_Summoner(); // 0x005F85C0
+extern "C" void __cdecl AITHINK_Fn055_Izual(); // 0x005F89B0
+extern "C" void __cdecl AITHINK_Fn056_Tentacle(); // 0x005F8F80
+extern "C" void __cdecl AITHINK_Fn058_Navi(); // 0x005E7E20
+extern "C" void __cdecl AITHINK_Fn060_GoodNpcRanged(); // 0x005E7AC0
+extern "C" void __cdecl AITHINK_Fn062_TownRogue(); // 0x005E7D60
+extern "C" void __cdecl AITHINK_Fn064_SkeletonMage(); // 0x005F96C0
+extern "C" void __cdecl AITHINK_Fn065_FetishShaman(); // 0x005F9A80
+extern "C" void __cdecl AITHINK_Fn066_SandMaggotQueen(); // 0x005F9CF0
+extern "C" void __cdecl AITHINK_Fn067_NecroPet(); // 0x005E4CF0
+extern "C" void __cdecl AITHINK_Fn068_VileMother(); // 0x005FA010
+extern "C" void __cdecl AITHINK_Fn069_VileDog(); // 0x005FA280
+extern "C" void __cdecl AITHINK_Fn070_FingerMage(); // 0x005FA380
+extern "C" void __cdecl AITHINK_Fn072_DoomKnight(); // 0x005FAA90
+extern "C" void __cdecl AITHINK_Fn073_AbyssKnight(); // 0x005FAB80
+extern "C" void __cdecl AITHINK_Fn074_OblivionKnight(); // 0x005FAF00
+extern "C" void __cdecl AITHINK_Fn075_QuillMother(); // 0x005FB2A0
+extern "C" void __cdecl AITHINK_Fn077_TrapMissile(); // 0x005FB5B0
+extern "C" void __cdecl AITHINK_Fn078_TrapRightArrow(); // 0x005FB6C0
+extern "C" void __cdecl AITHINK_Fn079_TrapLeftArrow(); // 0x005FB7E0
+extern "C" void __cdecl AITHINK_Fn081_JarJar(); // 0x005E7590
+extern "C" void __cdecl AITHINK_Fn084_BoneWall(); // 0x005E0400
+extern "C" void __cdecl AITHINK_Fn087_TrapMelee(); // 0x005FBA60
+extern "C" void __cdecl AITHINK_Fn088_7TIllusion(); // 0x005EA080
+extern "C" void __cdecl AITHINK_Fn089_Megademon(); // 0x005E0C80
+extern "C" void __cdecl AITHINK_Fn090_Griswold(); // 0x005E5AC0
+extern "C" void __cdecl AITHINK_Fn093_ArcaneTower(); // 0x005E0F60
+extern "C" void __cdecl AITHINK_Fn094_DesertTurret(); // 0x005E0980
+extern "C" void __cdecl AITHINK_Fn095_PantherJavelin(); // 0x005E1080
+extern "C" void __cdecl AITHINK_Fn096_FetishBlowgun(); // 0x005E1250
+extern "C" void __cdecl AITHINK_Fn097_Spirit(); // 0x005E3840
+extern "C" void __cdecl AITHINK_Fn098_Smith(); // 0x005E3890
+extern "C" void __cdecl AITHINK_Fn099_TrappedSoul(); // 0x005E9F10
+extern "C" void __cdecl AITHINK_Fn101_AssassinSentry(); // 0x005EA3D0
+extern "C" void __cdecl AITHINK_Fn102_BladeCreeper(); // 0x005EA540
+extern "C" void __cdecl AITHINK_Fn103_InvisoPet(); // 0x005EA7A0
+extern "C" void __cdecl AITHINK_Fn107_Raven(); // 0x005ECC10
+extern "C" void __cdecl AITHINK_Fn108_DruidWolf(); // 0x005ED710
+extern "C" void __cdecl AITHINK_Fn109_Totem(); // 0x005ED9E0
+extern "C" void __cdecl AITHINK_Fn110_Vines(); // 0x005EC6C0
+extern "C" void __cdecl AITHINK_Fn112_DruidBear(); // 0x005ED730
+extern "C" void __cdecl AITHINK_Fn113_SiegeTower(); // 0x005E1860
+extern "C" void __cdecl AITHINK_Fn114_ReanimatedHorde(); // 0x005E1540
+extern "C" void __cdecl AITHINK_Fn115_SiegeBeast(); // 0x005E1900
+extern "C" void __cdecl AITHINK_Fn116_Minion(); // 0x005E1B60
+extern "C" void __cdecl AITHINK_Fn118_Succubus(); // 0x005E1E00
+extern "C" void __cdecl AITHINK_Fn119_SuccubusWitch(); // 0x005E2120
+extern "C" void __cdecl AITHINK_Fn120_Overseer(); // 0x005E27A0
+extern "C" void __cdecl AITHINK_Fn121_MinionSpawner(); // 0x005E2BD0
+extern "C" void __cdecl AITHINK_Fn123_Catapult(); // 0x005E34C0
+extern "C" void __cdecl AITHINK_Fn125_BloodLord(); // 0x005E36F0
+extern "C" void __cdecl AITHINK_Fn129_GenericSpawner(); // 0x005E61B0
+extern "C" void __cdecl AITHINK_Fn132_AncientStatue(); // 0x005EEAA0
+extern "C" void __cdecl AITHINK_Fn133_Ancient(); // 0x005EF1A0
+extern "C" void __cdecl AITHINK_Fn135_BaalCrab(); // 0x005FCFE0
+extern "C" void __cdecl AITHINK_Fn136_BaalTaunt(); // 0x005EF710
+extern "C" void __cdecl AITHINK_Fn137_PutridDefiler(); // 0x005EFA90
+extern "C" void __cdecl AITHINK_Fn138_BaalToStairs(); // 0x005EF620
+extern "C" void __cdecl AITHINK_Fn140_BaalCrabClone(); // 0x005FD210
+extern "C" void __cdecl AITHINK_Fn141_BaalMinion(); // 0x005EF910
+extern "C" void __cdecl AITHINK_Fn142_ClawViperEx(); // 0x005F1DE0
+extern "C" void __cdecl AITHINK_Fn144_UberIzual(); // 0x005F8C80
+extern "C" void __cdecl AITHINK_Fn145_UberBaal(); // 0x005FD200
+extern "C" void __cdecl AITHINK_Fn146_UberMephisto(); // 0x005F81C0
+extern "C" void __cdecl AITHINK_Fn147_UberDiablo(); // 0x005E9DF0
+extern "C" void __cdecl AITHINK_InitializeRaven(); // 0x005ECB70
+extern "C" void __cdecl sub_005B0CD0(); // 0x005B0CD0
+extern "C" void __cdecl sub_005E0160(); // 0x005E0160
+extern "C" void __cdecl AITHINK_Fn083_MosquitoNest(); // 0x005E0260
+extern "C" void __cdecl AITHINK_InitializeBoneWallLifetime(); // 0x005E0390
+extern "C" void __cdecl AITHINK_Fn085_HighPriest(); // 0x005E0490
+extern "C" void __cdecl sub_005E1D30(); // 0x005E1D30
+extern "C" void __cdecl AITHINK_InitializeImpMountTarget(); // 0x005E2FD0
+extern "C" void __cdecl sub_005E2FF0(); // 0x005E2FF0
+extern "C" void __cdecl sub_005E3530(); // 0x005E3530
+extern "C" void __cdecl sub_005E5280(); // 0x005E5280
+extern "C" void __cdecl sub_005E52D0(); // 0x005E52D0
+extern "C" void __cdecl AITHINK_InitializeGenericSpawner(); // 0x005E6190
+extern "C" void __cdecl AITHINK_ResetBloodRavenReturnState(); // 0x005E6300
+extern "C" void __cdecl AITHINK_Fn059_BloodRaven(); // 0x005E6320
+extern "C" void __cdecl AITHINK_Fn054_NpcStationary(); // 0x005E73A0
+extern "C" void __cdecl AITHINK_Fn031_NpcOutOfTown(); // 0x005E7880
+extern "C" void __cdecl AITHINK_Fn100_Idle_Buffy(); // 0x005E7F50
+extern "C" void __cdecl AITHINK_ResetAiAndPreserveHomeCommand(); // 0x005E8480
+extern "C" void __cdecl sub_005E9170(); // 0x005E9170
+extern "C" void __cdecl AITHINK_Fn086_Hydra(); // 0x005E9E60
+extern "C" void __cdecl AITHINK_Fn091_DarkWanderer(); // 0x005EA130
+extern "C" void __cdecl AITHINK_InitializeAssassinSentry(); // 0x005EA290
+extern "C" void __cdecl AITHINK_InitializeBladeCreeper(); // 0x005EA510
+extern "C" void __cdecl sub_005EA980(); // 0x005EA980
+extern "C" void __cdecl AITHINK_InitializeShadowWarrior(); // 0x005EAF50
+extern "C" void __cdecl AITHINK_Fn105_ShadowWarrior(); // 0x005EAFA0
+extern "C" void __cdecl AITHINK_InitializeShadowMaster(); // 0x005EB490
+extern "C" void __cdecl AITHINK_InitializeShadowMasterAttackSkills(); // 0x005EB5C0
+extern "C" void __cdecl sub_005EB970(); // 0x005EB970
+extern "C" void __cdecl AITHINK_InitializeVineState(); // 0x005EC6A0
+extern "C" void __cdecl AITHINK_Fn111_CycleOfLife(); // 0x005EC8C0
+extern "C" void __cdecl sub_005EE040(); // 0x005EE040
+extern "C" void __cdecl sub_005EE3C0(); // 0x005EE3C0
+extern "C" void __cdecl sub_005EE5D0(); // 0x005EE5D0
+extern "C" void __cdecl sub_005EF320(); // 0x005EF320
+extern "C" void __cdecl sub_005EF820(); // 0x005EF820
+extern "C" void __cdecl AITHINK_Fn003_Zombie(); // 0x005EFE20
+extern "C" void __cdecl sub_005F0700(); // 0x005F0700
+extern "C" void __cdecl AITHINK_Fn009_Wraith(); // 0x005F0A20
+extern "C" void __cdecl AITHINK_Fn012_019_Goatman_Swarm(); // 0x005F12A0
+extern "C" void __cdecl AITHINK_SpecialFn015_SandMaggot(); // 0x005F1750
+extern "C" void __cdecl AITHINK_Fn018_PantherWoman(); // 0x005F22B0
+extern "C" void __cdecl AITHINK_Fn019_Swarm(); // 0x005F2460
+extern "C" void __cdecl sub_005F2B10(); // 0x005F2B10
+extern "C" void __cdecl sub_005F3170(); // 0x005F3170
+extern "C" void __cdecl AITHINK_Fn025_Willowisp(); // 0x005F39B0
+extern "C" void __cdecl sub_005F4A70(); // 0x005F4A70
+extern "C" void __cdecl AITHINK_BatDemon_HandleSpecialAiState(); // 0x005F4FD0
+extern "C" void __cdecl sub_005F53E0(); // 0x005F53E0
+extern "C" void __cdecl sub_005F6630_InitAiParamsFrame(); // 0x005F6630
+extern "C" void __cdecl AITHINK_Fn046_ElementalBeast(); // 0x005F6B70
+extern "C" void __cdecl sub_005F78B0(); // 0x005F78B0
+extern "C" void __cdecl sub_005F81D0(); // 0x005F81D0
+extern "C" void __cdecl sub_005F9270(); // 0x005F9270
+extern "C" void __cdecl sub_005F9490(); // 0x005F9490
+extern "C" void __cdecl sub_005F9950(); // 0x005F9950
+extern "C" void __cdecl sub_005FA710(); // 0x005FA710
+extern "C" void __cdecl AITHINK_Fn076_EvilHole(); // 0x005FB410
+extern "C" void __cdecl sub_005FB900(); // 0x005FB900
+extern "C" void __cdecl sub_005FB9B0(); // 0x005FB9B0
+extern "C" void __cdecl AIBAAL_RunSpecialAiState(); // 0x005FCF30
+extern "C" void __cdecl AITHINK_Fn130_DeathMauler(); // 0x005EE260
+extern "C" void __cdecl MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(); // 0x005AD050
+extern "C" void __cdecl MISSMODE_SrvDmg02_IceArrow_RoyalStrikeChaos(); // 0x005AD1B0
+extern "C" void __cdecl MISSMODE_SrvDmg03_Blaze_FireWall_ImmolationFire_MeteorFire(); // 0x005AD220
+extern "C" void __cdecl MISSMODE_SrvDmg04_IceBlast(); // 0x005AD290
+extern "C" void __cdecl MISSMODE_SrvDmg05_BlessedHammer(); // 0x005AD2F0
+extern "C" void __cdecl MISSMODE_SrvDmg06_MarkTargetNoTreasureClass(); // 0x005AD3A0
+extern "C" void __cdecl MISSMODE_SrvDmg07_Warcry_ShockWave(); // 0x005AD3E0
+extern "C" void __cdecl MISSMODE_SrvDmg08_EruptionCrack(); // 0x005AD450
+extern "C" void __cdecl MISSMODE_SrvDmg09_Twister(); // 0x005AD4A0
+extern "C" void __cdecl MISSMODE_SrvDmg10_BladesOfIceCubes(); // 0x005AD2B0
+extern "C" void __cdecl MISSMODE_SrvDmg11_RabiesContagion(); // 0x005AD530
+extern "C" void __cdecl MISSMODE_SrvDmg13_BlessedHammerEx(); // 0x005AD5C0
+extern "C" void __cdecl MISSMODE_SrvDmg14_MoltenBoulder(); // 0x005AD630
+extern "C" void __cdecl MISSMODE_SrvHit01_Fireball_ExplodingArrow_FreezingArrowExplosion(); // 0x005A9A70
+extern "C" void __cdecl MISSMODE_SrvHit02_PlagueJavelin_PoisonPotion(); // 0x005A9D80
+extern "C" void __cdecl MISSMODE_SrvHit03_ExplosivePotion_BombOnGround(); // 0x005A9F90
+extern "C" void __cdecl MISSMODE_SrvHit04_ExplodingArrow_FreezingArrow_RoyalStrikeMeteorCenter(); // 0x005B07A0
+extern "C" void __cdecl MISSMODE_SrvHit05_Unused(); // 0x005ABC40
+extern "C" void __cdecl MISSMODE_SrvHit06_Unused(); // 0x005AA1C0
+extern "C" void __cdecl MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(); // 0x005A9FB0
+extern "C" void __cdecl MISSMODE_SrvHit11_Unused(); // 0x005B0870
+extern "C" void __cdecl MISSMODE_SrvHit12_ChainLightning_LightningStrike(); // 0x005AA730
+extern "C" void __cdecl MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown(); // 0x005AA8B0
+extern "C" void __cdecl MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor(); // 0x005AABB0
+extern "C" void __cdecl MISSMODE_SrvHit15_SpiderGooLay(); // 0x005AAD40
+extern "C" void __cdecl MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(); // 0x005AAE10
+extern "C" void __cdecl MISSMODE_SrvHit18_Shout_BattleCommand_BattleOrders(); // 0x005AB0B0
+extern "C" void __cdecl MISSMODE_SrvHit19_FingerMageSpider(); // 0x005AB110
+extern "C" void __cdecl MISSMODE_SrvHit20_LightningFury(); // 0x005AB370
+extern "C" void __cdecl MISSMODE_SrvHit21_BattleCry(); // 0x005AB500
+extern "C" void __cdecl MISSMODE_SrvHit23_Unused(); // 0x005ACFC0
+extern "C" void __cdecl MISSMODE_SrvHit24_PantherPotOrange(); // 0x005A9BF0
+extern "C" void __cdecl MISSMODE_SrvHit25_PantherPotGreen(); // 0x005AB820
+extern "C" void __cdecl MISSMODE_SrvHit27_GrimWard(); // 0x005ABA00
+extern "C" void __cdecl MISSMODE_SrvHit28_GrimWardScare(); // 0x005ABA10
+extern "C" void __cdecl MISSMODE_SrvHit29_FrozenOrb(); // 0x005ABB00
+extern "C" void __cdecl MISSMODE_SrvHit31_FireHead(); // 0x005ABD70
+extern "C" void __cdecl MISSMODE_SrvHit32_CairnStones(); // 0x005ABE50
+extern "C" void __cdecl MISSMODE_SrvHit33_TowerChestSpawner(); // 0x005ABEB0
+extern "C" void __cdecl MISSMODE_SrvHit35_OrbMist(); // 0x005ABEE0
+extern "C" void __cdecl MISSMODE_SrvHit36_MissileInAir(); // 0x005ABF70
+extern "C" void __cdecl MISSMODE_SrvHit37_BladeCreeper(); // 0x005AC020
+extern "C" void __cdecl MISSMODE_SrvHit38_CatapultChargedBall(); // 0x005AC0A0
+extern "C" void __cdecl MISSMODE_SrvHit39_ImpSpawnMonsters(); // 0x005AC1D0
+extern "C" void __cdecl MISSMODE_SrvHit40_CatapultSpikeBall(); // 0x005AC250
+extern "C" void __cdecl MISSMODE_SrvHit44_ExplodingJavelin(); // 0x005A9E10
+extern "C" void __cdecl MISSMODE_SrvHit45_LightningTrailingJavelin(); // 0x005AC480
+extern "C" void __cdecl MISSMODE_SrvHit47_MoltenBoulder(); // 0x005AC550
+extern "C" void __cdecl MISSMODE_SrvHit50_PlagueVinesTrail(); // 0x005AC800
+extern "C" void __cdecl MISSMODE_SrvHit51_VolcanoDebris(); // 0x005AC870
+extern "C" void __cdecl MISSMODE_SrvHit52_BladeFury(); // 0x005AC940
+extern "C" void __cdecl MISSMODE_SrvHit53_RabiesContagion(); // 0x005ACA50
+extern "C" void __cdecl MISSMODE_SrvHit54_BaalSpawnMonsters(); // 0x005ACAF0
+extern "C" void __cdecl MISSMODE_SrvHit55_Baalnferno(); // 0x005ACB60
+extern "C" void __cdecl MISSMODE_SrvHit56_ArmageddonControl(); // 0x005ACC50
+extern "C" void __cdecl MISSMODE_SrvHit57_BaalFxControl(); // 0x005AD970
+extern "C" void __cdecl MISSMODE_SrvHit58_BaalTauntLightningControl(); // 0x005ACDF0
+extern "C" void __cdecl MISSMODE_SrvHit59_BaalTauntPoisonControl(); // 0x005ACF20
+extern "C" void __cdecl MISSMODE_SrvHit08_Blaze(); // 0x005AA180
+extern "C" void __cdecl MISSMODE_SrvHit09_ImmolationArrow(); // 0x005AA250
+extern "C" void __cdecl sub_005AA650(); // 0x005AA650
+extern "C" void __cdecl sub_005AAFB0(); // 0x005AAFB0
+extern "C" void __cdecl MISSMODE_SrvHit26_GrimWardStart(); // 0x005AB8D0
+extern "C" void __cdecl MISSMODE_SrvHit43_HealingVortex(); // 0x005AC350
+extern "C" void __cdecl MISSMODE_SrvHit48_MoltenBoulderEmerge(); // 0x005AC6D0
+extern "C" void __cdecl sub_005AD0F0(); // 0x005AD0F0
+extern "C" void __cdecl MISSMODE_SrvHit22_FistOfTheHeavensDelay(); // 0x005ADD20
+extern "C" void __cdecl AITHINK_Fn000(); // 0x005B0CC0
+extern "C" void __cdecl AITHINK_Fn127_NpcBarb(); // 0x005EDC50
+extern "C" void __cdecl AITHINK_InitializeNpcBarb(); // 0x005EDC40
+extern "C" void __cdecl AITHINK_InitializeNihlathak(); // 0x005EE5C0
+extern "C" void __cdecl AITHINK_InitializeBaalThrone(); // 0x005EF310
+
+extern const int gnMeteorSubmissileOffsetsX[18] = { 2, -2, 0, 0, -3, 0, 3, -1, 1, -1, 2, -4, -3, -1, 0, 1, 3, 4 }; // 0x006E2550
+
+extern const int gnMeteorSubmissileOffsetsY[18] = { -2, -2, 2, 5, 3, 3, 3, 2, 1, -1, -1, -2, -2, -3, -4, -3, -3, -2 }; // 0x006E2598
+
+extern const int gnSrvHit52_YOffsets[8] = { 0, 16, 16, 16, 0, -16, -16, -16 }; // 0x006E2A38
+
+extern const int gnSrvHit52_XOffsets[8] = { 16, 16, 0, -16, -16, -16, 0, 16 }; // 0x006E2A58
+
+extern const int gnSrvDo15_YPositions[64] = { // 0x006E2A78
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29,
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
+};
+
+extern const int gnSrvDo15_XPositions[64] = { // 0x006E2B78
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2,
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29
+};
+
+int gnMissileSrvDoFuncCount = 53; // 0x0073C71C
+
+MISSMODE_SRVDO gpfnMissileSrvDoFunctions[53] = { // 0x0073C768
+    0,
+    &MISSMODE_SrvDo01_BasicMissile,
+    &MISSMODE_SrvDo02_PlagueJavelin_PoisonJavelin_PoisonTrap,
+    &MISSMODE_SrvDo03_PoisonCloud_Blizzard_ThunderStorm_HandOfGod,
+    0,
+    &MISSMODE_SrvDo05_FireWall_ImmolationFire_MeteorFire_MoltenBoulderFirePath,
+    &MISSMODE_SrvDo06_MoltenBoulder_FireWallMaker,
+    &MISSMODE_SrvDo07_GuidedArrow_BoneSpirit,
+    &MISSMODE_SrvDo08_MonBlizzCenter,
+    &MISSMODE_SrvDo09_BatLightningBolt,
+    &MISSMODE_SrvDo10_BlizzardCenter,
+    &MISSMODE_SrvDo11_FingerMageSpider,
+    &MISSMODE_SrvDo12_DiabWallMaker,
+    &MISSMODE_SrvDo13_BoneWallMaker,
+    &MISSMODE_SrvDo14_GrimWard,
+    &MISSMODE_SrvDo15_FrozenOrb,
+    &MISSMODE_SrvDo16_FrozenOrbNova,
+    &MISSMODE_SrvDo17_CairnStones,
+    &MISSMODE_SrvDo18_TowerChestSpawner,
+    &MISSMODE_SrvDo19_RadamentDeath,
+    &MISSMODE_SrvDo20_BladeCreeper,
+    &MISSMODE_SrvDo21_Distraction,
+    &MISSMODE_SrvDo22_LightningTrailingJavelin,
+    &MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker,
+    &MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker,
+    &MISSMODE_SrvDo25_EruptionCenter,
+    &MISSMODE_SrvDo26_Vines_PlagueVines,
+    &MISSMODE_SrvDo27_Tornado,
+    &MISSMODE_SrvDo28_Volcano,
+    &MISSMODE_SrvDo29_RecyclerDelay,
+    &MISSMODE_SrvDo30_RabiesPlague,
+    &MISSMODE_SrvDo31_WakeOfDestructionMaker_BaalColdMaker,
+    &MISSMODE_SrvDo32_TigerFury,
+    &MISSMODE_SrvDo33_VineRecyclerDelay,
+    &MISSMODE_SrvDo34_BaalTauntControl,
+    &MISSMODE_SrvDo35_RoyalStrikeChaosIce,
+    &MISSMODE_SrvDo36_BaalFxControl,
+    &MISSMODE_SrvDo37_CreateTimedSubmissiles
+};
+
+int gnMissileSrvHitFnCount = 71; // 0x0073C83C
+
+MISSILESRVHITFN gpfMissileSrvHitFn[71] = { // 0x0073C840
+    0,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit01_Fireball_ExplodingArrow_FreezingArrowExplosion,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit02_PlagueJavelin_PoisonPotion,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit03_ExplosivePotion_BombOnGround,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit04_ExplodingArrow_FreezingArrow_RoyalStrikeMeteorCenter,
+    &MISSMODE_SrvHit05_CreateRadialSubmissiles,
+    &MISSMODE_SrvHit06_SpawnMonster,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit08_Blaze,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit09_ImmolationArrow,
+    &MISSMODE_SrvHit10_GuidedArrow_BoneSpirit,
+    &MISSMODE_SrvHit11_CreateHitSubmissiles,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit12_ChainLightning_LightningStrike,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit15_SpiderGooLay,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither,
+    &MISSMODE_SrvHit17_Howl,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit18_Shout_BattleCommand_BattleOrders,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit19_FingerMageSpider,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit20_LightningFury,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit21_BattleCry,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit22_FistOfTheHeavensDelay,
+    &MISSMODE_SrvHit23_ExecuteSkillDo,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit24_PantherPotOrange,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit25_PantherPotGreen,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit26_GrimWardStart,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit27_GrimWard,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit28_GrimWardScare,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit29_FrozenOrb,
+    0,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit31_FireHead,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit32_CairnStones,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit33_TowerChestSpawner,
+    0,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit35_OrbMist,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit36_MissileInAir,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit37_BladeCreeper,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit38_CatapultChargedBall,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit39_ImpSpawnMonsters,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit40_CatapultSpikeBall,
+    0,
+    0,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit43_HealingVortex,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit44_ExplodingJavelin,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit45_LightningTrailingJavelin,
+    0,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit47_MoltenBoulder,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit48_MoltenBoulderEmerge,
+    0,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit50_PlagueVinesTrail,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit51_VolcanoDebris,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit52_BladeFury,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit53_RabiesContagion,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit54_BaalSpawnMonsters,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit55_Baalnferno,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit56_ArmageddonControl,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit57_BaalFxControl,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit58_BaalTauntLightningControl,
+    (MISSILESRVHITFN)&MISSMODE_SrvHit59_BaalTauntPoisonControl
+};
+
+int gnMissileSrvDmgFnCount = 31; // 0x0073C95C
+
+MISSILESRVDMGFN gpfnMissileSrvDmgFunctions[31] = { // 0x0073C960
+    0,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg02_IceArrow_RoyalStrikeChaos,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg03_Blaze_FireWall_ImmolationFire_MeteorFire,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg04_IceBlast,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg05_BlessedHammer,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg06_MarkTargetNoTreasureClass,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg07_Warcry_ShockWave,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg08_EruptionCrack,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg09_Twister,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg10_BladesOfIceCubes,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg11_RabiesContagion,
+    &MISSMODE_SrvDmg12_LightningJavelin,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg13_BlessedHammerEx,
+    (MISSILESRVDMGFN)&MISSMODE_SrvDmg14_MoltenBoulder
+};
+
 #include "gen/data/Source/D2Game/MISSILES/MissMode.inc"

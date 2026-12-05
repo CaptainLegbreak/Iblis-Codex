@@ -3309,4 +3309,13 @@ void __cdecl BNSEND_FreeGamesList(); // 0x0051B210
 // build: symbol ?GRID_UnlockCDKeys@* 0x005239C0
 void __cdecl GRID_UnlockCDKeys(); // 0x005239C0
 
-#include "gen/data/Source/D2Client/UNIT/CUnit.inc"
+extern const int gaUnitTypes[6] = { 1, 0, 2, 3, 4, 5 }; // 0x006D6ABC
+
+unsigned int gnPresetUnitId = 1; // 0x00711F30
+
+SKILLSELECTPROC gpfnSkillSelectProcs[7] = { // 0x00711F34
+    0, &CUNIT_SelectProcCorpse, &CUNIT_SelectProcConsumable, &CUNIT_SelectProcConvertTarget,
+    &CUNIT_SkillSelectProc4, &CUNIT_SkillSelectProc5, &CUNIT_SelectProcSoftCorpse
+};
+
+int gnSkillSelectProcs = 7; // 0x00711F50

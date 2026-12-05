@@ -384,4 +384,8 @@ void __cdecl DEBUG_DumpMemory()
     CloseHandle(hFile);
 }
 
-#include "gen/data/Source/D2Client/Unknown_0045B5F0.inc"
+int gnScreenWidth = 640; // 0x0071146C
+
+int gnScreenHeight = 480; // 0x00711470
+
+int gnSavedScreenWidth = 640; // 0x00711474

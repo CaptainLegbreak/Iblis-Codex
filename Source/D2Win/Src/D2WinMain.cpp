@@ -1925,4 +1925,38 @@ int gbAppActive = 1; // 0x0072DC44
 
 int gbRunMessageLoop = 1; // 0x0072DDD4
 
-#include "gen/data/Source/D2Win/Src/D2WinMain.inc"
+D2WinCommandRegisterStrc gatCommandRegister[0x21] = { // 0x0072DC48
+    { 0, 512, (D2WinMsgHandler)&D2Win_COMMANDS_MouseMove },
+    { 0, 160, (D2WinMsgHandler)&D2Win_COMMANDS_NcMouseMove },
+    { 0, 675, (D2WinMsgHandler)&D2Win_COMMANDS_MouseLeave },
+    { 0, 513, (D2WinMsgHandler)&D2Win_COMMANDS_MouseButton },
+    { 0, 514, (D2WinMsgHandler)&D2Win_COMMANDS_MouseButton },
+    { 0, 516, (D2WinMsgHandler)&D2Win_COMMANDS_MouseButton },
+    { 0, 517, (D2WinMsgHandler)&D2Win_COMMANDS_MouseButton },
+    { 0, 258, (D2WinMsgHandler)&D2Win_COMMANDS_Char },
+    { 3, 8, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 37, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 39, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 36, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 35, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 46, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 38, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 40, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 33, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 34, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 13, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 82, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 78, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 72, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 27, (D2WinMsgHandler)&D2Win_COMMANDS_Escape },
+    { 3, 9, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 32, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 17, (D2WinMsgHandler)&D2Win_COMMANDS_ControlDown },
+    { 3, 112, (D2WinMsgHandler)&D2Win_COMMANDS_VirtualKey },
+    { 3, 77, (D2WinMsgHandler)&D2Win_COMMANDS_ToggleMusic },
+    { 0, 28, (D2WinMsgHandler)&D2Win_COMMANDS_ActivateApp },
+    { 0, 274, (D2WinMsgHandler)&D2Win_COMMANDS_SysCommand },
+    { 2, 44, (D2WinMsgHandler)&D2Win_COMMANDS_Snapshot },
+    { 2, 17, (D2WinMsgHandler)&D2Win_COMMANDS_ControlUp },
+    { 0, 522, (D2WinMsgHandler)&D2Win_COMMANDS_MouseWheel }
+};

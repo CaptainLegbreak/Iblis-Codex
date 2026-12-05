@@ -3041,4 +3041,6 @@ static inline D2StatesTxt* STATES_GetStatesTxtRecordInline(int nStateId)
     return 0;
 }
 
-#include "gen/data/Source/D2Game/PLAYER/PlrSave.inc"
+extern "C" const char gszSaveOpenError[36] = "Unable to open player save file %s"; // 0x006E09C4
+
+int gbWriteSaveFile = 1; // 0x007310CC

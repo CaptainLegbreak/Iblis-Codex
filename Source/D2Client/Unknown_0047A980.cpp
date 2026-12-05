@@ -23,7 +23,11 @@ extern D2ClientFlagsStrc gtClientFlags_00712EFC; // 0x00712EFC
 
 extern int gdwGlobal_00712F04; // 0x00712F04
 
-#include "gen/data/Source/D2Client/Unknown_0047A980.inc"
+int gdwClientFlags = 0x4; // 0x00712EFC
+
+int gnCTemp = 1; // 0x00712F00
+
+int gdwGlobal_00712F04 = 3; // 0x00712F04
 
 // 0x0047A980
 int __cdecl CHAT_IsNumberDisplayEnabled()

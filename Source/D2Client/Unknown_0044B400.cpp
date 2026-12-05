@@ -248,4 +248,5 @@ int __fastcall WINMAIN_RunLauncher(D2ClientCharRecordStrc* pRecord)
 
 
 
-#include "gen/data/Source/D2Client/Unknown_0044B400.inc"
+extern "C" int (__fastcall* gData_0070EE0C[1])(D2ClientCharRecordStrc* pRecord) = { &WINMAIN_RunLauncher }; // 0x0070EE0C
+#pragma comment(linker, "/alternatename:?gtClientInterface@@3UD2ClientInterfaceStrc@@A=_gData_0070EE0C")

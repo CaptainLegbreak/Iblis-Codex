@@ -375,4 +375,4 @@ int __fastcall DRLGOUTROOM_LinkLevelsByOffsetCoords(D2DrlgLevelLinkDataStrc* pLe
     return 1;
 }
 
-#include "gen/data/Source/D2Common/DRLG/OutRoom.inc"
+extern const D2CoordStrc gOutdoorOrthOffsets[4] = { { 0, -160 }, { -96, -64 }, { -64, -96 }, { -160, 0 } }; // 0x006F1F7C

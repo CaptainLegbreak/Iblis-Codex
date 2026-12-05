@@ -542,5 +542,25 @@ void __stdcall TEXT_WaypointMouseDown(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
 }
 
-#include "gen/data/Source/D2Client/Unknown_0049BB40.inc"
+D2WaypointActRangeStrc gaWaypointActRanges[5] = { // 0x007224AC
+    { 0, "\x01", "&", 255, 0 },
+    { 0, "(", "J", 255, 0 },
+    { 0, "K", "f", 255, 0 },
+    { 0, "g", "k", 255, 0 },
+    { 0, "m", "\x88", 255, 0 }
+};
+
+int gnWaypointActCount = 5; // 0x007224E4
+
+D2WaypointLayoutStrc gaLayouts[9] = { // 0x007224E8
+    { 17, 89, 80, 84, 17, 60 },
+    { 17, 125, 80, 119, 17, 96 },
+    { 17, 161, 80, 154, 17, 132 },
+    { 17, 197, 80, 189, 17, 168 },
+    { 17, 234, 80, 224, 17, 205 },
+    { 17, 270, 80, 259, 17, 241 },
+    { 17, 306, 80, 294, 17, 277 },
+    { 17, 342, 80, 329, 17, 313 },
+    { 17, 378, 80, 364, 17, 349 }
+};
 D2WaypointDataStrc* gpWaypointData; // 0x007BF081

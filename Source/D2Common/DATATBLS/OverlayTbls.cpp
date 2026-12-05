@@ -47,4 +47,6 @@ void __fastcall DATATBLS_LoadOverlayTxt(void* hArchive)
     sgtDataTables.pOverlayTxt = (D2OverlayTxt*)DATATBLS_CompileTxt(hArchive, "overlay", pTbl, &sgtDataTables.nOverlayTxtRecordCount, 0x84);
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/OverlayTbls.inc"
+extern "C" const char gszTxtField_Filename[9] = "Filename"; // 0x006D90F4
+
+extern "C" const char gszTxtField_version[8] = "version"; // 0x006DCCF0

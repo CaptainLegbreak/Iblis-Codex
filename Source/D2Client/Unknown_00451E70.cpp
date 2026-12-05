@@ -278,6 +278,8 @@ void __fastcall SCMD_UnregisterWindowHandlers(void* hWnd)
     SMsgPopRegisterState(hWnd);
 }
 
+int gbClientAppActive = 1; // 0x0070F7E0
+
 #include "gen/data/Source/D2Client/Unknown_00451E70.inc"
 
 

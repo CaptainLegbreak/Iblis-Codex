@@ -1856,4 +1856,4 @@ void __fastcall SKILLS_DamagePaladinCaster(D2GameStrc* pGame, D2UnitStrc* pUnit,
 }
 
 
-#include "gen/data/Source/D2Game/ITEMS/ItemsMagic.inc"
+extern const int gnRareAffixCounts[8] = { 3, 4, 4, 5, 5, 5, 6, 6 }; // 0x006E3014

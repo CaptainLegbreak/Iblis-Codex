@@ -3830,4 +3830,12 @@ void __fastcall ITEMS_DestroyRunewordStatList(D2GameStrc* pGame, D2UnitStrc* pIt
     }
 }
 
-#include "gen/data/Source/D2Game/ITEMS/Items.inc"
+extern const int gnQualityOrder[6] = { 7, 6, 5, 4, 3, 2 }; // 0x006E1138
+
+int gdwDropHealthPotionCodes[4] = { 0x20317068, 0x20327068, 0x20337068, 0x20347068 }; // 0x00731F4C
+
+unsigned int gnDropHealthPotionCodeCount = 4; // 0x00731F5C
+
+int gdwDropManaPotionCodes[4] = { 0x2031706D, 0x2032706D, 0x2033706D, 0x2034706D }; // 0x00731F60
+
+unsigned int gnDropManaPotionCodeCount = 4; // 0x00731F70

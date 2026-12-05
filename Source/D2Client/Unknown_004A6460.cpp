@@ -2190,4 +2190,65 @@ D2SkillDescTxt* __fastcall TEXT_GetSkillDescTxtRecord(int nSkillId)
     return 0;
 }
 
-#include "gen/data/Source/D2Client/Unknown_004A6460.inc"
+extern "C" const D2HoverBoxStrc gData_006DA430[2] = { { 154, 115, 159, 128, 159, 140 }, { 154, 130, 159, 143, 159, 155 } }; // 0x006DA430
+#pragma comment(linker, "/alternatename:?gaHoverBoxes@@3PAUD2HoverBoxStrc@@A=_gData_006DA430")
+
+extern "C" const char* gData_007247D8[14] = { // 0x007247D8
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown"
+};
+
+extern "C" const char* gData_00724810[2] = { "14", 0 }; // 0x00724810
+
+D2CharTextStrc gaCharTexts[15] = { // 0x00724818
+    { 11, 44, 52, 4057, 6 },
+    { 65, 44, 180, 4058, 11 },
+    { 193, 44, 308, 4059, 11 },
+    { 10, 97, 73, 4060, 9 },
+    { 10, 160, 73, 4062, 10 },
+    { 174, 207, 268, 4064, 8 },
+    { 10, 245, 73, 4066, 9 },
+    { 174, 245, 228, 4067, 8 },
+    { 174, 269, 228, 4068, 5 },
+    { 10, 307, 73, 4069, 7 },
+    { 174, 307, 228, 4070, 5 },
+    { 190, 346, 268, 4071, 5 },
+    { 190, 370, 268, 4072, 5 },
+    { 190, 395, 268, 4073, 10 },
+    { 190, 419, 268, 4074, 7 }
+};
+
+D2CharFieldStrc gaCharFields[18] = { // 0x00724928
+    { 13, 59, 53, 12 },
+    { 67, 59, 180, 13 },
+    { 195, 59, 308, 30 },
+    { 77, 99, 112, 0 },
+    { 77, 161, 112, 2 },
+    { 273, 209, 307, 31 },
+    { 77, 247, 112, 3 },
+    { 232, 246, 267, 11 },
+    { 273, 246, 308, 10 },
+    { 232, 270, 267, 7 },
+    { 273, 270, 308, 6 },
+    { 77, 308, 112, 1 },
+    { 232, 308, 267, 9 },
+    { 273, 308, 308, 8 },
+    { 273, 348, 307, 39 },
+    { 273, 372, 307, 43 },
+    { 273, 396, 307, 41 },
+    { 273, 420, 307, 45 }
+};
+
+D2BeltSlotStrc gaStatButtons[4] = { { 117, 105, 0, 0 }, { 117, 167, 0, 2 }, { 117, 253, 0, 3 }, { 117, 315, 0, 1 } }; // 0x00724A48

@@ -2060,4 +2060,63 @@ void __fastcall D2COMMON_10916_Return()
 {
 }
 
-#include "gen/data/Source/D2Common/PATH/Path.inc"
+int __fastcall PATH_AStar_ComputePath(D2PathInfoStrc*); // 0x0067B850
+int __fastcall PATH_BackupTurn_Compute(D2PathInfoStrc*); // 0x00679E60
+int __fastcall PATH_Knockback_Client(D2PathInfoStrc*); // 0x00679FD0
+int __fastcall PATH_Straight_Compute(D2PathInfoStrc*); // 0x00679ED0
+int __fastcall PATH_Toward(D2PathInfoStrc* pPathInfo); // 0x00679C80
+int __fastcall PATH_RestartToward(D2PathInfoStrc* pPathInfo); // 0x00679E50
+int __fastcall PATH_Leap(D2PathInfoStrc* pPathInfo); // 0x00679F70
+int __fastcall PATH_Knockback_Server(D2PathInfoStrc* pPathInfo); // 0x0067A000
+int __fastcall PATH_IdaStar(D2PathInfoStrc* pPathInfo); // 0x0067AD00
+int __fastcall PATH_ComputePathOrSlideAlongObstacles(D2PathInfoStrc* pPathInfo); // 0x0067C2D0
+
+extern const D2CoordStrc gaDirectionToOffset[8] = { // 0x006EB398
+    { 1, 0 },
+    { 1, 1 },
+    { 0, 1 },
+    { -1, 1 },
+    { -1, 0 },
+    { -1, -1 },
+    { 0, -1 },
+    { 1, -1 }
+};
+
+extern "C" const unsigned char gData_006EB3D8[4] = { 0 }; // 0x006EB3D8
+
+extern const int gaCollisionPatternsFromSize[4] = { 0, 1, 1, 2 }; // 0x006EB3DC
+
+extern const int gaOffsetsForSnappingToCardinalDirection[9][9] = { // 0x006EB3F0
+    { -1, 0, 0, 0, 0, 0, 0, 0, 1 },
+    { -1, -1, 0, 0, 0, 0, 0, 1, 1 },
+    { -1, -1, -1, 0, 0, 0, 1, 1, 1 },
+    { -1, -1, -1, -1, 0, 1, 1, 1, 1 },
+    { -1, -1, -1, -1, 0, 1, 1, 1, 1 },
+    { -1, -1, -1, -1, 0, 1, 1, 1, 1 },
+    { -1, -1, -1, 0, 0, 0, 1, 1, 1 },
+    { -1, -1, 0, 0, 0, 0, 0, 1, 1 },
+    { -1, 0, 0, 0, 0, 0, 0, 0, 1 }
+};
+
+extern const int gnDirectionDiffTable[64] = { // 0x006EB548
+    0, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 4,
+    4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8,
+    -4, -4, -4, -4, -4, -4, -4, -4, -1, -1, -1, -1, -1, -1, -1, -1
+};
+
+extern const int gaOffsetForPathType[18] = { 0, 0, 0, 0, 0, 2, -2, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0 }; // 0x006EB648
+
+extern const int gaPathTypeFlags[18] = { // 0x006EB690
+    0x00021900, 0x00001900, 0x00000000, 0x00000000, 0x00060000, 0x00000000, 0x00000000, 0x00021900,
+    0x0001E600, 0x0001E800, 0x00060000, 0x0001E604, 0x00000000, 0x00000100, 0x00060000, 0x00000800,
+    0x00000000, 0x00000000
+};
+
+extern PATH_FUNCTION const gpfnPathFunctions[17] = { // 0x006EB6D8
+    &PATH_IdaStar, &PATH_AStar_ComputePath, &PATH_Toward, &PATH_RestartToward,
+    0, &PATH_Toward, &PATH_Toward, &PATH_Straight_Compute,
+    &PATH_Knockback_Server, &PATH_Leap, 0, &PATH_Knockback_Client,
+    &PATH_BackupTurn_Compute, &PATH_Toward, 0, &PATH_ComputePathOrSlideAlongObstacles,
+    &PATH_IdaStar
+};

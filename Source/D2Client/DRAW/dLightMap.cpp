@@ -1480,4 +1480,6 @@ void __cdecl DLIGHTMAP_FreeAllLights()
     gpLights = 0;
 }
 
-#include "gen/data/Source/D2Client/DRAW/dLightMap.inc"
+int gbBlendLightColor = 0x1; // 0x00712B8C
+
+extern "C" char gData_00712B90[128] = "REGISTRATION_BLOCK"; // 0x00712B90

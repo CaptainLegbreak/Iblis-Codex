@@ -955,4 +955,6 @@ int __fastcall SKILLS_CanImpregnateTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget
     return STATLIST_GetUnitAlignment(pTarget) != 2;
 }
 
-#include "gen/data/Source/D2Game/SKILLS/SkillDruid_005D1080.inc"
+extern const int gnVolleyOffsetX[4] = { 0, 0, 1, -1 }; // 0x006E3254
+
+extern const int gnVolleyOffsetY[4] = { 1, -1, 0, 0 }; // 0x006E3264

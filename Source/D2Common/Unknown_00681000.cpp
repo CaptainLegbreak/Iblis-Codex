@@ -231,4 +231,10 @@ void __fastcall DRLGOUTDOORS_SpawnAct1DirtPaths(D2DrlgLevelStrc* pLevel)
     }
 }
 
-#include "gen/data/Source/D2Common/Unknown_00681000.inc"
+extern const int gnOutdoorScanYOffsets[4] = { 0, 1, -1, 0 }; // 0x006F2800
+
+extern const int gnOutdoorScanXOffsets[4] = { -1, 0, 0, 1 }; // 0x006F2810
+
+extern const int gnAct1PathOffsetX[4] = { 1, 0, -1, 0 }; // 0x006F2820
+
+extern const int gnAct1PathOffsetY[4] = { 0, 1, 0, -1 }; // 0x006F2830

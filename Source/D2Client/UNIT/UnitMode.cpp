@@ -1204,4 +1204,4 @@ void __cdecl UNITMODE_StopAllSounds()
 }
 
 
-#include "gen/data/Source/D2Client/UNIT/UnitMode.inc"
+extern "C" const char gszUnitModeFile[20] = ".\\UNIT\\UnitMode.cpp"; // 0x006D8E84

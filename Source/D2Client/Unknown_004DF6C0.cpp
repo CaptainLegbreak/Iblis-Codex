@@ -72,4 +72,4 @@ void __fastcall GFXUTIL_ApplySoundEnviron(int nEnvironId)
     gnSoundEnvironId = nEnvironId;
 }
 
-#include "gen/data/Source/D2Client/Unknown_004DF6C0.inc"
+int gnSoundEnvironId = -1; // 0x0072ADE4

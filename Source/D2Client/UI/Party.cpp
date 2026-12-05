@@ -1304,4 +1304,10 @@ void __cdecl PANEL_DrawPartyPanel()
         D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(0x102F), gnPanelOffsetX + 0x125, 0x182 - gnPanelOffsetY, 0, 1);
 }
 
-#include "gen/data/Source/D2Client/UI/Party.inc"
+unsigned short gawRosterHostileMale[2][2] = { { 10115, 10111 }, { 10113, 10110 } }; // 0x00722450
+
+unsigned short gawRosterHostileFemale[2][2] = { { 10115, 10112 }, { 10114, 10110 } }; // 0x00722458
+
+unsigned short gawRosterLootMale[2][2] = { { 10121, 10119 }, { 10117, 10116 } }; // 0x00722460
+
+unsigned short gawRosterLootFemale[2][2] = { { 10121, 10120 }, { 10118, 10116 } }; // 0x00722468

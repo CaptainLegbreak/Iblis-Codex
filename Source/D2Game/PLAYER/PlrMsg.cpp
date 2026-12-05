@@ -4992,4 +4992,73 @@ void __fastcall PLRMSG_SendDeathMode(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Cli
     }
 }
 
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x61_DropPickupMercItem(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054D430
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x12(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054A260
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x14_HandleOverheadChat(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054A290
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x16_PickItemOnGround(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054AAD0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x17_DropItemOnGround(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054AB40
+int __fastcall sInsertItemGrid(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054ABB0
+int __fastcall sRemoveItemGrid(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054ACD0
+int __fastcall sInsertItemBodyRmvOpp(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054AE30
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1C_RemoveBodyItem(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054AEC0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1D_SwapCursorItemWithBody(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054AF50
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1F_SwapCursorBufferItems(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054B0F0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x23_ItemToBelt(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054B3E0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x24_ItemFromBelt(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054B450
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x25_SwitchBeltItem(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054B4E0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x28_SocketItem(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054B650
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x2C_2D_52(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054B810
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x31_QuestMessage(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054BA90
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x33_SellItemToNpcBuffer(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054BB20
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x35_Repair(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054BB60
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x37_IdentifyFromGamble(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054BC30
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x39_PurchaseLife(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054BD00
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x3A_AddStatPoint(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054BD10
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x3B_AddSkillPoint(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054BD90
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x3C_SelectSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054BE70
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x40_RequestQuestData(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C0C0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x41_Resurrect(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C0E0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x5D_SquelchHostile(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C2A0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x5E_InviteToParty(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C300
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x46_MercInteract(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pPacket, int nSize); // 0x0054C4B0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x47_MoveMerc(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pPacket, int nSize); // 0x0054C520
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x4B_RequestEntityUpdate(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C6D0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x4C_Transmogrify(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C760
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x4F_ClickButton(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C7C0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x50_DropGold(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C800
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x51_BindHotkeyToSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C870
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x53_TurnStaminaOn(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C940
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x58_QuestCompleted(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054C9C0
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x59_MakeEntityMove(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054CA10
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x5F_UpdatePlayerPos(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054CD50
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x60_SwapWeapons(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054CE70
+int __fastcall D2GAME_PACKETCALLBACK_Rcv0x63_ShiftLeftClickItemToBelt(D2GameStrc* ptGame, D2UnitStrc* pUnit, void* pPacket, int nSize); // 0x0054D520
+
+extern const D2WarpDelayStrc gaWarpDelays[3] = { { 50, 1500 }, { 25, 3000 }, { 25, 4500 } }; // 0x006E1064
+
+D2UnkPlrMsgStrc gaUnitModeMessages[20] = { // 0x007319E8
+    { &PLRMSG_SendDeathMode, 8, 8 },
+    { &PLRMSG_SendNeutralMode, 7, 7 },
+    { &PLRMSG_SendWalkMode, 1, 0 },
+    { &PLRMSG_SendWalkMode, 23, 24 },
+    { &PLRMSG_SendGetHitMode, 6, 6 },
+    { &PLRMSG_SendNeutralMode, 7, 7 },
+    { &PLRMSG_SendWalkMode, 1, 0 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendGetHitMode, 18, 18 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendGetHitMode, 9, 9 },
+    { &PLRMSG_SendSkillMode, 21, 22 },
+    { &PLRMSG_SendKnockbackMode, 20, 20 }
+};
+
+int gnBaseStatIdsToSend[6] = { 67, 68, 12, 0, 2, -1 }; // 0x00731AD8
+
 #include "gen/data/Source/D2Game/PLAYER/PlrMsg.inc"

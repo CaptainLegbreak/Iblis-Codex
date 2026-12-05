@@ -2949,4 +2949,103 @@ void __stdcall sub_004E4040_Nop(int nUnused1)
 {
 }
 
-#include "gen/data/Source/D2Client/UNIT/Monster.inc"
+extern "C" const D2MonCmdRecordStrc gData_006DA4D8[30] = { // 0x006DA4D8
+    { 2, 0 },
+    { 2, 0 },
+    { 16, 0 },
+    { 16, 0 },
+    { 7, 1 },
+    { 7, 1 },
+    { 3, 0 },
+    { 1, 0 },
+    { 0 },
+    { 12, 0 },
+    { 4, 1 },
+    { 4, 1 },
+    { 8, 1 },
+    { 8, 1 },
+    { 9, 1 },
+    { 9, 1 },
+    { 5, 1 },
+    { 5, 1 },
+    { 6, 0 },
+    { 16, 0 },
+    { 13, 0 },
+    { 14, 0 },
+    { 14, 0 },
+    { 15, 0 },
+    { 15, 0 },
+    { 8, 0 },
+    { 10, 1 },
+    { 10, 1 },
+    { 11, 1 },
+    { 11, 1 }
+};
+#pragma comment(linker, "/alternatename:?gaMonCmdRecords@@3PAUD2MonCmdRecordStrc@@A=_gData_006DA4D8")
+
+extern "C" const char gszMonsterSourceFile[19] = ".\\UNIT\\Monster.cpp"; // 0x006DA5C8
+
+extern "C" const unsigned char gData_006DA5DB[1] = { 0 }; // 0x006DA5DB
+
+extern const int gaRandomCurseSkills[5] = { 406, 410, 415, 418, 421 }; // 0x006DA5DC
+
+extern const int gaBloodOffsetY[8] = { 2, 1, 0, -1, -2, -1, 0, 1 }; // 0x006DA5F0
+
+extern const int gaBloodOffsetX[8] = { 0, -1, -2, -1, 0, 1, 2, 1 }; // 0x006DA610
+
+extern "C" const char* gData_007251E0[16] = { // 0x007251E0
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};
+
+D2MonAnimRecStrc gaMonAnimRecords[16] = { // 0x00725220
+    { 0, 2, 0 },
+    { 0 },
+    { 1, 0, 1 },
+    { 0, 1, 2 },
+    { 2, 1, 3 },
+    { 2, 1, 3 },
+    { 0, 1, 2 },
+    { 0, 1, 2 },
+    { 0, 1, 2 },
+    { 0, 1, 2 },
+    { 0, 2, 0 },
+    { 0 },
+    { 0, 2, 0 },
+    { 1, 2, 2 },
+    { 2, 1, 2 },
+    { 1, 0, 1 }
+};
+
+D2MonAnimRecStrc gaMonAnimRecordsMoving[16] = { // 0x007252E0
+    { 1, 2, 0 },
+    { 0, 1, 2 },
+    { 0, 1, 2 },
+    { 0, 1, 2 },
+    { 1, 0, 4 },
+    { 1, 0, 4 },
+    { 2, 1, 3 },
+    { 1, 0, 4 },
+    { 1, 0, 4 },
+    { 1, 0, 4 },
+    { 0, 2, 0 },
+    { 1, 2, 0 },
+    { 0, 1, 2 },
+    { 0, 1, 2 },
+    { 0, 1, 2 },
+    { 0, 1, 2 }
+};

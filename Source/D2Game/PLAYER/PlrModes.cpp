@@ -2085,4 +2085,68 @@ void __fastcall PLRMODE_StartID_Death(D2GameStrc* pGame, D2UnitStrc* pDefender, 
 
 #define HOVER_EVENT 6
 
+void __fastcall SKILLS_EventCallback_ActiveState(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056D790
+void __fastcall SKILLS_EventCallback_PeriodicSkillAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FCB0
+void __fastcall SKILLS_EventCallback_ItemAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FE40
+void __fastcall PLRMODE_EventUpdateStatListsExpiration(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580800
+void __fastcall D2GAME_EVENTS_StatRegen(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580810
+void __fastcall PLRMODE_EventFreeHoverText(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580B70
+void __fastcall PLRMODE_EventSynchronizePartyAndPets(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580BE0
+void __fastcall PLRMODE_EndAnimation(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00581020
+void __fastcall PlayerTradeUpdate(D2GameStrc*, D2UnitStrc*, int, int); // 0x005689D0
+extern "C" void __cdecl PLRMODE_StartID_Death(); // 0x00580EC0
+extern "C" void __cdecl PLRMODE_StartXY_WalkRunKnockback(); // 0x0057F1F0
+int __fastcall PLRMODE_ModeCheck_Death(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nSkillId, int nSkillLevel); // 0x0057F070
+int __fastcall PLRMODE_UpdateMovement(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nEventCustomId, int nEventCustomParam); // 0x00580C20
+
+extern const EventCallbackFunction gpfnPlayerEventCallbacks[15] = { // 0x006E1810
+    &PLRMODE_EventModeUpdate, &PLRMODE_EndAnimation, 0, &D2GAME_EVENTS_StatRegen,
+    0, &SKILLS_EventCallback_ActiveState, &PLRMODE_EventFreeHoverText, 0,
+    &SKILLS_EventCallback_PeriodicSkillAura, &SKILLS_EventCallback_ItemAura, 0, &PLRMODE_EventSynchronizePartyAndPets,
+    &PLRMODE_EventUpdateStatListsExpiration, &PlayerTradeUpdate, 0
+};
+
+D2ModeCheckFn gpfnModeChecks[40] = { // 0x00732C10
+    &PLRMODE_ModeCheck_Death,
+    &PLRMODE_ModeCheck_Neutral,
+    &PLRMODE_UpdateMovement,
+    &PLRMODE_UpdateMovement,
+    &PLRMODE_ModeCheck_GetHit,
+    &PLRMODE_ModeCheck_Neutral,
+    &PLRMODE_UpdateMovement,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_ModeCheck_GetHit,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_ModeCheck_Death,
+    &PLRMODE_UpdateSkill,
+    &PLRMODE_UpdateMovement,
+    0,
+    0,
+    (D2ModeCheckFn)&PLRMODE_StartID_WalkRunKnockback,
+    (D2ModeCheckFn)&PLRMODE_StartID_WalkRunKnockback,
+    0,
+    0,
+    (D2ModeCheckFn)&PLRMODE_StartID_WalkRunKnockback,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    0,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    0,
+    (D2ModeCheckFn)&PLRMODE_StartID_AttackCastThrowKickSpecialSequence,
+    (D2ModeCheckFn)&PLRMODE_StartID_WalkRunKnockback
+};
+
 #include "gen/data/Source/D2Game/PLAYER/PlrModes.inc"

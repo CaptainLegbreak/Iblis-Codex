@@ -3453,4 +3453,222 @@ void __fastcall DATATBLS_UnloadSomeMonsterTxts()
     DATATBLS_UnloadUniqueNameTxts();
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/MonsterTbls.inc"
+extern "C" char gData_006ED5B4[]; // 0x006ED5B4
+
+extern "C" const char gszMonStats2TxtName[12] = "monstats2"; // 0x006ECE74
+
+extern "C" const char gszTxtField_ResurrectSkill[16] = "ResurrectSkill"; // 0x006ECE80
+
+extern "C" const char gszTxtField_ResurrectMode[16] = "ResurrectMode"; // 0x006ECE90
+
+extern "C" const char gszTxtField_InfernoRollback[16] = "InfernoRollback"; // 0x006ECEA0
+
+extern "C" const char gszTxtField_InfernoAnim[12] = "InfernoAnim"; // 0x006ECEB0
+
+extern "C" const char gszTxtField_InfernoLen[12] = "InfernoLen"; // 0x006ECEBC
+
+extern "C" const char gszTxtField_BodyPart[12] = "BodyPart"; // 0x006ECEC8
+
+extern "C" const char gszTxtField_Heart[8] = "Heart"; // 0x006ECED4
+
+extern "C" const char gszTxtField_light[8] = "light"; // 0x006ECEDC
+
+extern "C" const char gszTxtField_bleed[8] = "bleed"; // 0x006ECEE4
+
+extern "C" const char gszTxtField_localBlood[12] = "localBlood"; // 0x006ECEEC
+
+extern "C" const char gszTxtField_compositeDeath[16] = "compositeDeath"; // 0x006ECEF8
+
+extern "C" const char gszTxtField_noUniqueShift[16] = "noUniqueShift"; // 0x006ECF08
+
+extern "C" const char gszTxtField_shadow[8] = "shadow"; // 0x006ECF18
+
+extern "C" const char gszTxtField_unflatDead[12] = "unflatDead"; // 0x006ECF20
+
+extern "C" const char gszTxtField_deadCol[8] = "deadCol"; // 0x006ECF2C
+
+extern "C" const char gszTxtField_objCol[8] = "objCol"; // 0x006ECF34
+
+extern "C" const char gszTxtField_inert[8] = "inert"; // 0x006ECF3C
+
+extern "C" const char gszTxtField_critter[8] = "critter"; // 0x006ECF44
+
+extern "C" const char gszTxtField_soft[8] = "soft"; // 0x006ECF4C
+
+extern "C" const char gszTxtField_small[8] = "small"; // 0x006ECF54
+
+extern "C" const char gszTxtField_large[8] = "large"; // 0x006ECF5C
+
+extern "C" const char gszTxtField_isAtt[8] = "isAtt"; // 0x006ECF64
+
+extern "C" const char gszTxtField_revive[8] = "revive"; // 0x006ECF6C
+
+extern "C" const char gszTxtField_corpseSel[12] = "corpseSel"; // 0x006ECF74
+
+extern "C" const char gszTxtField_shiftSel[12] = "shiftSel"; // 0x006ECF80
+
+extern "C" const char gszTxtField_noSel[8] = "noSel"; // 0x006ECF8C
+
+extern "C" const char gszTxtField_alSel[8] = "alSel"; // 0x006ECF94
+
+extern "C" const char gszTxtField_isSel[8] = "isSel"; // 0x006ECF9C
+
+extern "C" const char gszTxtField_noOvly[8] = "noOvly"; // 0x006ECFA4
+
+extern "C" const char gszTxtField_noMap[8] = "noMap"; // 0x006ECFAC
+
+extern "C" const char gszTxtField_automapCel[12] = "automapCel"; // 0x006ECFB4
+
+extern "C" const char gszTxtField_restore[8] = "restore"; // 0x006ECFC0
+
+extern "C" const char gszTxtField_htHeight[12] = "htHeight"; // 0x006ECFC8
+
+extern "C" const char gszTxtField_htWidth[8] = "htWidth"; // 0x006ECFD4
+
+extern "C" const char gszTxtField_htLeft[8] = "htLeft"; // 0x006ECFDC
+
+extern "C" const char gszTxtField_htTop[8] = "htTop"; // 0x006ECFE4
+
+extern "C" const char gszTxtField_noGfxHitTest[16] = "noGfxHitTest"; // 0x006ECFEC
+
+extern "C" const char gszTxtField_S4mv[8] = "S4mv"; // 0x006ECFFC
+
+extern "C" const char gszTxtField_S3mv[8] = "S3mv"; // 0x006ED004
+
+extern "C" const char gszTxtField_S2mv[8] = "S2mv"; // 0x006ED00C
+
+extern "C" const char gszTxtField_S1mv[8] = "S1mv"; // 0x006ED014
+
+extern "C" const char gszTxtField_SCmv[8] = "SCmv"; // 0x006ED01C
+
+extern "C" const char gszTxtField_A2mv[8] = "A2mv"; // 0x006ED024
+
+extern "C" const char gszTxtField_A1mv[8] = "A1mv"; // 0x006ED02C
+
+extern "C" const char gszTxtField_dRN[4] = "dRN"; // 0x006ED034
+
+extern "C" const char gszTxtField_dSQ[4] = "dSQ"; // 0x006ED038
+
+extern "C" const char gszTxtField_dKB[4] = "dKB"; // 0x006ED03C
+
+extern "C" const char gszTxtField_dDD[4] = "dDD"; // 0x006ED040
+
+extern "C" const char gszTxtField_dS4[4] = "dS4"; // 0x006ED044
+
+extern "C" const char gszTxtField_dS3[4] = "dS3"; // 0x006ED048
+
+extern "C" const char gszTxtField_dS2[4] = "dS2"; // 0x006ED04C
+
+extern "C" const char gszTxtField_dS1[4] = "dS1"; // 0x006ED050
+
+extern "C" const char gszTxtField_dSC[4] = "dSC"; // 0x006ED054
+
+extern "C" const char gszTxtField_dBL[4] = "dBL"; // 0x006ED058
+
+extern "C" const char gszTxtField_dA2[4] = "dA2"; // 0x006ED05C
+
+extern "C" const char gszTxtField_dA1[4] = "dA1"; // 0x006ED060
+
+extern "C" const char gszTxtField_dGH[4] = "dGH"; // 0x006ED064
+
+extern "C" const char gszTxtField_dWL[4] = "dWL"; // 0x006ED068
+
+extern "C" const char gszTxtField_dNU[4] = "dNU"; // 0x006ED06C
+
+extern "C" const char gszTxtField_dDT[4] = "dDT"; // 0x006ED070
+
+extern "C" const char gszTxtField_mRN[4] = "mRN"; // 0x006ED074
+
+extern "C" const char gszTxtField_mSQ[4] = "mSQ"; // 0x006ED078
+
+extern "C" const char gszTxtField_mKB[4] = "mKB"; // 0x006ED07C
+
+extern "C" const char gszTxtField_mDD[4] = "mDD"; // 0x006ED080
+
+extern "C" const char gszTxtField_mS4[4] = "mS4"; // 0x006ED084
+
+extern "C" const char gszTxtField_mS3[4] = "mS3"; // 0x006ED088
+
+extern "C" const char gszTxtField_mS2[4] = "mS2"; // 0x006ED08C
+
+extern "C" const char gszTxtField_mS1[4] = "mS1"; // 0x006ED090
+
+extern "C" const char gszTxtField_mSC[4] = "mSC"; // 0x006ED094
+
+extern "C" const char gszTxtField_mBL[4] = "mBL"; // 0x006ED098
+
+extern "C" const char gszTxtField_mA2[4] = "mA2"; // 0x006ED09C
+
+extern "C" const char gszTxtField_mA1[4] = "mA1"; // 0x006ED0A0
+
+extern "C" const char gszTxtField_mGH[4] = "mGH"; // 0x006ED0A4
+
+extern "C" const char gszTxtField_mWL[4] = "mWL"; // 0x006ED0A8
+
+extern "C" const char gszTxtField_mNU[4] = "mNU"; // 0x006ED0AC
+
+extern "C" const char gszTxtField_mDT[4] = "mDT"; // 0x006ED0B0
+
+extern "C" const char gszTxtField_S8v[4] = "S8v"; // 0x006ED0B4
+
+extern "C" const char gszTxtField_S7v[4] = "S7v"; // 0x006ED0B8
+
+extern "C" const char gszTxtField_S6v[4] = "S6v"; // 0x006ED0BC
+
+extern "C" const char gszTxtField_S5v[4] = "S5v"; // 0x006ED0C0
+
+extern "C" const char gszTxtField_S4v[4] = "S4v"; // 0x006ED0C4
+
+extern "C" const char gszTxtField_S3v[4] = "S3v"; // 0x006ED0C8
+
+extern "C" const char gszTxtField_S2v[4] = "S2v"; // 0x006ED0CC
+
+extern "C" const char gszTxtField_S1v[4] = "S1v"; // 0x006ED0D0
+
+extern "C" const char gszTxtField_SHv[4] = "SHv"; // 0x006ED0D4
+
+extern "C" const char gszTxtField_LHv[4] = "LHv"; // 0x006ED0D8
+
+extern "C" const char gszTxtField_RHv[4] = "RHv"; // 0x006ED0DC
+
+extern "C" const char gszTxtField_Lav[4] = "Lav"; // 0x006ED0E0
+
+extern "C" const char gszTxtField_Rav[4] = "Rav"; // 0x006ED0E4
+
+extern "C" const char gszTxtField_LGv[4] = "LGv"; // 0x006ED0E8
+
+extern "C" const char gszTxtField_TRv[4] = "TRv"; // 0x006ED0EC
+
+extern "C" const char gszTxtField_HDv[4] = "HDv"; // 0x006ED0F0
+
+extern "C" const char gszTxtField_BaseW[8] = "BaseW"; // 0x006ED0F4
+
+extern "C" const char gszTxtField_MeleeRng[12] = "MeleeRng"; // 0x006ED0FC
+
+extern "C" const char gszTxtField_spawnCol[12] = "spawnCol"; // 0x006ED108
+
+extern "C" const char gszTxtField_pixHeight[12] = "pixHeight"; // 0x006ED114
+
+extern "C" const char gszTxtField_overlayHeight[16] = "overlayHeight"; // 0x006ED120
+
+extern const char gszField_mod3[8] = "mod3"; // 0x006ED53C
+
+extern const char gszField_loc3[8] = "loc3"; // 0x006ED544
+
+extern const char gszField_mod2[8] = "mod2"; // 0x006ED54C
+
+extern const char gszField_loc2[8] = "loc2"; // 0x006ED554
+
+extern const char gszField_mod1[8] = "mod1"; // 0x006ED55C
+
+extern const char gszField_loc1[8] = "loc1"; // 0x006ED564
+
+extern const char gszField_oninit[8] = "oninit"; // 0x006ED56C
+
+extern const char gszField_monster[8] = "monster"; // 0x006ED574
+
+extern const char gszField_monequip[12] = "monequip"; // 0x006ED57C
+
+extern "C" const char* const gaszChestNames[3] = { "A", "B", gData_006ED5B4 }; // 0x00745A10
+
+extern "C" const char* const gaszDifficultySuffixes[3] = { &gszEmptyAssertText, " (N)", " (H)" }; // 0x00745A1C

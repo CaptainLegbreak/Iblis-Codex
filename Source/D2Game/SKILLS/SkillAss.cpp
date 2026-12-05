@@ -3825,4 +3825,15 @@ int __fastcall SKILLS_SrvDo054_BladeShield(D2GameStrc* pGame, D2UnitStrc* pUnit,
 }
 
 
-#include "gen/data/Source/D2Game/SKILLS/SkillAss.inc"
+extern "C" const int gData_006E1274 = 191; // 0x006E1274
+#pragma comment(linker, "/alternatename:?gnSkillSrvDoFnCount@@3HB=_gData_006E1274")
+
+extern const int gnCurvingPathOffsetY[8] = { 0, 2, 2, 2, 0, -2, -2, -2 }; // 0x006E328C
+
+extern const int gnCurvingPathOffsetX[8] = { 2, 2, 0, -2, -2, -2, 0, 2 }; // 0x006E32AC
+
+int gnSrvChargedBoltTurnEvery = 15; // 0x00741B0C
+
+int gnSrvChargedBoltTurnBase = 2; // 0x00741B10
+
+extern "C" unsigned char gData_00741B14[4] = { 0 }; // 0x00741B14

@@ -1649,4 +1649,16 @@ void __fastcall DRLGOUTPLACE_SetOutGridLinkFlags(D2DrlgLevelStrc* pLevel)
     while (pVertex != pOutdoors->pVertex);
 }
 
-#include "gen/data/Source/D2Common/DRLG/Drlg.inc"
+extern const int gnUnitDistanceTable[64] = { // 0x006EB180
+    -1, -1, -1, 0, 2, 4, 6, 8, -1, -1, 0, 1, 2, 4, 6, 8,
+    -1, 0, 0, 2, 3, 5, 7, 8, 0, 1, 2, 2, 4, 5, 7, 8,
+    2, 2, 3, 4, 5, 6, 7, 9, 4, 4, 5, 5, 6, 7, 8, 9,
+    6, 6, 7, 7, 7, 8, 10, 10, 8, 8, 8, 8, 9, 9, 10, 11
+};
+
+extern const int gnFirstLevelIdByAct[6] = { 1, 40, 75, 103, 109, 1024 }; // 0x006EB2F0
+
+extern const int gnTileTypeMappingTable[26] = { // 0x006EEF20
+    0, 1, 2, 1, 2, 3, 3, 5, 5, 6, 6, 7, 7, 8, 9, 10,
+    11, 12, 13, 14, 15, 16, 17, 18, 20, 0
+};

@@ -286,4 +286,4 @@ void __cdecl USEITEM_LeaveGame()
 }
 
 
-#include "gen/data/Source/D2Client/UI/showitems.inc"
+extern "C" const char gszShowItems[20] = ".\\UI\\showitems.cpp"; // 0x006DAB64

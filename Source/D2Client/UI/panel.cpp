@@ -319,7 +319,7 @@ void* gp800CtrlPnl7Cel; // 0x007BEF74
 
 
 // build: symbol ?gbControlPanelMouseDown@* 0x00722358
-#include "gen/data/Source/D2Client/UI/panel/gbControlPanelMouseDown.inc"
+static int gbControlPanelMouseDown = 1; // 0x00722358
 
 static int gnGlobal_007BEFD4;        // 0x007BEFD4
 
@@ -2147,4 +2147,48 @@ void __stdcall PANEL_BeltClickMsg(SMSGHANDLER_PARAMS* pMsg)
 
 
 
-#include "gen/data/Source/D2Client/UI/panel.inc"
+extern "C" const char* gData_00722318[15] = { // 0x00722318
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+int gnUiRecordIndex = 2; // 0x00722354
+
+int gnBeltBox = -1; // 0x0072235C
+
+int gnBeltRectX = -1; // 0x00722360
+
+int gnBeltRectY = -1; // 0x00722364
+
+extern "C" unsigned char gData_00722368[12] = { 0x55, 0x0F, 0x54, 0x0F, 0x5A, 0x0F, 0x5E, 0x0F, 0x58, 0x0F, 0x00, 0x00 }; // 0x00722368
+
+int gaBodyLocs[2] = { 4, 5 }; // 0x00722374
+
+unsigned int gnBodyLocCount = 2; // 0x0072237C
+
+D2QtyWarnStrc gaQtyWarn[5] = { // 0x00722380
+    { 1, 0, 50, 25, 10 },
+    { 2, 3, 15, 10, 5 },
+    { 3, 6, 5, 4, 2 },
+    { 4, 9, 15, 10, 5 },
+    { 5, 12, 5, 4, 2 }
+};
+
+unsigned int gnQtyWarnCount = 5; // 0x007223E4
+
+int gaDurabilityBodyLocs[7] = { 1, 3, 8, 9, 10, 4, 5 }; // 0x007223E8
+
+int gaBeltKeys[4] = { 23, 24, 25, 26 }; // 0x00722404

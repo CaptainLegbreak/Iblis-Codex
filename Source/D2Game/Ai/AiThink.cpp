@@ -769,4 +769,387 @@ inline D2SkillsTxt* GetSkill(int nId) {
     return 0;
 }
 
-#include "gen/data/Source/D2Game/Ai/AiThink.inc"
+void __fastcall AITHINK_Fn002_Skeleton(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EFCF0
+void __fastcall AITHINK_Fn003_Zombie(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EFE20
+void __fastcall AITHINK_Fn004_Bighead(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EFF50
+void __fastcall AITHINK_Fn005_BloodHawk(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F00E0
+void __fastcall AITHINK_Fn006_Fallen(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F02C0
+void __fastcall AITHINK_Fn007_Brute(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EFB80
+void __fastcall AITHINK_Fn008_SandRaider(D2GameStrc* pGame,D2UnitStrc* pUnit,D2AiTickParamStrc* pAiTickParam); // 0x005F0700
+void __fastcall AITHINK_Fn009_Wraith(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F0A20
+void __fastcall AITHINK_Fn010_CorruptRogue(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F0B00
+void __fastcall AITHINK_Fn011_Baboon(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F0CD0
+void __fastcall AITHINK_Fn012_019_Goatman_Swarm(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F12A0
+void __fastcall AITHINK_Fn013_FallenShaman(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F1440
+void __fastcall AITHINK_Fn014_QuillRat(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F1140
+void __fastcall AITHINK_Fn015_SandMaggot(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F1800
+void __fastcall AITHINK_SpecialFn015_SandMaggot(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F1750
+void __fastcall AITHINK_Fn016_ClawViper(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F1B60
+void __fastcall AITHINK_Fn017_SandLeaper(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F20A0
+void __fastcall AITHINK_Fn018_PantherWoman(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F22B0
+void __fastcall AITHINK_Fn019_Swarm(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F2460
+void __fastcall AITHINK_Fn020_Scarab(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F2540
+void __fastcall AITHINK_Fn021_Mummy(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F2850
+void __fastcall AITHINK_Fn022_GreaterMummy(D2GameStrc* pGame,D2UnitStrc* pUnit,D2AiTickParamStrc* pAiTickParam); // 0x005F2B10
+void __fastcall AITHINK_Fn023_Vulture(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F3170
+void __fastcall AITHINK_Fn024_Mosquito(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F3730
+void __fastcall AITHINK_Fn025_Willowisp(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F39B0
+void __fastcall AITHINK_Fn026_Arach(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F4510
+void __fastcall AITHINK_Fn027_ThornHulk(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F4850
+void __fastcall AITHINK_Fn028_Vampire(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTick); // 0x005F4A70
+void __fastcall AITHINK_Fn029_BatDemon(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F5040
+void __fastcall AITHINK_BatDemon_HandleSpecialAiState(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F4FD0
+void __fastcall AITHINK_Fn030_Fetish(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTick); // 0x005F53E0
+void __fastcall AITHINK_Fn031_NpcOutOfTown(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7880
+void __fastcall AITHINK_Fn032_Npc(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7130
+void __fastcall AITHINK_Fn033_HellMeteor(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F56D0
+void __fastcall AITHINK_Fn034_Andariel(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F5830
+void __fastcall AITHINK_Fn035_CorruptArcher(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F5A20
+void __fastcall AITHINK_Fn036_CorruptLancer(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F5D50
+void __fastcall AITHINK_Fn037_SkeletonBow(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6070
+void __fastcall AITHINK_Fn038_MaggotLarva(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6220
+void __fastcall AITHINK_Fn039_PinHead(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6340
+void __fastcall AITHINK_Fn040_MaggotEgg(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6530
+void __fastcall AITHINK_Fn041_Towner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7540
+void __fastcall AITHINK_Fn042_Vendor(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E9E00
+void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6630
+void __fastcall AITHINK_Fn043_FoulCrowNest(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6650
+void __fastcall AITHINK_Fn044_Duriel(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F67B0
+void __fastcall AITHINK_Fn045_Sarcophagus(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6A10
+void __fastcall AITHINK_Fn046_ElementalBeast(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6B70
+void __fastcall AITHINK_Fn047_FlyingScimitar(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6CA0
+void __fastcall AITHINK_Fn048_ZakarumZealot(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6E60
+void __fastcall AITHINK_Fn049_ZakarumPriest(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F72D0
+void __fastcall AITHINK_Fn050_Mephisto(D2GameStrc* game,D2UnitStrc* unit,D2AiTickParamStrc* tick); // 0x005F78B0
+void __fastcall AITHINK_ResetAiAndPreserveHomeCommand(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E8480
+void __fastcall AITHINK_Fn052_FrogDemon(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F8260
+void __fastcall AITHINK_SpecialFn052_FrogDemon(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F81D0
+void __fastcall AITHINK_Fn053_Summoner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F85C0
+void __fastcall AITHINK_Fn054_NpcStationary(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E73A0
+void __fastcall AITHINK_Fn055_Izual(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F89B0
+void __fastcall AITHINK_Fn056_Tentacle(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F8F80
+void __fastcall AITHINK_Fn057_TentacleHead(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F9270
+void __fastcall AITHINK_Fn058_Navi(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7E20
+void __fastcall AITHINK_ResetBloodRavenReturnState(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E6300
+void __fastcall AITHINK_Fn059_BloodRaven(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E6320
+void __fastcall AITHINK_Fn060_GoodNpcRanged(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7AC0
+void __fastcall AITHINK_Fn061_Hireable(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTick); // 0x005E52D0
+void __fastcall AITHINK_ClearInfernoAndResetAi(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E5280
+void __fastcall AITHINK_Fn062_TownRogue(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7D60
+void __fastcall AITHINK_Fn063_GargoyleTrap(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F9490
+void __fastcall AITHINK_Fn064_SkeletonMage(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F96C0
+void __fastcall AITHINK_Fn065_FetishShaman(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F9A80
+void __fastcall AITHINK_FetishShamanClearInfernoAndResetAi(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F9950
+void __fastcall AITHINK_Fn066_SandMaggotQueen(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F9CF0
+void __fastcall AITHINK_Fn067_NecroPet(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E4CF0
+void __fastcall AITHINK_Fn068_VileMother(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FA010
+void __fastcall AITHINK_Fn069_VileDog(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FA280
+void __fastcall AITHINK_Fn070_FingerMage(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FA380
+void __fastcall AITHINK_Fn071_Regurgitator(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FA710
+void __fastcall AITHINK_Fn072_DoomKnight(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FAA90
+void __fastcall AITHINK_Fn073_AbyssKnight(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FAB80
+void __fastcall AITHINK_Fn074_OblivionKnight(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FAF00
+void __fastcall AITHINK_Fn075_QuillMother(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FB2A0
+void __fastcall AITHINK_Fn076_EvilHole(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FB410
+void __fastcall AITHINK_Fn077_TrapMissile(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FB5B0
+void __fastcall AITHINK_Fn078_TrapRightArrow(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FB6C0
+void __fastcall AITHINK_Fn079_TrapLeftArrow(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FB7E0
+void __fastcall AITHINK_Fn080_092_TrapPoison_TrapNova(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FB900
+void __fastcall AITHINK_Fn081_JarJar(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7590
+void __fastcall AITHINK_Fn082_InvisoSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E0160
+void __fastcall AITHINK_Fn083_MosquitoNest(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E0260
+void __fastcall AITHINK_InitializeBoneWallLifetime(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E0390
+void __fastcall AITHINK_Fn084_BoneWall(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E0400
+void __fastcall AITHINK_Fn085_HighPriest(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E0490
+void __fastcall AITHINK_Fn086_Hydra(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E9E60
+void __fastcall AITHINK_Fn087_TrapMelee(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FBA60
+void __fastcall AITHINK_Fn088_7TIllusion(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EA080
+void __fastcall AITHINK_Fn089_Megademon(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E0C80
+void __fastcall AITHINK_Fn090_Griswold(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E5AC0
+void __fastcall AITHINK_Fn091_DarkWanderer(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EA130
+void __fastcall AITHINK_Fn092_TrapNova(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FB9B0
+void __fastcall AITHINK_Fn093_ArcaneTower(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E0F60
+void __fastcall AITHINK_Fn094_DesertTurret(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E0980
+void __fastcall AITHINK_Fn095_PantherJavelin(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E1080
+void __fastcall AITHINK_Fn096_FetishBlowgun(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E1250
+void __fastcall AITHINK_Fn097_Spirit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E3840
+void __fastcall AITHINK_Fn098_Smith(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E3890
+void __fastcall AITHINK_Fn099_TrappedSoul(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E9F10
+void __fastcall AITHINK_Fn100_Idle_Buffy(D2GameStrc*, D2UnitStrc*, D2AiTickParamStrc*); // 0x005E7F50
+void __fastcall AITHINK_InitializeAssassinSentry(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EA290
+void __fastcall AITHINK_Fn101_AssassinSentry(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EA3D0
+void __fastcall AITHINK_InitializeBladeCreeper(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EA510
+void __fastcall AITHINK_Fn102_BladeCreeper(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EA540
+void __fastcall AITHINK_Fn103_InvisoPet(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EA7A0
+void __fastcall AITHINK_Fn104_DeathSentry(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EA980
+void __fastcall AITHINK_InitializeShadowWarrior(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EAF50
+void __fastcall AITHINK_Fn105_ShadowWarrior(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EAFA0
+void __fastcall AITHINK_InitializeShadowMaster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EB490
+void __fastcall AITHINK_Fn106_143_ShadowMaster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EB970
+void __fastcall AITHINK_InitializeRaven(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005ECB70
+void __fastcall AITHINK_Fn107_Raven(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005ECC10
+void __fastcall AITHINK_Fn108_DruidWolf(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005ED710
+void __fastcall AITHINK_Fn109_Totem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005ED9E0
+void __fastcall AITHINK_InitializeVineState(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EC6A0
+void __fastcall AITHINK_Fn110_Vines(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EC6C0
+void __fastcall AITHINK_Fn111_CycleOfLife(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EC8C0
+void __fastcall AITHINK_Fn112_DruidBear(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005ED730
+void __fastcall AITHINK_Fn113_SiegeTower(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E1860
+void __fastcall AITHINK_Fn114_ReanimatedHorde(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E1540
+void __fastcall AITHINK_Fn115_SiegeBeast(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E1900
+void __fastcall AITHINK_Fn116_Minion(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E1B60
+void __fastcall AITHINK_Fn117_SuicideMinion(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E1D30
+void __fastcall AITHINK_Fn118_Succubus(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E1E00
+void __fastcall AITHINK_Fn119_SuccubusWitch(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2120
+void __fastcall AITHINK_Fn120_Overseer(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E27A0
+void __fastcall AITHINK_Fn121_MinionSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2BD0
+void __fastcall AITHINK_InitializeImpMountTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2FD0
+void __fastcall AITHINK_Fn122_Imp(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2FF0
+void __fastcall AITHINK_Fn123_Catapult(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E34C0
+void __fastcall AITHINK_Fn124_FrozenHorror(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E3530
+void __fastcall AITHINK_Fn125_BloodLord(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E36F0
+void __fastcall AITHINK_Fn128_Nihlathak(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EE5D0
+void __fastcall AITHINK_InitializeGenericSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E6190
+void __fastcall AITHINK_Fn129_GenericSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E61B0
+void __fastcall AITHINK_Fn131_Wussie(D2GameStrc* pGame,D2UnitStrc* pUnit,D2AiTickParamStrc* pAiTickParam); // 0x005EE3C0
+void __fastcall AITHINK_Fn133_Ancient(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EF1A0
+void __fastcall AITHINK_Fn135_BaalCrab(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FCFE0
+void __fastcall AIBAAL_RunSpecialAiState(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FCF30
+void __fastcall AITHINK_Fn136_BaalTaunt(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EF710
+void __fastcall AITHINK_Fn137_PutridDefiler(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EFA90
+void __fastcall AITHINK_Fn138_BaalToStairs(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EF620
+void __fastcall AITHINK_Fn139_BaalTentacle(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EF820
+void __fastcall AITHINK_Fn140_BaalCrabClone(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FD210
+void __fastcall AITHINK_Fn141_BaalMinion(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EF910
+void __fastcall AITHINK_Fn142_ClawViperEx(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F1DE0
+void __fastcall AITHINK_InitializeShadowMasterAttackSkills(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EB5C0
+void __fastcall AITHINK_Fn144_UberIzual(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F8C80
+void __fastcall AITHINK_Fn145_UberBaal(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005FD200
+void __fastcall AITHINK_Fn146_UberMephisto(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F81C0
+void __fastcall AITHINK_Fn147_UberDiablo(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E9DF0
+void __fastcall AITHINK_InitializeFormationOffsets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E5730
+void __fastcall AITHINK_Formation(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E5870
+void __fastcall AITHINK_SpecialState06_HireableNonPlayerOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7C10
+void __fastcall AITHINK_SpecialState08_TownRogue(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7DC0
+void __fastcall D2GAME_AI_SpecialState09(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7F80
+void __fastcall AITHINK_SpecialState10_17_DimVision(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E8020
+void __fastcall D2GAME_AI_SpecialState11_SetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E80E0
+void __fastcall D2GAME_AI_SpecialState11(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E8140
+void __fastcall D2GAME_AI_SpecialState12(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E8340
+void __fastcall AITHINK_SpecialState13_Countess(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E5C50
+void __fastcall AITHINK_SpecialState14_AttackOrApproach(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2610
+void __fastcall AITHINK_InitializeMountedImpSkills(D2GameStrc*, D2UnitStrc*, D2AiTickParamStrc*); // 0x005E2CD0
+void __fastcall AITHINK_SpecialState16_MountedImp(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2D80
+void __fastcall AITHINK_Fn130_DeathMauler(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EE260
+void __fastcall AITHINK_Fn127_NpcBarb(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EDC50
+void __stdcall AITHINK_InitializeNpcBarb(int nUnused); // 0x005EDC40
+void __stdcall AITHINK_InitializeNihlathak(int nUnused); // 0x005EE5C0
+void __stdcall AITHINK_InitializeBaalThrone(int nUnused); // 0x005EF310
+
+extern "C" const char* gData_0073C9DC[15] = { // 0x0073C9DC
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+D2AiTableStrc gaAiTable[148] = { // 0x0073CA18
+    { 0, 0, (AiFn)&AITHINK_Fn000, 0 },
+    { 0, 0, &AITHINK_Fn001_100_Idle_Buffy, 0 },
+    { 1, 0, &AITHINK_Fn002_Skeleton, 0 },
+    { 1, 0, &AITHINK_Fn003_Zombie, 0 },
+    { 1, 0, &AITHINK_Fn004_Bighead, 0 },
+    { 1, 0, &AITHINK_Fn005_BloodHawk, 0 },
+    { 1, 0, &AITHINK_Fn006_Fallen, 0 },
+    { 1, 0, &AITHINK_Fn007_Brute, 0 },
+    { 1, 0, &AITHINK_Fn008_SandRaider, 0 },
+    { 1, 0, &AITHINK_Fn009_Wraith, 0 },
+    { 1, 0, &AITHINK_Fn010_CorruptRogue, 0 },
+    { 1, 0, &AITHINK_Fn011_Baboon, 0 },
+    { 1, 0, &AITHINK_Fn012_019_Goatman_Swarm, 0 },
+    { 1, 0, &AITHINK_Fn013_FallenShaman, 0 },
+    { 1, 0, &AITHINK_Fn014_QuillRat, 0 },
+    { 4, 0, &AITHINK_Fn015_SandMaggot, &AITHINK_SpecialFn015_SandMaggot },
+    { 1, 0, &AITHINK_Fn016_ClawViper, 0 },
+    { 1, 0, &AITHINK_Fn017_SandLeaper, 0 },
+    { 1, 0, &AITHINK_Fn018_PantherWoman, 0 },
+    { 1, 0, &AITHINK_Fn019_Swarm, 0 },
+    { 1, 0, &AITHINK_Fn020_Scarab, 0 },
+    { 1, 0, &AITHINK_Fn021_Mummy, 0 },
+    { 1, 0, &AITHINK_Fn022_GreaterMummy, 0 },
+    { 1, 0, &AITHINK_Fn023_Vulture, 0 },
+    { 1, 0, &AITHINK_Fn024_Mosquito, 0 },
+    { 1, 0, &AITHINK_Fn025_Willowisp, 0 },
+    { 1, 0, &AITHINK_Fn026_Arach, 0 },
+    { 1, 0, &AITHINK_Fn027_ThornHulk, 0 },
+    { 1, 0, &AITHINK_Fn028_Vampire, 0 },
+    { 1, 0, &AITHINK_Fn029_BatDemon, &AITHINK_BatDemon_HandleSpecialAiState },
+    { 1, 0, &AITHINK_Fn030_Fetish, 0 },
+    { 0, 0, &AITHINK_Fn031_NpcOutOfTown, 0 },
+    { 0, 0, &AITHINK_Fn032_Npc, 0 },
+    { 1, 0, &AITHINK_Fn033_HellMeteor, 0 },
+    { 1, 0, &AITHINK_Fn034_Andariel, 0 },
+    { 1, 0, &AITHINK_Fn035_CorruptArcher, 0 },
+    { 1, 0, &AITHINK_Fn036_CorruptLancer, 0 },
+    { 1, 0, &AITHINK_Fn037_SkeletonBow, 0 },
+    { 1, 0, &AITHINK_Fn038_MaggotLarva, 0 },
+    { 1, 0, &AITHINK_Fn039_PinHead, 0 },
+    { 1, 0, &AITHINK_Fn040_MaggotEgg, 0 },
+    { 0, 0, &AITHINK_Fn041_Towner, 0 },
+    { 0, 0, &AITHINK_Fn042_Vendor, 0 },
+    { 1, &AITHINK_InitializeSpawnTimerAndCount, &AITHINK_Fn043_FoulCrowNest, 0 },
+    { 1, 0, &AITHINK_Fn044_Duriel, 0 },
+    { 1, &AITHINK_InitializeSpawnTimerAndCount, &AITHINK_Fn045_Sarcophagus, 0 },
+    { 1, 0, &AITHINK_Fn046_ElementalBeast, 0 },
+    { 1, 0, &AITHINK_Fn047_FlyingScimitar, 0 },
+    { 1, 0, &AITHINK_Fn048_ZakarumZealot, 0 },
+    { 1, 0, &AITHINK_Fn049_ZakarumPriest, 0 },
+    { 1, 0, &AITHINK_Fn050_Mephisto, 0 },
+    { 1, 0, &AITHINK_Fn051_Diablo, &AITHINK_ResetAiAndPreserveHomeCommand },
+    { 5, 0, &AITHINK_Fn052_FrogDemon, &AITHINK_SpecialFn052_FrogDemon },
+    { 1, 0, &AITHINK_Fn053_Summoner, 0 },
+    { 0, 0, &AITHINK_Fn054_NpcStationary, 0 },
+    { 1, 0, &AITHINK_Fn055_Izual, 0 },
+    { 2, 0, &AITHINK_Fn056_Tentacle, 0 },
+    { 2, 0, &AITHINK_Fn057_TentacleHead, 0 },
+    { 0, 0, &AITHINK_Fn058_Navi, 0 },
+    { 1, &AITHINK_ResetBloodRavenReturnState, &AITHINK_Fn059_BloodRaven, 0 },
+    { 0, 0, &AITHINK_Fn060_GoodNpcRanged, 0 },
+    { 0, 0, &AITHINK_Fn061_Hireable, &AITHINK_ClearInfernoAndResetAi },
+    { 1, 0, &AITHINK_Fn062_TownRogue, 0 },
+    { 1, 0, &AITHINK_Fn063_GargoyleTrap, 0 },
+    { 1, 0, &AITHINK_Fn064_SkeletonMage, 0 },
+    { 1, 0, &AITHINK_Fn065_FetishShaman, &AITHINK_FetishShamanClearInfernoAndResetAi },
+    { 0, 0, &AITHINK_Fn066_SandMaggotQueen, 0 },
+    { 0, 0, &AITHINK_Fn067_NecroPet, 0 },
+    { 1, 0, &AITHINK_Fn068_VileMother, 0 },
+    { 1, 0, &AITHINK_Fn069_VileDog, 0 },
+    { 1, 0, &AITHINK_Fn070_FingerMage, 0 },
+    { 1, 0, &AITHINK_Fn071_Regurgitator, 0 },
+    { 1, 0, &AITHINK_Fn072_DoomKnight, 0 },
+    { 1, 0, &AITHINK_Fn073_AbyssKnight, 0 },
+    { 1, 0, &AITHINK_Fn074_OblivionKnight, 0 },
+    { 1, 0, &AITHINK_Fn075_QuillMother, 0 },
+    { 1, 0, &AITHINK_Fn076_EvilHole, 0 },
+    { 2, 0, &AITHINK_Fn077_TrapMissile, 0 },
+    { 1, 0, &AITHINK_Fn078_TrapRightArrow, 0 },
+    { 1, 0, &AITHINK_Fn079_TrapLeftArrow, 0 },
+    { 2, 0, &AITHINK_Fn080_092_TrapPoison_TrapNova, 0 },
+    { 0, 0, &AITHINK_Fn081_JarJar, 0 },
+    { 1, 0, &AITHINK_Fn082_InvisoSpawner, 0 },
+    { 0, 0, &AITHINK_Fn083_MosquitoNest, 0 },
+    { 0, &AITHINK_InitializeBoneWallLifetime, &AITHINK_Fn084_BoneWall, 0 },
+    { 1, 0, &AITHINK_Fn085_HighPriest, 0 },
+    { 2, 0, &AITHINK_Fn086_Hydra, 0 },
+    { 1, 0, &AITHINK_Fn087_TrapMelee, 0 },
+    { 1, 0, &AITHINK_Fn088_7TIllusion, 0 },
+    { 1, 0, &AITHINK_Fn089_Megademon, 0 },
+    { 1, 0, &AITHINK_Fn090_Griswold, 0 },
+    { 1, 0, &AITHINK_Fn091_DarkWanderer, 0 },
+    { 1, 0, &AITHINK_Fn092_TrapNova, 0 },
+    { 1, 0, &AITHINK_Fn093_ArcaneTower, 0 },
+    { 1, 0, &AITHINK_Fn094_DesertTurret, 0 },
+    { 1, 0, &AITHINK_Fn095_PantherJavelin, 0 },
+    { 1, 0, &AITHINK_Fn096_FetishBlowgun, 0 },
+    { 1, 0, &AITHINK_Fn097_Spirit, 0 },
+    { 1, 0, &AITHINK_Fn098_Smith, 0 },
+    { 1, 0, &AITHINK_Fn099_TrappedSoul, 0 },
+    { 0, 0, &AITHINK_Fn100_Idle_Buffy, 0 },
+    { 0, &AITHINK_InitializeAssassinSentry, &AITHINK_Fn101_AssassinSentry, 0 },
+    { 0, &AITHINK_InitializeBladeCreeper, &AITHINK_Fn102_BladeCreeper, 0 },
+    { 0, 0, &AITHINK_Fn103_InvisoPet, 0 },
+    { 0, &AITHINK_InitializeAssassinSentry, &AITHINK_Fn104_DeathSentry, 0 },
+    { 2, &AITHINK_InitializeShadowWarrior, &AITHINK_Fn105_ShadowWarrior, 0 },
+    { 2, &AITHINK_InitializeShadowMaster, &AITHINK_Fn106_143_ShadowMaster, 0 },
+    { 2, &AITHINK_InitializeRaven, &AITHINK_Fn107_Raven, 0 },
+    { 0, 0, &AITHINK_Fn108_DruidWolf, 0 },
+    { 0, 0, &AITHINK_Fn109_Totem, 0 },
+    { 2, &AITHINK_InitializeVineState, &AITHINK_Fn110_Vines, 0 },
+    { 2, &AITHINK_InitializeVineState, &AITHINK_Fn111_CycleOfLife, 0 },
+    { 0, 0, &AITHINK_Fn112_DruidBear, 0 },
+    { 1, 0, &AITHINK_Fn113_SiegeTower, 0 },
+    { 1, 0, &AITHINK_Fn114_ReanimatedHorde, 0 },
+    { 1, 0, &AITHINK_Fn115_SiegeBeast, 0 },
+    { 1, 0, &AITHINK_Fn116_Minion, 0 },
+    { 1, 0, &AITHINK_Fn117_SuicideMinion, 0 },
+    { 1, 0, &AITHINK_Fn118_Succubus, 0 },
+    { 1, 0, &AITHINK_Fn119_SuccubusWitch, 0 },
+    { 1, 0, &AITHINK_Fn120_Overseer, 0 },
+    { 1, &AITHINK_InitializeSpawnTimerAndCount, &AITHINK_Fn121_MinionSpawner, 0 },
+    { 1, &AITHINK_InitializeImpMountTarget, &AITHINK_Fn122_Imp, 0 },
+    { 1, 0, &AITHINK_Fn123_Catapult, 0 },
+    { 1, 0, &AITHINK_Fn124_FrozenHorror, 0 },
+    { 1, 0, &AITHINK_Fn125_BloodLord, 0 },
+    { 1, 0, &AITHINK_Fn126_CatapultSpotter, 0 },
+    { 2, (AiFn)&AITHINK_InitializeNpcBarb, &AITHINK_Fn127_NpcBarb, 0 },
+    { 2, (AiFn)&AITHINK_InitializeNihlathak, &AITHINK_Fn128_Nihlathak, &AITHINK_ClearInfernoAndResetAi },
+    { 1, &AITHINK_InitializeGenericSpawner, &AITHINK_Fn129_GenericSpawner, 0 },
+    { 1, 0, &AITHINK_Fn130_DeathMauler, 0 },
+    { 2, 0, &AITHINK_Fn131_Wussie, 0 },
+    { 0, 0, &AITHINK_Fn132_AncientStatue, 0 },
+    { 2, 0, &AITHINK_Fn133_Ancient, 0 },
+    { 2, (AiFn)&AITHINK_InitializeBaalThrone, &AITHINK_Fn134_BaalThrone, 0 },
+    { 0, 0, &AITHINK_Fn135_BaalCrab, &AIBAAL_RunSpecialAiState },
+    { 1, 0, &AITHINK_Fn136_BaalTaunt, 0 },
+    { 1, 0, &AITHINK_Fn137_PutridDefiler, 0 },
+    { 1, 0, &AITHINK_Fn138_BaalToStairs, 0 },
+    { 1, 0, &AITHINK_Fn139_BaalTentacle, 0 },
+    { 0, 0, &AITHINK_Fn140_BaalCrabClone, &AIBAAL_RunSpecialAiState },
+    { 1, 0, &AITHINK_Fn141_BaalMinion, 0 },
+    { 1, 0, &AITHINK_Fn142_ClawViperEx, 0 },
+    { 2, &AITHINK_InitializeShadowMasterAttackSkills, &AITHINK_Fn106_143_ShadowMaster, 0 },
+    { 1, 0, &AITHINK_Fn144_UberIzual, 0 },
+    { 1, 0, &AITHINK_Fn145_UberBaal, &AIBAAL_RunSpecialAiState },
+    { 1, 0, &AITHINK_Fn146_UberMephisto, 0 },
+    { 1, 0, &AITHINK_Fn147_UberDiablo, &AITHINK_ResetAiAndPreserveHomeCommand }
+};
+
+D2AiTableStrc gaSpecialAiStateTable[18] = { // 0x0073D358
+    { 0 },
+    { 0, 0, &AITHINK_Fn001_100_Idle_Buffy, 0 },
+    { 1, 0, &D2GAME_AI_SpecialState02, 0 },
+    { 1, &AITHINK_InitializeFormationOffsets, &AITHINK_Formation, 0 },
+    { 0, 0, &AITHINK_Fn061_Hireable, &AITHINK_ClearInfernoAndResetAi },
+    { 0, 0, &AITHINK_Fn060_GoodNpcRanged, 0 },
+    { 0, 0, &AITHINK_SpecialState06_HireableNonPlayerOwner, 0 },
+    { 0, 0, &AITHINK_Fn067_NecroPet, 0 },
+    { 1, 0, &AITHINK_SpecialState08_TownRogue, 0 },
+    { 1, 0, &D2GAME_AI_SpecialState09, 0 },
+    { 1, 0, &AITHINK_SpecialState10_17_DimVision, 0 },
+    { 1, &D2GAME_AI_SpecialState11_SetTarget, &D2GAME_AI_SpecialState11, 0 },
+    { 0, 0, &D2GAME_AI_SpecialState12, 0 },
+    { 1, 0, &AITHINK_SpecialState13_Countess, 0 },
+    { 1, 0, &AITHINK_SpecialState14_AttackOrApproach, 0 },
+    { 1, 0, &AITHINK_Fn117_SuicideMinion, 0 },
+    { 1, &AITHINK_InitializeMountedImpSkills, &AITHINK_SpecialState16_MountedImp, 0 },
+    { 2, 0, &AITHINK_SpecialState10_17_DimVision, 0 }
+};
+
+extern const char* gaszLanguageNames_0073D478[15] = { // 0x0073D478
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};

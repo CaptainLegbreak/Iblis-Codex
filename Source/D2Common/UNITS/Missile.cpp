@@ -1347,4 +1347,6 @@ void __stdcall MISSILE_CalculateDamageData(D2MissileDamageDataStrc* pMissileDama
     }
 }
 
+int gnMissileCalcFunctionCount = 4; // 0x00745848
+
 #include "gen/data/Source/D2Common/UNITS/Missile.inc"

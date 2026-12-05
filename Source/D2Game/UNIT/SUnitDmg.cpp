@@ -3790,4 +3790,57 @@ static void __stdcall SUNITDMG_AddExperienceForHireling(D2GameStrc* pGame, D2Uni
 
 struct D2StatListStrc;
 
-#include "gen/data/Source/D2Game/UNIT/SUnitDmg.inc"
+extern const int gnExpFactorLowerLevel[11] = { 256, 256, 256, 256, 256, 256, 207, 159, 110, 61, 13 }; // 0x006E1668
+
+extern const int gnExpFactorHigherLevel[11] = { 256, 256, 256, 256, 256, 256, 225, 174, 92, 38, 5 }; // 0x006E1694
+
+extern "C" const D2DamageHitClassMappingStrc gaDamageHitClassMapping[8] = { // 0x006E16D8
+    { 36, 48 },
+    { 16, 32 },
+    { 28, 64 },
+    { 40, 80 },
+    { 36, 48 },
+    { 16, 32 },
+    { 28, 64 },
+    { 40, 80 }
+};
+
+extern "C" const char* gData_00732940[16] = { // 0x00732940
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};
+
+Record gVar_00732980_Records[12] = { // 0x00732980
+    { 8, 36, -1, -1, -1, -1, 1, 0, 1, "Dam", 0x8, { 0 } },
+    { 16, 39, 40, 333, 142, 143, 2, 0, 1, "Fire", 0x8, { 0 } },
+    { 28, 41, 42, 334, 144, 145, 2, 0, 1, "Ligt", 0x8, { 0 } },
+    { 36, 43, 44, 335, 148, 149, 2, 0, 1, "Cold", 0x8, { 0 } },
+    { 32, 37, 38, -1, 146, 147, 2, 0, 1, "Magc", 0x8, { 0 } },
+    { 48, 43, 44, 335, -1, -1, 0, 0, 0, "CLen", 0, { 0 } },
+    { 52, 43, 44, 335, -1, -1, 0, 0, 0, "FLen", 0, { 0 } },
+    { 44, 110, -1, 336, -1, -1, 0, 0, 0, "PLen", 0, { 0 } },
+    { 40, 45, 46, 336, -1, -1, 0, 0, 1, "Pois", 0, { 0 } },
+    { 56, -1, -1, -1, -1, -1, 0, 0x1, 1, "Life", 0x8, { 0 } },
+    { 60, -1, -1, -1, -1, -1, 0, 0x1, 1, "Mana", 0x8, { 0 } },
+    { 64, -1, -1, -1, -1, -1, 0, 0x1, 1, "Stam", 0x8, { 0 } }
+};
+
+D2BodyLocWeightStrc gaBodyLocWeights[7] = { { 1, 3 }, { 3, 5 }, { 4, 4 }, { 5, 4 }, { 8, 2 }, { 9, 2 }, { 10, 2 } }; // 0x00732B90
+
+int gnBodyLocWeightCount = 7; // 0x00732BC8
+
+extern "C" unsigned char gData_00732BCC[4] = { 0 }; // 0x00732BCC

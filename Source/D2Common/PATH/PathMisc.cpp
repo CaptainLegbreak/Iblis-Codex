@@ -837,7 +837,35 @@ static int __stdcall PATH_RayTrace(D2PathPointStrc tStartCoord, D2PathPointStrc*
 }
 
 
-#include "gen/data/Source/D2Common/PATH/PathMisc.inc"
+extern const D2CoordStrc gatDirectionToOffset[8] = { // 0x006F1798
+    { 1, 0 },
+    { 1, 1 },
+    { 0, 1 },
+    { -1, 1 },
+    { -1, 0 },
+    { -1, -1 },
+    { 0, -1 },
+    { 1, -1 }
+};
+
+extern const int gnIdaStarNeighborSequences[8][8] = { // 0x006F17D8
+    { 0, 1, 6, 3, 4, 5, 2, 7 },
+    { 0, 1, 6, 3, 1, 3, 6, 1 },
+    { 0, 1, 1, 1, 1, 1, 2, 7 },
+    { 1, 1, 1, 1, 1, 3, 6, 1 },
+    { 6, 4, 3, 6, 1, 3, 2, 7 },
+    { 7, 7, 7, 7, 7, 5, 2, 7 },
+    { 0, 7, 7, 7, 7, 5, 2, 7 },
+    { 0, 7, 2, 5, 7, 5, 2, 7 }
+};
+
+extern const int gnNextDirection2[16] = { 6, 0, 0, 2, 2, 4, 4, 6, 6, 0, 0, 2, 2, 4, 4, 6 }; // 0x006F1E40
+
+extern const int gnPreviousDirection2[16] = { 2, 2, 4, 4, 6, 6, 0, 0, 2, 2, 4, 4, 6, 6, 0, 0 }; // 0x006F1E80
+
+extern const int gnNextDirection1[16] = { 2, 2, 4, 4, 6, 6, 0, 0, 2, 2, 4, 4, 6, 6, 0, 0 }; // 0x006F1EC0
+
+extern const int gnPreviousDirection1[16] = { 6, 6, 0, 0, 2, 2, 4, 4, 6, 6, 0, 0, 2, 2, 4, 4 }; // 0x006F1F00
 
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {

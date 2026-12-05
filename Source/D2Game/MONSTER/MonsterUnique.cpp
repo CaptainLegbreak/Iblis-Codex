@@ -3788,4 +3788,99 @@ void __fastcall MONSTERUNIQUE_ApplyElementalDamage(D2GameStrc* pGame, D2UnitStrc
     MONSTERUNIQUE_ApplyElementalDamageStats(pUnit, gnUniqueElementalStats[nRand][0], gnUniqueElementalStats[nRand][1], gnUniqueElementalStats[nRand][2], pGame);
 }
 
-#include "gen/data/Source/D2Game/MONSTER/MonsterUnique.inc"
+extern "C" void __cdecl MONSTERUNIQUE_UMod26_Teleport(); // 0x005A1600
+extern "C" void __cdecl MONSTERUNIQUE_ApplyCorpseFireDamage(); // 0x005A3D20
+
+extern const int gnBaseUMods[4] = { 1, 2, 3, 4 }; // 0x006E2168
+
+extern const int gnBugLightningYOffsets[4] = { -1, 0, 1, 0 }; // 0x006E2198
+
+extern const int gnBugLightningXOffsets[4] = { 0, 1, 0, -1 }; // 0x006E21A8
+
+extern const int gnUniqueElementalStats[5][3] = { // 0x006E21B8
+    { 48, 49, -1 },
+    { 50, 51, -1 },
+    { 52, 53, -1 },
+    { 54, 55, 56 },
+    { 57, 58, 59 }
+};
+
+extern "C" void (__fastcall* gData_0073BF5C[3])(D2UnitStrc* pUnit, int nUMod, int bUnique) = { // 0x0073BF5C
+    0,
+    &MONSTERUNIQUE_UMod1_RandomName,
+    &MONSTERUNIQUE_UMod2_HealthBonus
+};
+
+D2AuraEnchantStrc gaAuraEnchantTable[8] = { // 0x0073BF68
+    { 0, 0, 1, 6, 98 },
+    { 0, 0, 1, 6, 102 },
+    { 0, 0, 1, 5, 108 },
+    { 0, 0, 1, 7, 114 },
+    { 0, 0, 1, 8, 123 },
+    { 0, 0, 1, 8, 122 },
+    { 20, 0, 1, 8, 118 },
+    { 999, 0, 0, 1, 103 }
+};
+
+UModInitFunc gpfnUModInitFunctions[44] = { // 0x0073C008
+    0, &MONSTERUNIQUE_UMod1_RandomName, &MONSTERUNIQUE_UMod2_HealthBonus, 0,
+    (UModInitFunc)&MONSTERUNIQUE_IncreaseMonsterLevelAndExperience, &MONSTERUNIQUE_UMod5_Strong, &MONSTERUNIQUE_UMod6_Fast, 0,
+    (UModInitFunc)&MONSTERUNIQUE_UMod8_Resistant, &MONSTERUNIQUE_UMod9_FireEnchanted, 0, 0,
+    0, 0, 0, 0,
+    &MONSTERUNIQUE_ApplyMonsterPenalty, &MONSTERUNIQUE_UMod17_LightningEnchanted, &MONSTERUNIQUE_UMod18_ColdEnchanted, 0,
+    0, 0, 0, &MONSTERUNIQUE_UMod23_PoisonEnchanted,
+    0, &MONSTERUNIQUE_UMod25_ManaSteal, (UModInitFunc)&MONSTERUNIQUE_UMod26_Teleport, (UModInitFunc)&MONSTERUNIQUE_UMod8_Resistant,
+    (UModInitFunc)&MONSTERUNIQUE_UMod8_Resistant, 0, &MONSTERUNIQUE_UMod30_AuraEnchanted, 0,
+    0, 0, 0, 0,
+    &MONSTERUNIQUE_UMod36_Ghostly, &MONSTERUNIQUE_UMod37_Fanatic, &MONSTERUNIQUE_UMod38_Possessed, &MONSTERUNIQUE_UModChampion,
+    0, &MONSTERUNIQUE_UMod41_AlwaysRun, 0, 0
+};
+
+MONUMODFUNC gpfnSrvUModCallbacks[43][6] = { // 0x0073C0B8
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0, 0, 0, &MONSTERUNIQUE_CastAmplifyDamage, 0, 0 },
+    { 0 },
+    { 0, &MONSTERUNIQUE_FireEnchantedModeChange, &MONSTERUNIQUE_CastCorpseExplode, 0, 0, 0 },
+    { 0, &MONSTERUNIQUE_ColdEnchantedModeChange, &MONSTERUNIQUE_CastCorpsePoisonCloud, 0, 0, 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { &MONSTERUNIQUE_SetTrapDamage, 0, 0, 0, 0, 0 },
+    { 0, &MONSTERUNIQUE_KillMinions, 0, 0, 0, 0 },
+    { 0 },
+    {
+        0, &MONSTERUNIQUE_LightningEnchantedModeChange, &MONSTERUNIQUE_CastLightUniqueMissile, 0,
+        &MONSTERUNIQUE_CastLightUniqueMissileIfNotGetHit, 0
+    },
+    { 0, &MONSTERUNIQUE_ColdEnchantedModeChange, &MONSTERUNIQUE_CastColdUniqueMissile, 0, 0, 0 },
+    { &MONSTERUNIQUE_AddSecondaryDamage, 0, 0, 0, 0, &MONSTERUNIQUE_AddRogueHireMissileSecondaryDamage },
+    { 0, &MONSTERUNIQUE_ScarabModeChange, &MONSTERUNIQUE_CastBugLightningMissile, 0, 0, 0 },
+    { 0, 0, &MONSTERUNIQUE_KillUnitOrRemovePet, 0, 0, 0 },
+    { 0, &MONSTERUNIQUE_QuestCompleteModeChange, 0, 0, 0, 0 },
+    { &MONSTERUNIQUE_CastQueenPoisonCloudMissile, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, &MONSTERUNIQUE_StealBeltItem, 0, 0 },
+    { 0 },
+    { 0 },
+    { &MONSTERUNIQUE_ApplyElementalDamage, 0, 0, 0, 0, &MONSTERUNIQUE_ApplyMissileElementalDamage },
+    { 0 },
+    { 0, 0, 0, 0, 0, &MONSTERUNIQUE_CreateMultishotMissiles },
+    { 0 },
+    { 0, &MONSTERUNIQUE_ColdEnchantedModeChange, &MONSTERUNIQUE_CastCorpseExplode2, 0, 0, 0 },
+    { 0, &MONSTERUNIQUE_ColdEnchantedModeChange, (MONUMODFUNC)&MONSTERUNIQUE_ApplyCorpseFireDamage, 0, 0, 0 },
+    { 0, &MONSTERUNIQUE_SuicideModeChange, &MONSTERUNIQUE_CastSuicideExplodeMissile, 0, 0, 0 },
+    { 0, &MONSTERUNIQUE_ScheduleSelfResurrection, &MONSTERUNIQUE_TrySelfResurrection, 0, 0, 0 },
+    { 0, &MONSTERUNIQUE_ApplyShatterState, 0, 0, 0, 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0, &MONSTERUNIQUE_CreatePainWorm, 0, 0, 0, 0 },
+    { 0, 0, &MONSTERUNIQUE_UpdateAiAndScheduleUModEvent, 0, 0, 0 },
+    { 0, &MONSTERUNIQUE_ColdEnchantedModeChange, &MONSTERUNIQUE_CastNova, 0, 0, 0 }
+};

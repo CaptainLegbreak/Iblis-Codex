@@ -33,7 +33,11 @@ typedef int (__fastcall* D2UnitFindCallback)(D2UnitStrc* pUnit, void* pArg);
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitFindCallback pCallback, void* pArg, int nSize); // 0x00641CB0
-#include "gen/data/Source/D2Client/SKILLS/SkillsEMon.inc"
+extern const int gaFanOffsetX[8] = { 0, 0, 1, -1, 1, -1, -1, 1 }; // 0x006DBF50
+
+extern const int gaFanOffsetY[8] = { 1, -1, 0, 0, 1, -1, 1, -1 }; // 0x006DBF70
+
+extern "C" const char gszSkillsEMonCpp[24] = ".\\SKILLS\\SkillsEMon.cpp"; // 0x006DBF90
 struct D2UnitStrc;
 
 static inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
