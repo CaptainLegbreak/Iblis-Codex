@@ -52,7 +52,7 @@ extern void** gppSlots; // 0x00779988
 extern "C" long __cdecl _time32(long* pTime);
 extern "C" int __cdecl tolower(int nChar);
 extern D2WinControlStrc* gpCharDescriptionText; // 0x007799F0
-extern D2WinControlStrc* gapRowControls[8]; // 0x00779A20
+extern D2WinTextBoxStrc* gapRowControls[8]; // 0x00779A20
 extern D2WinControlStrc* gpControl_00779C70; // 0x00779C70
 extern D2WinControlStrc* gpControl_00779C78; // 0x00779C78
 
@@ -156,7 +156,7 @@ void __cdecl CHARSEL_InitCharSelectScreen()
         for (int i = 0; i < gnVisibleRows; ++i)
         {
             TEXTBOX_SetSmallGap(1);
-            gapRowControls[i] = MAINMENUS_CreateControl(i + 0x80);
+            gapRowControls[i] = static_cast<D2WinTextBoxStrc*>(MAINMENUS_CreateControl(i + 0x80));
             TEXTBOX_SetSmallGap(0);
             ganRowValues_007799FC[i] = 0xF6 + 0x5D * i;
         }
@@ -192,7 +192,7 @@ void __cdecl CHARSEL_InitCharSelectScreen()
         for (int i = 0; i < gnVisibleRows; ++i)
         {
             TEXTBOX_SetSmallGap(1);
-            gapRowControls[i] = MAINMENUS_CreateControl(i + 0x7F);
+            gapRowControls[i] = static_cast<D2WinTextBoxStrc*>(MAINMENUS_CreateControl(i + 0x7F));
             TEXTBOX_SetSmallGap(0);
             ganRowValues_007799FC[i] = 0x99 + 0x5D * i;
         }

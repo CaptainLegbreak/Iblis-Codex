@@ -163,12 +163,12 @@ void __cdecl MAINMENUS_UpdateStatus()
         gnStatusStringId = -1;
         break;
     }
-    sub_004FB6A0_ClearText(gpStatusText);
+    TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpStatusText));
     if (gnStatusStringId >= 0)
-        sub_004FC9B0_SetText(gpStatusText, D2LANG_GetStringFromTblIndex(gnStatusStringId), 0, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpStatusText), D2LANG_GetStringFromTblIndex(gnStatusStringId), 0, 0, 0);
     const unsigned long nCounter = (GetTickCount() - gdwStatusStart) / 250 % 20 + 1;
     sprintf(szText, "%.*s", nCounter, "....................");
-    sub_004FB6A0_ClearText(gpCounterText);
+    TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpCounterText));
     TEXTBOX_AddAnsiText(gpCounterText, szText);
 }
 
@@ -235,9 +235,9 @@ void __cdecl CHARSEL_CreateConnectScreen()
     gfConnectCancelled = 0;
     CHARSEL_CreateBaseScreen();
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x122);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B55), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B55), 0, 0, 0);
     pControl = MAINMENUS_CreateControl(0x123);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B56), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B56), 0, 0, 0);
     MAINMENUS_CreateControl(0x120);
     pControl = MAINMENUS_CreateControl(0x124);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B57));
@@ -252,8 +252,8 @@ void __cdecl CHARSEL_CreateConnectScreen()
     MAINMENUS_CreateControl(0x129);
     MAINMENUS_CreateControl(0x12A);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC));
-    sub_004FDDD0_LinkTab(gpEdit_007799CC, gpEdit_007799D0);
-    sub_004FDDD0_LinkTab(gpEdit_007799D0, gpEdit_007799CC);
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC), static_cast<D2WinEditBoxStrc*>(gpEdit_007799D0));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799D0), static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC));
     MAINMENUS_UpdateTwoEditOk();
 }
 
@@ -308,7 +308,7 @@ void __cdecl MAINMENUS_CreateEmailScreen()
     pControl = MAINMENUS_CreateControl(0x130);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
     gpEdit_007799DC = MAINMENUS_CreateControl(0x131);
-    sub_004FDD50_SetMaxLength(gpEdit_007799DC, 0x10);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC), 0x10);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC), MAINMENUS_FilterRestrictedChar);
     EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC), MAINMENUS_OnEditChange);
     MAINMENUS_CreateControl(0x132);
@@ -318,8 +318,8 @@ void __cdecl MAINMENUS_CreateEmailScreen()
     EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0), MAINMENUS_OnEditChange);
     EDITBOX_SetAnsiText(gpEdit_007799DC, gpLaunchRecord->szAccount);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC));
-    sub_004FDDD0_LinkTab(gpEdit_007799DC, gpEdit_007799E0);
-    sub_004FDDD0_LinkTab(gpEdit_007799E0, gpEdit_007799DC);
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC), static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0), static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC));
     gpButton = MAINMENUS_CreateControl(0x12C);
     MAINMENUS_CreateControl(0x12D);
     MAINMENUS_UpdateEmailOk();
@@ -433,7 +433,7 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
     gpChangePwAccountEdit = MAINMENUS_CreateControl(0x141);
     EDITBOX_SetAnsiText(gpChangePwAccountEdit, gpLaunchRecord->szAccount);
-    sub_004FDD50_SetMaxLength(gpChangePwAccountEdit, 0x10);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit), 0x10);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit), MAINMENUS_FilterRestrictedChar);
     EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit), MAINMENUS_OnChangePasswordEnter);
     MAINMENUS_CreateControl(0x142);
@@ -454,10 +454,10 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     gpPasswordOk = MAINMENUS_CreateControl(0x14B);
     MAINMENUS_CreateControl(0x14C);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit));
-    sub_004FDDD0_LinkTab(gpChangePwAccountEdit, gpOldPasswordEdit);
-    sub_004FDDD0_LinkTab(gpOldPasswordEdit, gpNewPasswordEdit);
-    sub_004FDDD0_LinkTab(gpNewPasswordEdit, gpNewPasswordConfirmEdit);
-    sub_004FDDD0_LinkTab(gpNewPasswordConfirmEdit, gpChangePwAccountEdit);
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit), static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit), static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit), static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit), static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit));
     MAINMENUS_UpdatePasswordOk();
 }
 

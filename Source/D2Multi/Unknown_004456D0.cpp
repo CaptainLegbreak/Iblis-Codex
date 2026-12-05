@@ -50,7 +50,7 @@ int __stdcall CHATDLG_SubmitCreateGame(int nArg)
         {
             const Unicode* pMaxPlayers = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl));
             tLogin.nValue0x44 = 1;
-            if (sub_00500960_IsPressed(gpLevelDiffCheck))
+            if (BUTTON_IsPressed(static_cast<D2WinButtonStrc*>(gpLevelDiffCheck)))
             {
                 const Unicode* pLevel = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit));
                 UNICODE_ToAscii(szNumber, pLevel, 3);
@@ -119,7 +119,7 @@ int __stdcall CHATDLG_SubmitCreateGame(int nArg)
             UNICODE_ToUtf8(szValue, pValue, 5);
             SRegSaveValue("Diablo II", "MAX_PLAYER", 0, atoi(szValue));
             SRegSaveValue("Diablo II", "DIFF_LEVEL", 0, gnDiffSelect);
-            if (!sub_00500960_IsPressed(gpLevelDiffCheck))
+            if (!BUTTON_IsPressed(static_cast<D2WinButtonStrc*>(gpLevelDiffCheck)))
             {
                 SRegSaveValue("Diablo II", "LVL_REST", 0, 666);
             }

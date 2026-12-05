@@ -13,6 +13,7 @@ struct D2WinControlInitStrc;
 struct D2WinControlStrc;
 struct D2WinTextBoxStrc;
 struct D2WinEditBoxStrc;
+struct D2WinButtonStrc;
 struct D2WinSmackStrc;
 
 D2SquelchListStrc* __cdecl sub_00611560_GetSquelchList(); // 0x00611560
@@ -97,9 +98,9 @@ int __fastcall TEXTBOX_GetVisibleLineCount(D2WinTextBoxStrc* pTextBox); // 0x004
 int __fastcall EDITBOX_SelectAll(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
 int __fastcall WINMAIN_SendMcpJoinGame(const char* szName, const char* szRealm, unsigned short wRequestId); // 0x0044A4E0
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
-int __fastcall sub_004FB950_GetFirstVisible(D2WinControlStrc* pControl); // 0x004FB950
-int __fastcall sub_004FB990_GetSelection(D2WinControlStrc* pControl); // 0x004FB990
-int __fastcall sub_00500960_IsPressed(D2WinControlStrc* pButton); // 0x00500960
+int __fastcall TEXTBOX_GetCurrentLine(D2WinTextBoxStrc* ptTextData); // 0x004FB950
+int __fastcall TEXTBOX_GetSelection(D2WinTextBoxStrc* ptTextData); // 0x004FB990
+int __fastcall BUTTON_IsPressed(D2WinButtonStrc* ptBtnData); // 0x00500960
 int __stdcall BACKGROUND_SetCellFile(D2CelFileStrc* pCellFile); // 0x004F9140
 int __stdcall D2COMP_GetFrameCount(D2CompositeUnitStrc* pCompositeUnit); // 0x00505230
 int __stdcall SMACK_Decode(D2WinSmackStrc* pSmack, const char* szFileName, int nVersion); // 0x00506910
@@ -111,7 +112,7 @@ int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned in
 int __stdcall sub_0043DAF0_OnConnect(int nArg); // 0x0043DAF0
 int __stdcall CHATDLG_OnChatEditEnter(int nArg); // 0x0043DB90
 int __stdcall sub_0043E6C0_OnError(int nArg); // 0x0043E6C0
-int __stdcall sub_0043F9B0_EditKey(D2WinControlStrc* pControl, int nPos, const char* pKey); // 0x0043F9B0
+int __stdcall CHATDLG_ChatEditKeyCallback(D2WinControlStrc* pControl, int nCursor, const char* pKey); // 0x0043F9B0
 int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl); // 0x004F95C0
 unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
 int __stdcall FOG_Decode14BitsFromString(const unsigned char* pBuffer); // 0x006BBF20
@@ -132,17 +133,17 @@ void __fastcall sub_0044B210_SetHandlers(void (__fastcall* pfnA)(int, int, int, 
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int nFlags); // 0x004F9740
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
-void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl); // 0x004FB6A0
-void __fastcall sub_004FB9D0_Select(D2WinControlStrc* pControl, int nLine); // 0x004FB9D0
-void __fastcall sub_004FBC20(D2WinControlStrc* pList, int nValue); // 0x004FBC20
-void __fastcall sub_004FBC80(D2WinControlStrc* pList, int nColumn, int nWidth); // 0x004FBC80
+int __fastcall TEXTBOX_ClearLines(D2WinTextBoxStrc* ptTextData); // 0x004FB6A0
+void __fastcall D2Win_10050_TEXTBOX_SetLine(D2WinTextBoxStrc* ptTextData, int nLine); // 0x004FB9D0
+void __fastcall TEXTBOX_SetColumnCount(D2WinTextBoxStrc* pTextBox, int nNumColumns); // 0x004FBC20
+void __fastcall TEXTBOX_SetColumnOffset(D2WinTextBoxStrc* pTextBox, int nColumn, int nOffset); // 0x004FBC80
 int __fastcall TEXTBOX_SetColumnTextA(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pControl, const char* szText, int nArg); // 0x004FCFF0
-void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
-void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
+void __fastcall EDITBOX_SetMaxLength(D2WinEditBoxStrc* pEditBox, int nMaxLength); // 0x004FDD50
+void __fastcall D2Win_10080_EDITBOX_SetNextEditBox(D2WinEditBoxStrc* pEditBox, D2WinEditBoxStrc* hNext); // 0x004FDDD0
 int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
-void __fastcall sub_00500B20_SetValue(D2WinControlStrc* pControl, int nValue); // 0x00500B20
+extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* ptBtnData, int nValue); // 0x00500B20
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 void __stdcall sub_004F9160_SetLoopValue(int nValue); // 0x004F9160

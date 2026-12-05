@@ -1046,18 +1046,7 @@
   "Source/D2Win/Src/D2WinMain.cpp": {
    "bytes": 396,
    "definitions": 1,
-   "externs": [
-    "extern \"C\" void __cdecl sub_004F9B60(); // 0x004F9B60",
-    "extern \"C\" void __cdecl sub_004F9BF0(); // 0x004F9BF0",
-    "extern \"C\" void __cdecl sub_004F9C80(); // 0x004F9C80",
-    "extern \"C\" void __cdecl sub_004F9CA0(); // 0x004F9CA0",
-    "extern \"C\" void __cdecl sub_004F9F20(); // 0x004F9F20",
-    "extern \"C\" void __cdecl sub_004FA340(); // 0x004FA340",
-    "extern \"C\" void __cdecl sub_004FA6B0(); // 0x004FA6B0",
-    "extern \"C\" void __cdecl sub_004FA760(); // 0x004FA760",
-    "extern \"C\" void __cdecl sub_004FA840(); // 0x004FA840",
-    "extern \"C\" void __cdecl sub_004FA860(); // 0x004FA860"
-   ],
+   "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Win/Src/D2WinMain.inc",
    "lang": "cpp",
@@ -15824,32 +15813,32 @@
      16,
      "0x007797E4",
      "source",
-     "gpAsNu2CelFile",
-     0,
+     "gapAssassinCelFiles",
+     4,
      "data"
     ],
     [
      32,
      "0x007797E8",
      "source",
-     "gpAsFwCelFile",
-     0,
+     "gapAssassinCelFiles",
+     8,
      "data"
     ],
     [
      48,
      "0x007797EC",
      "source",
-     "gpAsNu3CelFile",
-     0,
+     "gapAssassinCelFiles",
+     12,
      "data"
     ],
     [
      64,
      "0x007797F0",
      "source",
-     "gpAsBwCelFile",
-     0,
+     "gapAssassinCelFiles",
+     16,
      "data"
     ]
    ],
@@ -15882,32 +15871,32 @@
      16,
      "0x007797F8",
      "source",
-     "gpDzNu2CelFile",
-     0,
+     "gapDruidCelFiles",
+     4,
      "data"
     ],
     [
      32,
      "0x007797FC",
      "source",
-     "gpDzFwCelFile",
-     0,
+     "gapDruidCelFiles",
+     8,
      "data"
     ],
     [
      48,
      "0x00779800",
      "source",
-     "gpDzNu3CelFile",
-     0,
+     "gapDruidCelFiles",
+     12,
      "data"
     ],
     [
      64,
      "0x00779804",
      "source",
-     "gpDzBwCelFile",
-     0,
+     "gapDruidCelFiles",
+     16,
      "data"
     ]
    ],
@@ -15940,32 +15929,32 @@
      16,
      "0x0077980C",
      "source",
-     "gpAmNu2CelFile",
-     0,
+     "gapAmazonCelFiles",
+     4,
      "data"
     ],
     [
      32,
      "0x00779810",
      "source",
-     "gpAmFwCelFile",
-     0,
+     "gapAmazonCelFiles",
+     8,
      "data"
     ],
     [
      48,
      "0x00779814",
      "source",
-     "gpAmNu3CelFile",
-     0,
+     "gapAmazonCelFiles",
+     12,
      "data"
     ],
     [
      64,
      "0x00779818",
      "source",
-     "gpAmBwCelFile",
-     0,
+     "gapAmazonCelFiles",
+     16,
      "data"
     ]
    ],
@@ -15998,16 +15987,16 @@
      16,
      "0x00779820",
      "source",
-     "gpNeNu2CelFile",
-     0,
+     "gapNecromancerCelFiles",
+     4,
      "data"
     ],
     [
      32,
      "0x00779824",
      "source",
-     "gpNeFwCelFile",
-     0,
+     "gapNecromancerCelFiles",
+     8,
      "data"
     ],
     [
@@ -16022,32 +16011,32 @@
      48,
      "0x00779828",
      "source",
-     "gpNeNu3CelFile",
-     0,
+     "gapNecromancerCelFiles",
+     12,
      "data"
     ],
     [
      52,
      "0x0077988C",
      "source",
-     "gpNeNu3SCelFile",
-     0,
+     "gapNecromancerSCelFiles",
+     4,
      "data"
     ],
     [
      64,
      "0x0077982C",
      "source",
-     "gpNeBwCelFile",
-     0,
+     "gapNecromancerCelFiles",
+     16,
      "data"
     ],
     [
      68,
      "0x00779890",
      "source",
-     "gpNeBwSCelFile",
-     0,
+     "gapNecromancerSCelFiles",
+     8,
      "data"
     ]
    ],
@@ -16080,16 +16069,16 @@
      16,
      "0x00779834",
      "source",
-     "gpBaNu2CelFile",
-     0,
+     "gapBarbarianCelFiles",
+     4,
      "data"
     ],
     [
      32,
      "0x00779838",
      "source",
-     "gpBaFwCelFile",
-     0,
+     "gapBarbarianCelFiles",
+     8,
      "data"
     ],
     [
@@ -16104,16 +16093,16 @@
      48,
      "0x0077983C",
      "source",
-     "gpBaNu3CelFile",
-     0,
+     "gapBarbarianCelFiles",
+     12,
      "data"
     ],
     [
      64,
      "0x00779840",
      "source",
-     "gpBaBwCelFile",
-     0,
+     "gapBarbarianCelFiles",
+     16,
      "data"
     ]
    ],
@@ -16146,16 +16135,16 @@
      16,
      "0x00779848",
      "source",
-     "gpSoNu2CelFile",
-     0,
+     "gapSorceressCelFiles",
+     4,
      "data"
     ],
     [
      32,
      "0x0077984C",
      "source",
-     "gpSoFwCelFile",
-     0,
+     "gapSorceressCelFiles",
+     8,
      "data"
     ],
     [
@@ -16170,32 +16159,32 @@
      48,
      "0x00779850",
      "source",
-     "gpSoNu3CelFile",
-     0,
+     "gapSorceressCelFiles",
+     12,
      "data"
     ],
     [
      52,
      "0x007798A0",
      "source",
-     "gpSoNu3SCelFile",
-     0,
+     "gapSorceressSCelFiles",
+     4,
      "data"
     ],
     [
      64,
      "0x00779854",
      "source",
-     "gpSoBwCelFile",
-     0,
+     "gapSorceressCelFiles",
+     16,
      "data"
     ],
     [
      68,
      "0x007798A4",
      "source",
-     "gpSoBwSCelFile",
-     0,
+     "gapSorceressSCelFiles",
+     8,
      "data"
     ]
    ],
@@ -16228,16 +16217,16 @@
      16,
      "0x0077985C",
      "source",
-     "gpPaNu2CelFile",
-     0,
+     "gapPaladinCelFiles",
+     4,
      "data"
     ],
     [
      32,
      "0x00779860",
      "source",
-     "gpPaFwCelFile",
-     0,
+     "gapPaladinCelFiles",
+     8,
      "data"
     ],
     [
@@ -16252,16 +16241,16 @@
      48,
      "0x00779864",
      "source",
-     "gpPaNu3CelFile",
-     0,
+     "gapPaladinCelFiles",
+     12,
      "data"
     ],
     [
      64,
      "0x00779868",
      "source",
-     "gpPaBwCelFile",
-     0,
+     "gapPaladinCelFiles",
+     16,
      "data"
     ]
    ],
@@ -26739,7 +26728,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26775,7 +26764,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26811,7 +26800,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26847,7 +26836,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26883,7 +26872,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26927,7 +26916,7 @@
      32,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ]
@@ -72033,8 +72022,8 @@
     [
      8,
      "0x004FA6B0",
-     "queue_function",
-     "sub_004FA6B0",
+     "names.json",
+     "D2Win_COMMANDS_MouseMove",
      0,
      "func"
     ],
@@ -72057,192 +72046,192 @@
     [
      44,
      "0x004FA860",
-     "queue_function",
-     "sub_004FA860",
+     "names.json",
+     "D2Win_COMMANDS_MouseButton",
      0,
      "func"
     ],
     [
      56,
      "0x004FA860",
-     "queue_function",
-     "sub_004FA860",
+     "names.json",
+     "D2Win_COMMANDS_MouseButton",
      0,
      "func"
     ],
     [
      68,
      "0x004FA860",
-     "queue_function",
-     "sub_004FA860",
+     "names.json",
+     "D2Win_COMMANDS_MouseButton",
      0,
      "func"
     ],
     [
      80,
      "0x004FA860",
-     "queue_function",
-     "sub_004FA860",
+     "names.json",
+     "D2Win_COMMANDS_MouseButton",
      0,
      "func"
     ],
     [
      92,
      "0x004F9B60",
-     "queue_function",
-     "sub_004F9B60",
+     "names.json",
+     "D2Win_COMMANDS_Char",
      0,
      "func"
     ],
     [
      104,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      116,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      128,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      140,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      152,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      164,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      176,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      188,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      200,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      212,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      224,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      236,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      248,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      260,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      272,
      "0x004FA760",
-     "queue_function",
-     "sub_004FA760",
+     "names.json",
+     "D2Win_COMMANDS_Escape",
      0,
      "func"
     ],
     [
      284,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      296,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      308,
      "0x004F9C80",
-     "queue_function",
-     "sub_004F9C80",
+     "names.json",
+     "D2Win_COMMANDS_ControlDown",
      0,
      "func"
     ],
     [
      320,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
@@ -72257,8 +72246,8 @@
     [
      344,
      "0x004F9F20",
-     "queue_function",
-     "sub_004F9F20",
+     "names.json",
+     "D2Win_COMMANDS_ActivateApp",
      0,
      "func"
     ],
@@ -72273,24 +72262,24 @@
     [
      368,
      "0x004FA840",
-     "queue_function",
-     "sub_004FA840",
+     "names.json",
+     "D2Win_COMMANDS_Snapshot",
      0,
      "func"
     ],
     [
      380,
      "0x004F9CA0",
-     "queue_function",
-     "sub_004F9CA0",
+     "names.json",
+     "D2Win_COMMANDS_ControlUp",
      0,
      "func"
     ],
     [
      392,
      "0x004FA340",
-     "queue_function",
-     "sub_004FA340",
+     "names.json",
+     "D2Win_COMMANDS_MouseWheel",
      0,
      "func"
     ]

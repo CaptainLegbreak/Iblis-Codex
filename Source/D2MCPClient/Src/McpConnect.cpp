@@ -93,9 +93,9 @@ int gnConnectError;                                                             
 void* ghConnectEvent;                                                                              // 0x007992EC
 
 // 0x00449AC0
-int __cdecl GAME_GetWaitHandle()
+void* __cdecl GAME_GetWaitHandle()
 {
-    return (int)ghThread;
+    return ghThread;
 }
 
 // 0x00449AD0
