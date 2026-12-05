@@ -196,8 +196,8 @@
    "sourced": 13
   },
   "Source/D2Launch/Src/MainMenus.cpp": {
-   "bytes": 16544,
-   "definitions": 8,
+   "bytes": 16896,
+   "definitions": 28,
    "externs": [
     "int __stdcall MAINMENUS_OnConnectCancel(int); // 0x00436CD0",
     "int __stdcall MAINMENUS_OpenLoginScreen(int); // 0x004371B0",
@@ -230,8 +230,7 @@
    "fn_types": {},
    "include": "gen/data/Source/D2Launch/Src/MainMenus.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 20
+   "state": "included"
   },
   "Source/D2Client/GAME/Game.cpp": {
    "bytes": 252,
@@ -620,8 +619,8 @@
    "sourced": 11
   },
   "Source/D2Client/UI/text.cpp": {
-   "bytes": 112,
-   "definitions": 2,
+   "bytes": 4576,
+   "definitions": 20,
    "externs": [
     "extern \"C\" void __cdecl D2CLIENT_CloseNPCTalk(); // 0x004A17D0",
     "extern \"C\" void __cdecl TEXT_RegisterPressMsgHandler(); // 0x004A6000",
@@ -632,8 +631,7 @@
    "fn_types": {},
    "include": "gen/data/Source/D2Client/UI/text.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 18
+   "state": "included"
   },
   "Source/D2Client/UI/Hireables.cpp": {
    "bytes": 0,
@@ -1143,8 +1141,8 @@
    "sourced": 1
   },
   "Source/D2Game/OBJECTS/Objects.cpp": {
-   "bytes": 56,
-   "definitions": 1,
+   "bytes": 894,
+   "definitions": 31,
    "externs": [
     "extern \"C\" void __cdecl OBJECTS_SpawnPresetChest(); // 0x0054F180",
     "extern \"C\" void __cdecl sub_0054F370(); // 0x0054F370",
@@ -1213,8 +1211,7 @@
    "fn_types": {},
    "include": "gen/data/Source/D2Game/OBJECTS/Objects.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 30
+   "state": "included"
   },
   "Source/D2Game/PLAYER/PlrSave.cpp": {
    "bytes": 0,
@@ -1245,8 +1242,8 @@
    "sourced": 3
   },
   "Source/D2Game/Quests/QUESTS.CPP": {
-   "bytes": 888,
-   "definitions": 1,
+   "bytes": 1073,
+   "definitions": 10,
    "externs": [
     "void __fastcall ACT1Intro_InitQuestData(D2QuestDataStrc* pQuestData); // 0x0058FA20",
     "void __fastcall ACT2Intro_InitQuestData(D2QuestDataStrc* pQuestData); // 0x005985D0",
@@ -1292,8 +1289,7 @@
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/QUESTS.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 9
+   "state": "included"
   },
   "Source/D2Game/PLAYER/PlrMsg.cpp": {
    "bytes": 824,
@@ -1480,8 +1476,8 @@
    "sourced": 1
   },
   "Source/D2Game/MISSILES/MissMode.cpp": {
-   "bytes": 72,
-   "definitions": 1,
+   "bytes": 1424,
+   "definitions": 13,
    "externs": [
     "extern \"C\" void __cdecl MISSMODE_SrvDo37_Unused(); // 0x005B0AA0",
     "extern \"C\" void __cdecl sub_005AE520(); // 0x005AE520",
@@ -1726,8 +1722,7 @@
    "fn_types": {},
    "include": "gen/data/Source/D2Game/MISSILES/MissMode.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 12
+   "state": "included"
   },
   "Source/D2Game/MONSTER/MonsterUnique.cpp": {
    "bytes": 0,
@@ -1912,14 +1907,13 @@
    "sourced": 10
   },
   "Source/D2Common/Stats/StatsEx.cpp": {
-   "bytes": 32,
-   "definitions": 1,
+   "bytes": 36,
+   "definitions": 2,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/Stats/StatsEx.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 1
+   "state": "included"
   },
   "Source/D2Common/ITEMS/Items.cpp": {
    "bytes": 0,
@@ -1971,16 +1965,15 @@
    "sourced": 3
   },
   "Source/D2Common/SKILLS/Skills.cpp": {
-   "bytes": 56,
-   "definitions": 1,
+   "bytes": 1864,
+   "definitions": 10,
    "externs": [
     "int __fastcall SKILLS_CalcOtherSkillParamCallback(int nSkillId, int nParamId, int nUnused, void* pUserData); // 0x00646C00"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/SKILLS/Skills.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 9
+   "state": "included"
   },
   "Source/D2Common/PATH/Path.cpp": {
    "bytes": 0,
@@ -1990,14 +1983,13 @@
    "sourced": 8
   },
   "Source/D2Common/UNITS/Missile.cpp": {
-   "bytes": 32,
-   "definitions": 1,
+   "bytes": 36,
+   "definitions": 2,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/UNITS/Missile.inc",
    "lang": "cpp",
-   "state": "included",
-   "sourced": 1
+   "state": "included"
   },
   "Source/D2Common/COMPOSIT/Composit.cpp": {
    "bytes": 0,
@@ -9296,8 +9288,7 @@
    "size": 80,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00708C30_t\n{\n    const void* p0;\n    const void* p1;\n    unsigned char b2[8];\n    const void* p3;\n    const void* p4;\n    unsigned char b5[8];\n    const void* p6;\n    const void* p7;\n    unsigned char b8[8];\n    const void* p9;\n    const void* p10;\n    unsigned char b11[8];\n    const void* p12;\n    const void* p13;\n    unsigned char b14[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00708C30",
-   "va": "0x00708C30",
-   "sourced": true
+   "va": "0x00708C30"
   },
   {
    "alias": false,
@@ -9395,8 +9386,7 @@
    "size": 92,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00708C80_t\n{\n    const void* p0;\n    const void* p1;\n    unsigned char b2[8];\n    const void* p3;\n    const void* p4;\n    unsigned char b5[8];\n    const void* p6;\n    const void* p7;\n    unsigned char b8[8];\n    const void* p9;\n    const void* p10;\n    unsigned char b11[8];\n    const void* p12;\n    const void* p13;\n    unsigned char b14[20];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00708C80",
-   "va": "0x00708C80",
-   "sourced": true
+   "va": "0x00708C80"
   },
   {
    "alias": false,
@@ -13750,8 +13740,7 @@
    "struct": null,
    "tail": "; // 0x00708D0C",
    "type": "int",
-   "va": "0x00708D0C",
-   "sourced": true
+   "va": "0x00708D0C"
   },
   {
    "alias": false,
@@ -14685,8 +14674,7 @@
    "struct": null,
    "tail": "; // 0x006D48E8",
    "type": "char",
-   "va": "0x006D48E8",
-   "sourced": true
+   "va": "0x006D48E8"
   },
   {
    "alias": false,
@@ -14711,8 +14699,7 @@
    "struct": null,
    "tail": "; // 0x0070CB80",
    "type": "int",
-   "va": "0x0070CB80",
-   "sourced": true
+   "va": "0x0070CB80"
   },
   {
    "alias": false,
@@ -14729,8 +14716,7 @@
    "size": 4,
    "struct": "#pragma pack(push, 1)\nstruct d2data_0070CB84_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
    "tail": "; // 0x0070CB84",
-   "va": "0x0070CB84",
-   "sourced": true
+   "va": "0x0070CB84"
   },
   {
    "alias": false,
@@ -14747,8 +14733,7 @@
    "size": 8,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089AC_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089AC",
-   "va": "0x007089AC",
-   "sourced": true
+   "va": "0x007089AC"
   },
   {
    "alias": false,
@@ -14765,8 +14750,7 @@
    "size": 8,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089B4_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089B4",
-   "va": "0x007089B4",
-   "sourced": true
+   "va": "0x007089B4"
   },
   {
    "alias": false,
@@ -14783,8 +14767,7 @@
    "size": 8,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089BC_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089BC",
-   "va": "0x007089BC",
-   "sourced": true
+   "va": "0x007089BC"
   },
   {
    "alias": false,
@@ -14801,8 +14784,7 @@
    "size": 8,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089C4_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089C4",
-   "va": "0x007089C4",
-   "sourced": true
+   "va": "0x007089C4"
   },
   {
    "alias": false,
@@ -14819,8 +14801,7 @@
    "size": 8,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089CC_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089CC",
-   "va": "0x007089CC",
-   "sourced": true
+   "va": "0x007089CC"
   },
   {
    "alias": false,
@@ -14837,8 +14818,7 @@
    "size": 8,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089D4_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089D4",
-   "va": "0x007089D4",
-   "sourced": true
+   "va": "0x007089D4"
   },
   {
    "alias": false,
@@ -14855,8 +14835,7 @@
    "size": 8,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089DC_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089DC",
-   "va": "0x007089DC",
-   "sourced": true
+   "va": "0x007089DC"
   },
   {
    "alias": false,
@@ -14873,8 +14852,7 @@
    "size": 8,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089E4_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089E4",
-   "va": "0x007089E4",
-   "sourced": true
+   "va": "0x007089E4"
   },
   {
    "alias": false,
@@ -14891,8 +14869,7 @@
    "size": 20,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007089EC_t\n{\n    unsigned char b0[20];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007089EC",
-   "va": "0x007089EC",
-   "sourced": true
+   "va": "0x007089EC"
   },
   {
    "alias": false,
@@ -15379,8 +15356,7 @@
    "size": 12,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00708CDC_t\n{\n    unsigned char b0[12];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00708CDC",
-   "va": "0x00708CDC",
-   "sourced": true
+   "va": "0x00708CDC"
   },
   {
    "alias": false,
@@ -15397,8 +15373,7 @@
    "size": 12,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00708CE8_t\n{\n    unsigned char b0[12];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00708CE8",
-   "va": "0x00708CE8",
-   "sourced": true
+   "va": "0x00708CE8"
   },
   {
    "alias": false,
@@ -15415,8 +15390,7 @@
    "size": 12,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00708CF4_t\n{\n    unsigned char b0[12];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00708CF4",
-   "va": "0x00708CF4",
-   "sourced": true
+   "va": "0x00708CF4"
   },
   {
    "alias": false,
@@ -15433,8 +15407,7 @@
    "size": 12,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00708D00_t\n{\n    unsigned char b0[12];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00708D00",
-   "va": "0x00708D00",
-   "sourced": true
+   "va": "0x00708D00"
   },
   {
    "alias": false,
@@ -15465,8 +15438,7 @@
    "struct": null,
    "tail": "; // 0x006D4D88",
    "type": "unsigned char",
-   "va": "0x006D4D88",
-   "sourced": true
+   "va": "0x006D4D88"
   },
   {
    "alias": false,
@@ -39847,8 +39819,7 @@
    "struct": null,
    "tail": "; // 0x007225FC",
    "type": "int",
-   "va": "0x007225FC",
-   "sourced": true
+   "va": "0x007225FC"
   },
   {
    "alias": false,
@@ -46243,8 +46214,7 @@
    "struct": null,
    "tail": "; // 0x006DA194",
    "type": "char",
-   "va": "0x006DA194",
-   "sourced": true
+   "va": "0x006DA194"
   },
   {
    "alias": false,
@@ -46349,8 +46319,7 @@
    "size": 296,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00722F38_t\n{\n    unsigned char b0[296];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00722F38",
-   "va": "0x00722F38",
-   "sourced": true
+   "va": "0x00722F38"
   },
   {
    "alias": false,
@@ -46367,8 +46336,7 @@
    "size": 296,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00723060_t\n{\n    unsigned char b0[296];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00723060",
-   "va": "0x00723060",
-   "sourced": true
+   "va": "0x00723060"
   },
   {
    "alias": false,
@@ -46385,8 +46353,7 @@
    "size": 296,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00723188_t\n{\n    unsigned char b0[296];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00723188",
-   "va": "0x00723188",
-   "sourced": true
+   "va": "0x00723188"
   },
   {
    "alias": false,
@@ -46403,8 +46370,7 @@
    "size": 296,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007232B0_t\n{\n    unsigned char b0[296];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007232B0",
-   "va": "0x007232B0",
-   "sourced": true
+   "va": "0x007232B0"
   },
   {
    "alias": false,
@@ -46421,8 +46387,7 @@
    "size": 296,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007233D8_t\n{\n    unsigned char b0[296];\n};\n#pragma pack(pop)",
    "tail": "; // 0x007233D8",
-   "va": "0x007233D8",
-   "sourced": true
+   "va": "0x007233D8"
   },
   {
    "alias": false,
@@ -46439,8 +46404,7 @@
    "size": 296,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00723500_t\n{\n    unsigned char b0[296];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00723500",
-   "va": "0x00723500",
-   "sourced": true
+   "va": "0x00723500"
   },
   {
    "alias": false,
@@ -46457,8 +46421,7 @@
    "size": 296,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00723628_t\n{\n    unsigned char b0[296];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00723628",
-   "va": "0x00723628",
-   "sourced": true
+   "va": "0x00723628"
   },
   {
    "alias": true,
@@ -46478,8 +46441,7 @@
    "struct": "#pragma pack(push, 1)\nstruct d2data_00723750_t\n{\n    unsigned char b0[24];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00723750\n#pragma comment(linker, \"/alternatename:?gaMonStringSounds@@3PAUD2StringSoundStrc@@A=_gData_00723750\")",
    "type": "D2StringSoundStrc",
-   "va": "0x00723750",
-   "sourced": true
+   "va": "0x00723750"
   },
   {
    "alias": false,
@@ -46510,8 +46472,7 @@
    "struct": null,
    "tail": "; // 0x00722654",
    "type": "int",
-   "va": "0x00722654",
-   "sourced": true
+   "va": "0x00722654"
   },
   {
    "alias": false,
@@ -46536,8 +46497,7 @@
    "struct": null,
    "tail": "; // 0x00722674",
    "type": "int",
-   "va": "0x00722674",
-   "sourced": true
+   "va": "0x00722674"
   },
   {
    "alias": false,
@@ -46681,8 +46641,7 @@
    "struct": null,
    "tail": "; // 0x00722678",
    "type": "D2TextIdEntryStrc",
-   "va": "0x00722678",
-   "sourced": true
+   "va": "0x00722678"
   },
   {
    "alias": false,
@@ -46707,8 +46666,7 @@
    "struct": null,
    "tail": "; // 0x00722EB4",
    "type": "int",
-   "va": "0x00722EB4",
-   "sourced": true
+   "va": "0x00722EB4"
   },
   {
    "alias": false,
@@ -46759,8 +46717,7 @@
    "struct": null,
    "tail": "; // 0x00722EB8",
    "type": "D2ScrollPosStrc",
-   "va": "0x00722EB8",
-   "sourced": true
+   "va": "0x00722EB8"
   },
   {
    "alias": false,
@@ -46811,8 +46768,7 @@
    "struct": null,
    "tail": "; // 0x00722EE0",
    "type": "D2ScrollPosStrc",
-   "va": "0x00722EE0",
-   "sourced": true
+   "va": "0x00722EE0"
   },
   {
    "alias": false,
@@ -46842,8 +46798,7 @@
    "struct": null,
    "tail": "; // 0x00722F08",
    "type": "unsigned int",
-   "va": "0x00722F08",
-   "sourced": true
+   "va": "0x00722F08"
   },
   {
    "alias": false,
@@ -47601,8 +47556,7 @@
    "struct": null,
    "tail": "; // 0x006DA2C8",
    "type": "char",
-   "va": "0x006DA2C8",
-   "sourced": true
+   "va": "0x006DA2C8"
   },
   {
    "alias": false,
@@ -81306,8 +81260,7 @@
    "struct": null,
    "tail": "; // 0x006E1080",
    "type": "D2ObjectTableStrc",
-   "va": "0x006E1080",
-   "sourced": true
+   "va": "0x006E1080"
   },
   {
    "alias": false,
@@ -81333,8 +81286,7 @@
    "tail": "; // 0x00731BBD",
    "type": "unsigned char",
    "va": "0x00731BBD",
-   "zero_tail": 2,
-   "sourced": true
+   "zero_tail": 2
   },
   {
    "alias": false,
@@ -81926,8 +81878,7 @@
    "struct": null,
    "tail": "; // 0x006E0BE4",
    "type": "char",
-   "va": "0x006E0BE4",
-   "sourced": true
+   "va": "0x006E0BE4"
   },
   {
    "alias": false,
@@ -81953,8 +81904,7 @@
    "tail": "; // 0x0073150C",
    "type": "char",
    "va": "0x0073150C",
-   "zero_tail": 3,
-   "sourced": true
+   "zero_tail": 3
   },
   {
    "alias": false,
@@ -81984,8 +81934,7 @@
    "struct": null,
    "tail": "; // 0x007318B0",
    "type": "int",
-   "va": "0x007318B0",
-   "sourced": true
+   "va": "0x007318B0"
   },
   {
    "alias": false,
@@ -82015,8 +81964,7 @@
    "struct": null,
    "tail": "; // 0x007318C8",
    "type": "int",
-   "va": "0x007318C8",
-   "sourced": true
+   "va": "0x007318C8"
   },
   {
    "alias": false,
@@ -82046,8 +81994,7 @@
    "struct": null,
    "tail": "; // 0x007318F4",
    "type": "int",
-   "va": "0x007318F4",
-   "sourced": true
+   "va": "0x007318F4"
   },
   {
    "alias": false,
@@ -82077,8 +82024,7 @@
    "struct": null,
    "tail": "; // 0x00731910",
    "type": "int",
-   "va": "0x00731910",
-   "sourced": true
+   "va": "0x00731910"
   },
   {
    "alias": false,
@@ -82178,8 +82124,7 @@
    "struct": null,
    "tail": "; // 0x0073188C",
    "type": "D2QuestIntroTableStrc",
-   "va": "0x0073188C",
-   "sourced": true
+   "va": "0x0073188C"
   },
   {
    "alias": false,
@@ -82204,8 +82149,7 @@
    "struct": null,
    "tail": "; // 0x007318AC",
    "type": "int",
-   "va": "0x007318AC",
-   "sourced": true
+   "va": "0x007318AC"
   },
   {
    "alias": false,
@@ -82648,8 +82592,7 @@
    "struct": null,
    "tail": "; // 0x00731888",
    "type": "int",
-   "va": "0x00731888",
-   "sourced": true
+   "va": "0x00731888"
   },
   {
    "alias": false,
@@ -83640,8 +83583,7 @@
    "struct": null,
    "tail": "; // 0x00731D28",
    "type": "PRESETSPAWNFN",
-   "va": "0x00731D28",
-   "sourced": true
+   "va": "0x00731D28"
   },
   {
    "alias": false,
@@ -83666,8 +83608,7 @@
    "struct": null,
    "tail": "; // 0x00731D4C",
    "type": "int",
-   "va": "0x00731D4C",
-   "sourced": true
+   "va": "0x00731D4C"
   },
   {
    "alias": false,
@@ -83684,8 +83625,7 @@
    "size": 48,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00731D9C_t\n{\n    unsigned char b0[48];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00731D9C",
-   "va": "0x00731D9C",
-   "sourced": true
+   "va": "0x00731D9C"
   },
   {
    "alias": false,
@@ -83702,8 +83642,7 @@
    "size": 40,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00731DD0_t\n{\n    unsigned char b0[40];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00731DD0",
-   "va": "0x00731DD0",
-   "sourced": true
+   "va": "0x00731DD0"
   },
   {
    "alias": false,
@@ -83728,8 +83667,7 @@
    "struct": null,
    "tail": "; // 0x00731E64",
    "type": "int",
-   "va": "0x00731E64",
-   "sourced": true
+   "va": "0x00731E64"
   },
   {
    "alias": false,
@@ -84368,8 +84306,7 @@
    "struct": null,
    "tail": "; // 0x00731BC0",
    "type": "D2ObjInitFn",
-   "va": "0x00731BC0",
-   "sourced": true
+   "va": "0x00731BC0"
   },
   {
    "alias": false,
@@ -84400,8 +84337,7 @@
    "struct": null,
    "tail": "; // 0x00731EA0",
    "type": "int",
-   "va": "0x00731EA0",
-   "sourced": true
+   "va": "0x00731EA0"
   },
   {
    "alias": false,
@@ -84426,8 +84362,7 @@
    "struct": null,
    "tail": "; // 0x00731EB0",
    "type": "int",
-   "va": "0x00731EB0",
-   "sourced": true
+   "va": "0x00731EB0"
   },
   {
    "alias": false,
@@ -84458,8 +84393,7 @@
    "struct": null,
    "tail": "; // 0x00731D50",
    "type": "int",
-   "va": "0x00731D50",
-   "sourced": true
+   "va": "0x00731D50"
   },
   {
    "alias": false,
@@ -84490,8 +84424,7 @@
    "struct": null,
    "tail": "; // 0x00731D5C",
    "type": "int",
-   "va": "0x00731D5C",
-   "sourced": true
+   "va": "0x00731D5C"
   },
   {
    "alias": false,
@@ -84522,8 +84455,7 @@
    "struct": null,
    "tail": "; // 0x00731D64",
    "type": "int",
-   "va": "0x00731D64",
-   "sourced": true
+   "va": "0x00731D64"
   },
   {
    "alias": false,
@@ -84554,8 +84486,7 @@
    "struct": null,
    "tail": "; // 0x00731D78",
    "type": "int",
-   "va": "0x00731D78",
-   "sourced": true
+   "va": "0x00731D78"
   },
   {
    "alias": false,
@@ -84586,8 +84517,7 @@
    "struct": null,
    "tail": "; // 0x00731D80",
    "type": "int",
-   "va": "0x00731D80",
-   "sourced": true
+   "va": "0x00731D80"
   },
   {
    "alias": false,
@@ -84612,8 +84542,7 @@
    "struct": null,
    "tail": "; // 0x00731D88",
    "type": "int",
-   "va": "0x00731D88",
-   "sourced": true
+   "va": "0x00731D88"
   },
   {
    "alias": false,
@@ -84638,8 +84567,7 @@
    "struct": null,
    "tail": "; // 0x00731D8C",
    "type": "int",
-   "va": "0x00731D8C",
-   "sourced": true
+   "va": "0x00731D8C"
   },
   {
    "alias": false,
@@ -84664,8 +84592,7 @@
    "struct": null,
    "tail": "; // 0x00731D90",
    "type": "int",
-   "va": "0x00731D90",
-   "sourced": true
+   "va": "0x00731D90"
   },
   {
    "alias": false,
@@ -84690,8 +84617,7 @@
    "struct": null,
    "tail": "; // 0x00731D94",
    "type": "int",
-   "va": "0x00731D94",
-   "sourced": true
+   "va": "0x00731D94"
   },
   {
    "alias": false,
@@ -84716,8 +84642,7 @@
    "struct": null,
    "tail": "; // 0x00731D98",
    "type": "int",
-   "va": "0x00731D98",
-   "sourced": true
+   "va": "0x00731D98"
   },
   {
    "alias": false,
@@ -84748,8 +84673,7 @@
    "struct": null,
    "tail": "; // 0x00731B7C",
    "type": "int",
-   "va": "0x00731B7C",
-   "sourced": true
+   "va": "0x00731B7C"
   },
   {
    "alias": false,
@@ -84780,8 +84704,7 @@
    "struct": null,
    "tail": "; // 0x00731B9C",
    "type": "int",
-   "va": "0x00731B9C",
-   "sourced": true
+   "va": "0x00731B9C"
   },
   {
    "alias": false,
@@ -84898,8 +84821,7 @@
    "struct": null,
    "tail": "; // 0x00731BBC",
    "type": "unsigned char",
-   "va": "0x00731BBC",
-   "sourced": true
+   "va": "0x00731BBC"
   },
   {
    "alias": false,
@@ -85002,8 +84924,7 @@
    "struct": null,
    "tail": "; // 0x00731D00",
    "type": "OBJECTPOPULATEFN",
-   "va": "0x00731D00",
-   "sourced": true
+   "va": "0x00731D00"
   },
   {
    "alias": false,
@@ -93726,8 +93647,7 @@
    "struct": null,
    "tail": "; // 0x006E2A38",
    "type": "int",
-   "va": "0x006E2A38",
-   "sourced": true
+   "va": "0x006E2A38"
   },
   {
    "alias": false,
@@ -93757,8 +93677,7 @@
    "struct": null,
    "tail": "; // 0x006E2A58",
    "type": "int",
-   "va": "0x006E2A58",
-   "sourced": true
+   "va": "0x006E2A58"
   },
   {
    "alias": false,
@@ -93783,8 +93702,7 @@
    "struct": null,
    "tail": "; // 0x0073C71C",
    "type": "int",
-   "va": "0x0073C71C",
-   "sourced": true
+   "va": "0x0073C71C"
   },
   {
    "alias": false,
@@ -94104,8 +94022,7 @@
    "struct": null,
    "tail": "; // 0x0073C768",
    "type": "MISSMODE_SRVDO",
-   "va": "0x0073C768",
-   "sourced": true
+   "va": "0x0073C768"
   },
   {
    "alias": false,
@@ -96218,8 +96135,7 @@
    "struct": null,
    "tail": "; // 0x006E2550",
    "type": "int",
-   "va": "0x006E2550",
-   "sourced": true
+   "va": "0x006E2550"
   },
   {
    "alias": false,
@@ -96249,8 +96165,7 @@
    "struct": null,
    "tail": "; // 0x006E2598",
    "type": "int",
-   "va": "0x006E2598",
-   "sourced": true
+   "va": "0x006E2598"
   },
   {
    "alias": false,
@@ -96275,8 +96190,7 @@
    "struct": null,
    "tail": "; // 0x0073C83C",
    "type": "int",
-   "va": "0x0073C83C",
-   "sourced": true
+   "va": "0x0073C83C"
   },
   {
    "alias": false,
@@ -96732,8 +96646,7 @@
    "struct": null,
    "tail": "; // 0x0073C840",
    "type": "MISSILESRVHITFN",
-   "va": "0x0073C840",
-   "sourced": true
+   "va": "0x0073C840"
   },
   {
    "alias": false,
@@ -96758,8 +96671,7 @@
    "struct": null,
    "tail": "; // 0x0073C95C",
    "type": "int",
-   "va": "0x0073C95C",
-   "sourced": true
+   "va": "0x0073C95C"
   },
   {
    "alias": false,
@@ -96903,8 +96815,7 @@
    "struct": null,
    "tail": "; // 0x0073C960",
    "type": "MISSILESRVDMGFN",
-   "va": "0x0073C960",
-   "sourced": true
+   "va": "0x0073C960"
   },
   {
    "alias": false,
@@ -97173,8 +97084,7 @@
    "struct": null,
    "tail": "; // 0x006E2A78",
    "type": "int",
-   "va": "0x006E2A78",
-   "sourced": true
+   "va": "0x006E2A78"
   },
   {
    "alias": false,
@@ -97204,8 +97114,7 @@
    "struct": null,
    "tail": "; // 0x006E2B78",
    "type": "int",
-   "va": "0x006E2B78",
-   "sourced": true
+   "va": "0x006E2B78"
   },
   {
    "alias": false,
@@ -108557,8 +108466,7 @@
    "struct": null,
    "tail": "; // 0x0074465C",
    "type": "int",
-   "va": "0x0074465C",
-   "sourced": true
+   "va": "0x0074465C"
   },
   {
    "alias": false,
@@ -113104,8 +113012,7 @@
    "struct": null,
    "tail": "; // 0x006F0630",
    "type": "int",
-   "va": "0x006F0630",
-   "sourced": true
+   "va": "0x006F0630"
   },
   {
    "alias": false,
@@ -113136,8 +113043,7 @@
    "struct": null,
    "tail": "; // 0x006F0FD0",
    "type": "int",
-   "va": "0x006F0FD0",
-   "sourced": true
+   "va": "0x006F0FD0"
   },
   {
    "alias": false,
@@ -113168,8 +113074,7 @@
    "struct": null,
    "tail": "; // 0x006F1698",
    "type": "int",
-   "va": "0x006F1698",
-   "sourced": true
+   "va": "0x006F1698"
   },
   {
    "alias": false,
@@ -113200,8 +113105,7 @@
    "struct": null,
    "tail": "; // 0x006F1998",
    "type": "int",
-   "va": "0x006F1998",
-   "sourced": true
+   "va": "0x006F1998"
   },
   {
    "alias": false,
@@ -113232,8 +113136,7 @@
    "struct": null,
    "tail": "; // 0x006F1B98",
    "type": "int",
-   "va": "0x006F1B98",
-   "sourced": true
+   "va": "0x006F1B98"
   },
   {
    "alias": false,
@@ -113281,8 +113184,7 @@
    "size": 4,
    "struct": "#pragma pack(push, 1)\nstruct d2data_006EB3EC_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
    "tail": "; // 0x006EB3EC",
-   "va": "0x006EB3EC",
-   "sourced": true
+   "va": "0x006EB3EC"
   },
   {
    "alias": false,
@@ -113313,8 +113215,7 @@
    "struct": null,
    "tail": "; // 0x006EB348",
    "type": "int",
-   "va": "0x006EB348",
-   "sourced": true
+   "va": "0x006EB348"
   },
   {
    "alias": false,
@@ -113345,8 +113246,7 @@
    "struct": null,
    "tail": "; // 0x006EB308",
    "type": "int",
-   "va": "0x006EB308",
-   "sourced": true
+   "va": "0x006EB308"
   },
   {
    "alias": false,
@@ -113459,8 +113359,7 @@
    "struct": null,
    "tail": "; // 0x007457AC",
    "type": "int",
-   "va": "0x007457AC",
-   "sourced": true
+   "va": "0x007457AC"
   },
   {
    "alias": false,
@@ -113880,8 +113779,7 @@
    "struct": null,
    "tail": "; // 0x00745848",
    "type": "int",
-   "va": "0x00745848",
-   "sourced": true
+   "va": "0x00745848"
   },
   {
    "alias": false,
@@ -143445,8 +143343,7 @@
    "struct": null,
    "tail": "; // 0x00731DCC",
    "type": "int",
-   "va": "0x00731DCC",
-   "sourced": true
+   "va": "0x00731DCC"
   },
   {
    "alias": false,
@@ -143471,8 +143368,7 @@
    "struct": null,
    "tail": "; // 0x00731DF8",
    "type": "int",
-   "va": "0x00731DF8",
-   "sourced": true
+   "va": "0x00731DF8"
   },
   {
    "alias": false,
@@ -143489,8 +143385,7 @@
    "size": 40,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00731DFC_t\n{\n    unsigned char b0[40];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00731DFC",
-   "va": "0x00731DFC",
-   "sourced": true
+   "va": "0x00731DFC"
   },
   {
    "alias": false,
@@ -143515,8 +143410,7 @@
    "struct": null,
    "tail": "; // 0x00731E24",
    "type": "int",
-   "va": "0x00731E24",
-   "sourced": true
+   "va": "0x00731E24"
   },
   {
    "alias": false,
@@ -143533,8 +143427,7 @@
    "size": 56,
    "struct": "#pragma pack(push, 1)\nstruct d2data_00731E28_t\n{\n    unsigned char b0[56];\n};\n#pragma pack(pop)",
    "tail": "; // 0x00731E28",
-   "va": "0x00731E28",
-   "sourced": true
+   "va": "0x00731E28"
   },
   {
    "alias": false,
@@ -143559,8 +143452,7 @@
    "struct": null,
    "tail": "; // 0x00731E60",
    "type": "int",
-   "va": "0x00731E60",
-   "sourced": true
+   "va": "0x00731E60"
   },
   {
    "alias": false,
