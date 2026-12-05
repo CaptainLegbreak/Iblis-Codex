@@ -5489,7 +5489,7 @@ int __stdcall ITEMS_IsRepairable(D2UnitStrc* pItem)
         return 1;
     }
 
-    D2ItemTypesTxt* pItemTypesTxtRecord = sub_00555C90_GetItemTypesTxtRecord(ITEMS_GetItemType(pItem));
+    D2ItemTypesTxt* pItemTypesTxtRecord = SUNIT_GetTableRow(ITEMS_GetItemType(pItem));
     if (!pItemTypesTxtRecord || !pItemTypesTxtRecord->nRepair)
     {
         return 0;

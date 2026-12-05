@@ -171,7 +171,7 @@ extern const int gaBloodOffsetY[]; // 0x006DA5F0
 extern const int gaBloodOffsetX[]; // 0x006DA610
 
 
-extern int gdwGlobal_007C0E54; // 0x007C0E54
+extern int gpDialogList; // 0x007C0E54
 
 
 

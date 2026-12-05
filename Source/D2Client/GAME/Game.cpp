@@ -1221,7 +1221,7 @@ struct Allocation;
 
 
 
-extern unsigned long gdwTickCount_007A048C; // 0x007A048C
+extern unsigned int gdwTickCount; // 0x007A048C
 
 extern unsigned int gnTickCounter_007A0498; // 0x007A0498
 
@@ -1361,7 +1361,6 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
@@ -1371,7 +1370,7 @@ extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pE
 
 int __fastcall ROSTER_GetKillCount(D2StoredUnitRecordStrc* pEntry); // 0x00479B80
 
-void __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 void __cdecl GAME_DrawEndGameTitle(); // 0x0044D3E0
 
@@ -1542,7 +1541,7 @@ int __cdecl CHAT_HandleBnetChatMessage(); // 0x0047BDF0
 void __fastcall WARDENCLIENT_TickModule(int nDelta); // 0x00480320
 void __fastcall UNITMODE_RunPendingAction(D2UnitStrc* pPlayer); // 0x00481600
 extern unsigned int gdwFrameTime; // 0x0070EF1C
-extern unsigned int gdwLastCheck_007A04A0; // 0x007A04A0
+extern unsigned long gdwLastPingTick; // 0x007A04A0
 unsigned int gdwLastFrame; // 0x007A0490
 int gnFrameCount; // 0x007A0494
 int gnFpsFrameCount; // 0x007A04AC
@@ -1557,7 +1556,7 @@ extern int gnLastViewX; // 0x0070F55C
 extern int gnLastViewY; // 0x0070F558
 extern int gnViewDeltaX; // 0x007A0678
 extern int gnViewDeltaY; // 0x007A067C
-extern void* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
 void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
 void __fastcall VIEW_PrepareView(D2ViewStrc* pView, int nArg); // 0x00476140
@@ -2608,7 +2607,7 @@ void __cdecl GAME_InitRooms()
 // 0x0044C790
 void __cdecl GAME_UpdateGameState()
 {
-    gdwTickCount_007A048C = GetTickCount();
+    gdwTickCount = GetTickCount();
     GAME_InitRooms();
     CUNIT_ResetUnitTables();
     DungeonAnimateTiles(CUNIT_GetPlayerRoom());
@@ -2728,7 +2727,7 @@ void __fastcall GAME_DrawGameView(int bNoCursor)
     GFX_UpdateWeather();
 
     unsigned char nRed, nGreen, nBlue;
-    ENVIRONMENT_GetLightColorFromAct(gpGlobal_007A0634, &nRed, &nGreen, &nBlue);
+    ENVIRONMENT_GetLightColorFromAct(gpAct, &nRed, &nGreen, &nBlue);
     D2GFX_SetAmbientColor(nRed, nGreen, nBlue);
 
     if (!D2GFX_StartDraw(GetRoomBlankScreen(CUNIT_GetPlayerRoom()), 0, 0, 0))
@@ -4190,48 +4189,48 @@ int __stdcall GAME_DrawEndGameScreen(int nUnused)
             if (!gbExpansion)
             {
                 tContext.nFrame = 0;
-                sub_004F6480(&tContext, 0, 0x100, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0, 0x100, -1, 5, 0);
                 tContext.nFrame = 1;
-                sub_004F6480(&tContext, 0x100, 0x100, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x100, 0x100, -1, 5, 0);
                 tContext.nFrame = 2;
-                sub_004F6480(&tContext, 0, gnScreenHeight - 1, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0, gnScreenHeight - 1, -1, 5, 0);
                 tContext.nFrame = 3;
-                sub_004F6480(&tContext, 0x100, gnScreenHeight - 1, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x100, gnScreenHeight - 1, -1, 5, 0);
                 tContext.nFrame = 4;
-                sub_004F6480(&tContext, gnScreenWidth / 2, 0x100, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, gnScreenWidth / 2, 0x100, -1, 5, 0);
                 tContext.nFrame = 5;
-                sub_004F6480(&tContext, gnScreenWidth / 2 + 0x100, 0x100, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 + 0x100, 0x100, -1, 5, 0);
                 tContext.nFrame = 6;
-                sub_004F6480(&tContext, gnScreenWidth / 2, gnScreenHeight, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, gnScreenWidth / 2, gnScreenHeight, -1, 5, 0);
                 tContext.nFrame = 7;
-                sub_004F6480(&tContext, gnScreenWidth / 2 + 0x100, gnScreenHeight, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 + 0x100, gnScreenHeight, -1, 5, 0);
             }
             else
             {
                 tContext.nFrame = 0;
-                sub_004F6480(&tContext, 0, 0x100, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0, 0x100, -1, 5, 0);
                 tContext.nFrame = 1;
-                sub_004F6480(&tContext, 0x100, 0x100, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x100, 0x100, -1, 5, 0);
                 tContext.nFrame = 2;
-                sub_004F6480(&tContext, 0x200, 0x100, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x200, 0x100, -1, 5, 0);
                 tContext.nFrame = 3;
-                sub_004F6480(&tContext, 0x300, 0x100, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x300, 0x100, -1, 5, 0);
                 tContext.nFrame = 4;
-                sub_004F6480(&tContext, 0, 0x200, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0, 0x200, -1, 5, 0);
                 tContext.nFrame = 5;
-                sub_004F6480(&tContext, 0x100, 0x200, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x100, 0x200, -1, 5, 0);
                 tContext.nFrame = 6;
-                sub_004F6480(&tContext, 0x200, 0x200, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x200, 0x200, -1, 5, 0);
                 tContext.nFrame = 7;
-                sub_004F6480(&tContext, 0x300, 0x200, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x300, 0x200, -1, 5, 0);
                 tContext.nFrame = 8;
-                sub_004F6480(&tContext, 0, 0x258, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0, 0x258, -1, 5, 0);
                 tContext.nFrame = 9;
-                sub_004F6480(&tContext, 0x100, 0x258, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x100, 0x258, -1, 5, 0);
                 tContext.nFrame = 10;
-                sub_004F6480(&tContext, 0x200, 0x258, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x200, 0x258, -1, 5, 0);
                 tContext.nFrame = 11;
-                sub_004F6480(&tContext, 0x300, 0x258, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, 0x300, 0x258, -1, 5, 0);
             }
 
             D2Win_10127_SetFont(3);
@@ -4242,7 +4241,7 @@ int __stdcall GAME_DrawEndGameScreen(int nUnused)
             tContext.pCelFile = s_pEndGameOkCell;
             tContext.nDirection = 0;
             tContext.nFrame = gbEndScreenButtonPressed != 0;
-            sub_004F6480(&tContext, gnScreenWidth / 2 - 0x30, gnScreenHeight - 0x50, -1, 5, 0);
+            TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0x30, gnScreenHeight - 0x50, -1, 5, 0);
             const int nX = GAME_GetCenteredTextX(0x13EE, gnScreenWidth / 2);
             int nOffset = 0;
             if (gbEndScreenButtonPressed)
@@ -4773,7 +4772,7 @@ int __stdcall GAME_RunGameFrame(int nUnused)
     if (gdwNextKeepAliveTick < dwNow)
     {
         sub_00477DD0();
-        gdwLastCheck_007A04A0 = dwNow;
+        gdwLastPingTick = dwNow;
         // Same keep-alive step as GAME_TickKeepAlive (0x44CD70): both arms set the same interval, and the original
         // still reads gpClientConfig and tests 0x1EF bit 2 with nothing depending on the result.
         if (gpClientConfig->aFlags1EF[0] & 4)
@@ -4942,7 +4941,7 @@ int __stdcall GAME_RunGameFrame(int nUnused)
     }
 
     WARDENCLIENT_ResetWarden();
-    sub_004FB480_SetActA(0);
+    PALETTE_LoadActPalette(0);
     UI_CloseUIVars(1, 0);
     if (gnGameType == 0 || gnGameType == 1)
     {
@@ -5401,7 +5400,7 @@ void __cdecl GAME_DrawEntryList()
             wsprintfA(szNumber, gszFormatD, ROSTER_GetEntryIndex(pEntry));
             sub_00526F20_ToUnicode(wszNumber, szNumber, 2);
             sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(0xFB0));
-            sub_00526700(wszLine, wszNumber);
+            Unicode::strcat(wszLine, wszNumber);
             wszLine[19].wChar = 0;
             pText = wszLine;
         }

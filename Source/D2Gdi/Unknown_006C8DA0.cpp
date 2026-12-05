@@ -9,7 +9,7 @@
 struct D2CoordPairStrc;
 struct D2TileLightStrc;
 
-extern unsigned char* gpSurfaceBits_007C9154; // 0x007C9154
+extern unsigned char* gpSurfaceBits; // 0x007C9154
 
 
 // 0x006C8DA0
@@ -58,7 +58,7 @@ void __fastcall D2GDI_DrawClippedLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* p
         ++i;
     }
 
-    unsigned char* pPixel = gpSurfaceBits_007C9154 + nY * gnRenderWidth + nX;
+    unsigned char* pPixel = gpSurfaceBits + nY * gnRenderWidth + nX;
     *pPixel = nColor;
 
     for (++i; i < nLength; ++i)

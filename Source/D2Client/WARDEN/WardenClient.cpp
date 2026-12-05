@@ -792,7 +792,7 @@ void __fastcall WARDENCLIENT_OpenTextPanel(unsigned short nStringId, int bSide, 
 
     if (gnHintId)
     {
-        const int nHint = sub_004B9610_FindHint(gnHintId);
+        const int nHint = SOUNDINST_FindSoundHandle(gnHintId);
         if (nHint)
         {
             SOUNDINST_ArmHint(nHint, 0, 0, 4);

@@ -109,7 +109,7 @@ void __fastcall ITEM_ClearUninterruptableState(D2UnitStrc* pItem); // 0x004C2180
 
 
 
-int __stdcall sub_006287A0_TestFlags(unsigned int dwFlags, unsigned int dwMask); // 0x006287A0
+unsigned int __stdcall ITEMS_CheckIfFlagIsSet(unsigned int dwFlags, unsigned int dwFlag); // 0x006287A0
 
 
 #include "D2ClientTimedHint.h"
@@ -125,7 +125,7 @@ extern "C" const char gszGfxUtilSourceFile[]; // 0x006DB974
 
 
 
-extern void* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 
 
@@ -505,7 +505,7 @@ static D2UnitStrc* __stdcall ITEM_CreateWorldItem(unsigned short nX, unsigned sh
         return 0;
     }
 
-    if (sub_006287A0_TestFlags(pItemSave->dwFlags, 2))
+    if (ITEMS_CheckIfFlagIsSet(pItemSave->dwFlags, 2))
     {
         ITEMS_SetItemFlag(pItem, 2, 0);
         if (bNotify && !ITEMS_CheckItemFlag(pItem, 0x10, 0xD8, ".\\UNIT\\Item.cpp"))
@@ -534,7 +534,7 @@ static D2UnitStrc* __stdcall ITEM_CreateOwnedItem(unsigned short nX, unsigned sh
         return 0;
     }
 
-    if (sub_006287A0_TestFlags(pItemSave->dwFlags, 2))
+    if (ITEMS_CheckIfFlagIsSet(pItemSave->dwFlags, 2))
     {
         ITEMS_SetItemFlag(pItem, 2, 0);
         if (bNotify && !ITEMS_CheckItemFlag(pItem, 0x10, 0xFE, ".\\UNIT\\Item.cpp"))
@@ -984,7 +984,7 @@ void __fastcall ITEM_ReleaseItemUnit(D2UnitStrc* pUnit)
         pUnit->pInventory = 0;
     }
 
-    if (gpGlobal_007A0634)
+    if (gpAct)
     {
         UNITS_FreeCollisionPath(pUnit);
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
@@ -1547,7 +1547,7 @@ void __fastcall ITEM_HandleDropToGround(D2GSPacketSrv9C* pPacket)
             CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
         }
 
-        if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+        if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
         {
             CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
             pItem = ITEM_CreateWorldItem(tItemSave.nX, tItemSave.nY, 0, pPacket, &tItemSave);
@@ -1705,7 +1705,7 @@ void __fastcall ITEM_HandleItemToStorage(D2GSPacketSrv9C* pPacket)
     D2UnitStrc* pItem = CUNIT_FindClientUnit(pPacket->nItemId, 4);
     if (pItem)
     {
-        if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+        if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
         {
             if (INVENTORY_RemoveItemFromInventory(pPlayer->pInventory, pItem))
             {
@@ -1811,9 +1811,9 @@ void __fastcall ITEM_HandleItemFromStorage(D2GSPacketSrv9D* pPacket)
         STATLIST_ExpireUnitStatlist(pOwner, pItem);
     }
 
-    if (!sub_006287A0_TestFlags(tItemSave.dwFlags, 0x20))
+    if (!ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 0x20))
     {
-        if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+        if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
         {
             CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
             pItem = ITEM_CreateOwnedItem(0, 0, 0, pPacket, &tItemSave);
@@ -1872,7 +1872,7 @@ void __fastcall ITEM_HandleEquipItem(D2GSPacketSrv9D* pPacket)
     D2UnitStrc* pItem = CUNIT_FindClientUnit(pPacket->nItemId, 4);
     if (pItem)
     {
-        if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+        if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
         {
             ITEM_RemoveBodyItem(pItem, pUnit);
             pItem = ITEM_CreateOwnedItem(0, 0, 0, pPacket, &tItemSave);
@@ -1941,7 +1941,7 @@ void __fastcall ITEM_HandleEquipItem(D2GSPacketSrv9D* pPacket)
     if (pUnit == pPlayer)
     {
         ITEM_StoreHandWeaponClass(pItem, tItemSave.nBodyloc);
-        if (!sub_006287A0_TestFlags(tItemSave.dwFlags, 8))
+        if (!ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 8))
         {
             INVENTORY_SetCursorItem(pInventory, NULL);
             CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -2061,7 +2061,7 @@ void __fastcall ITEM_HandleIndirectSwapBodyItem(D2GSPacketSrv9D* pPacket)
     D2UnitStrc* pNewItem = CUNIT_FindClientUnit(pPacket->nItemId, 4);
     if (pNewItem)
     {
-        if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+        if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
         {
             CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
             pNewItem = ITEM_CreateOwnedItem(0, 0, 0, pPacket, &tItemSave);
@@ -2182,9 +2182,9 @@ void __fastcall ITEM_HandleUnequipItem(D2GSPacketSrv9D* pPacket)
             gwLeftHandWeaponClass = 0;
         }
 
-        if (!sub_006287A0_TestFlags(tItemSave.dwFlags, 0x20))
+        if (!ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 0x20))
         {
-            if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+            if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
             {
                 CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
                 hItem = ITEM_CreateOwnedItem(0, 0, 0, pPacket, &tItemSave);
@@ -2234,7 +2234,7 @@ void __stdcall ITEM_HandleItemToBody(D2GSPacketSrv9D* pPacket, D2ItemSaveStrc* p
     D2_ASSERT(pUnit->dwUnitType == UNIT_PLAYER, 0x6B0);
 
     D2UnitStrc* pItem = CUNIT_FindClientUnit(pPacket->nItemId, 4);
-    if (sub_006287A0_TestFlags(pItemSave->dwFlags, 1))
+    if (ITEMS_CheckIfFlagIsSet(pItemSave->dwFlags, 1))
     {
         CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
         pItem = ITEM_CreateOwnedItem(0, 0, 0, pPacket, pItemSave);
@@ -2315,7 +2315,7 @@ static void __stdcall ITEM_HandleItemFromBody(D2GSPacketSrv9D* pPacket, D2ItemSa
     ITEMS_UpdateSets(pUnit, pRemoved, 1, 1);
     INVENTORY_OnBodyLocChanged(pInventory, pItemSave->nBodyloc);
 
-    if (sub_006287A0_TestFlags(pItemSave->dwFlags, 1))
+    if (ITEMS_CheckIfFlagIsSet(pItemSave->dwFlags, 1))
     {
         CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
         if (pUnit == CUNIT_GetPlayerUnit())
@@ -2344,13 +2344,13 @@ void __fastcall ITEM_HandleSwapBodyItem(D2GSPacketSrv9D* pPacket)
 {
     D2ItemSaveStrc tItemSave;
     ITEMS_GetCompactItemDataFromBitstreamDefault(pPacket->pBitstream, pPacket->nPacketSize - 0x0D, 0, &tItemSave);
-    if (sub_006287A0_TestFlags(tItemSave.dwFlags, 0x40))
+    if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 0x40))
     {
         ITEM_HandleItemToBody(pPacket, &tItemSave);
         return;
     }
 
-    if (sub_006287A0_TestFlags(tItemSave.dwFlags, 0x80))
+    if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 0x80))
     {
         ITEM_HandleItemFromBody(pPacket, &tItemSave);
     }
@@ -2369,7 +2369,7 @@ static void __stdcall ITEM_SwapBodyItem(D2ItemSaveStrc* pItemSave, D2GSPacketSrv
 
     D2InventoryStrc* pInventory = pUnit->pInventory;
     D2_ASSERT(pInventory, 0x753);
-    D2_ASSERT(sub_006287A0_TestFlags(pItemSave->dwFlags, 1), 0x755);
+    D2_ASSERT(ITEMS_CheckIfFlagIsSet(pItemSave->dwFlags, 1), 0x755);
 
     GFX_RequeuePlayerMode(pUnit);
 
@@ -2453,7 +2453,7 @@ void __fastcall ITEM_UpdateItemFromPacket(D2GSPacketSrv9C* pPacket)
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     D2_ASSERT(pInventory, 0x7B6);
 
-    if (!sub_006287A0_TestFlags(ITEMS_GetItemFlags(pItem), 8))
+    if (!ITEMS_CheckIfFlagIsSet(ITEMS_GetItemFlags(pItem), 8))
     {
         INVENTORY_SetCursorItem(pInventory, 0);
         CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -2540,7 +2540,7 @@ void __fastcall ITEM_HandleShopItem(D2GSPacketSrv9C* pPacket)
     else
     {
         INVENTORY_CompareWithItemsParentInventory(pInventory, pItem);
-        if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+        if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
         {
             CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
             pItem = ITEM_CreateWorldItem(0, 0, 0, pPacket, &tItemSave);
@@ -2581,7 +2581,7 @@ static void ITEM_CursorItemToBelt(D2GSPacketSrv9C* pPacket, D2ItemSaveStrc* pIte
     D2_ASSERT(pPlayer, 0x86C);
 
     D2UnitStrc* pItem = CUNIT_FindClientUnit(pPacket->nItemId, 4);
-    if (sub_006287A0_TestFlags(pItemSave->dwFlags, 1))
+    if (ITEMS_CheckIfFlagIsSet(pItemSave->dwFlags, 1))
     {
         CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
         pItem = ITEM_CreateWorldItem(0, 0, 0, pPacket, pItemSave);
@@ -2647,7 +2647,7 @@ static void __stdcall ITEM_BeltItemToCursor(D2GSPacketSrv9C* pPacket, D2ItemSave
     const int nRecordId = UNITS_GetInventoryRecordId(pPlayer, nPage, GAME_IsExpansion());
     INVENTORY_Return(".\\UNIT\\Item.cpp", 0x8B4, pInventory, pItemSave->nX, pItemSave->nY, nRecordId, 1, nPage);
     INV_ResetHover();
-    if (sub_006287A0_TestFlags(pItemSave->dwFlags, 1))
+    if (ITEMS_CheckIfFlagIsSet(pItemSave->dwFlags, 1))
     {
         CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
         pItem = ITEM_CreateWorldItem(0, 0, 0, pPacket, pItemSave);
@@ -2769,7 +2769,7 @@ void __fastcall ITEM_HandleRemoveFromBelt(D2GSPacketSrv9C* pPacket)
         STATLIST_ExpireUnitStatlist(pPlayer, pItem);
     }
 
-    if (!sub_006287A0_TestFlags(tItemSave.dwFlags, 0x20))
+    if (!ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 0x20))
     {
         ITEM_PlaceItem(pItem, 0, 0, tItemSave.bMode, 0, tItemSave.nStorePage);
         INVENTORY_SetCursorItem(pInventory, pItem);
@@ -2965,7 +2965,7 @@ void __fastcall ITEM_HandleAutoUnequip(D2GSPacketSrv9D* pPacket)
     INVENTORY_OnBodyLocChanged(pInventory, tItemSave.nBodyloc);
     GFX_RefreshUnitGfx(pUnit, 0);
 
-    if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+    if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
     {
         CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
         if (pUnit == CUNIT_GetPlayerUnit())
@@ -3041,7 +3041,7 @@ void __fastcall ITEM_HandleItemToSocket(D2GSPacketSrv9D* pPacket)
 
     if (INVENTORY_PlaceItemInSocket(pInventory, pItem, 1))
     {
-        if (!sub_006287A0_TestFlags(tItemSave.dwFlags, 8))
+        if (!ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 8))
         {
             D2InventoryStrc* pPlayerInventory = CUNIT_GetPlayerUnit()->pInventory;
             D2_ASSERT(pPlayerInventory, 0xB3A);
@@ -3089,7 +3089,7 @@ void __fastcall ITEM_HandleGridItemToBody(D2GSPacketSrv9D* pPacket)
         UI_SendMouseMove();
     }
 
-    if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
+    if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 1))
     {
         CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
         hGridItem = ITEM_CreateOwnedItem(0, 0, 0, pPacket, &tItemSave);
@@ -3273,7 +3273,7 @@ D2UnitStrc* __fastcall ITEM_HandleBodyGridSwap(D2GSPacketSrv9D* pPacket)
         if (pUnit == pPlayer)
         {
             ITEM_StoreHandWeaponClass(pItem, tItemSave.nBodyloc);
-            if (!sub_006287A0_TestFlags(tItemSave.dwFlags, 8))
+            if (!ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 8))
             {
                 INVENTORY_SetCursorItem(hInventory, NULL);
                 CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(hInventory));
@@ -3331,7 +3331,7 @@ D2UnitStrc* __fastcall ITEM_HandleBodyGridSwap(D2GSPacketSrv9D* pPacket)
 
                 VIEW_SetBeltSlotValue(CLIENTS_GetUnitX(pItem), 1);
                 UI_SendMouseMove();
-                if (sub_006287A0_TestFlags(tItemSave.dwFlags, 0x400))
+                if (ITEMS_CheckIfFlagIsSet(tItemSave.dwFlags, 0x400))
                 {
                     GFX_AddUnitOverlay(pItem, 0x46, 2, 0, 0, 0, 0, 0);
                 }

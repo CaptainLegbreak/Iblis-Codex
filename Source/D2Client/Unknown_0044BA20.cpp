@@ -196,7 +196,7 @@ void __fastcall GAME_SetResolution(int nResolution)
     gnAutomapWidth = gnScreenWidth;
     gnAutomapHeight = gnScreenHeight - 40;
     gnSavedScreenWidth = gnScreenWidth;
-    sub_004F90A0(nResolution);
+    D2WIN_SetResolution(nResolution);
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
     PLAYER_SetPanelSlide(UI_GetPanelSlideMode());
     AUTOMAP_ResetBaseOffset(1);

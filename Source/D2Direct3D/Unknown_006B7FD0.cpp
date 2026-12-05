@@ -212,7 +212,7 @@ int __fastcall D3D_DrawTileParts(D2TileLibraryEntryStrc* pTile, int nX, int nY, 
             gaQuadVertices[2].fY = (float)nBottom;
             gaQuadVertices[3].fX = (float)nRight;
             gaQuadVertices[3].fY = (float)nTop;
-            sub_006B9730_SetQuadColor(gaQuadVertices, (unsigned char)nLight, nColorMode);
+            D3D_SetColorIndexed(gaQuadVertices, (unsigned char)nLight, nColorMode);
             gaQuadVertices[1].dwColor = gaQuadVertices[0].dwColor;
             gaQuadVertices[2].dwColor = gaQuadVertices[0].dwColor;
             gaQuadVertices[3].dwColor = gaQuadVertices[0].dwColor;

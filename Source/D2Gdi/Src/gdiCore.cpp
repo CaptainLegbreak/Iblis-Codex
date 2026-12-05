@@ -178,13 +178,13 @@ int __cdecl GDICORE_SetOption(); // 0x006C8100
 int __cdecl GDICORE_GetCacheResults(); // 0x006C8190
 D2TileDrawFunctionsStrc* __cdecl GDICORE_GetTileDrawFunctions(); // 0x006C8240
 void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2); // 0x006C88A0
-extern unsigned char* gpPixels_007C9154; // 0x007C9154
+extern unsigned char* gpSurfaceBits; // 0x007C9154
 
 
 // 0x006C7EF0
 int __fastcall GDICORE_ConvertPalette(unsigned char* buffer)
 {
-    unsigned char* row = gpPixels_007C9154;
+    unsigned char* row = gpSurfaceBits;
     for (int y = 0; y < gnRenderHeight; ++y) {
         unsigned char* source = row;
         unsigned char* destination = buffer;

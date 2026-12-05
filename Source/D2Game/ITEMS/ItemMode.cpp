@@ -446,7 +446,7 @@ static int ITEMMODE_GetBookOrScrollSkillId(D2UnitStrc*); // 0x0055E050
 unsigned int __stdcall ITEMS_GetBaseCode(D2UnitStrc* hItem); // 0x00628590
 
 
-void __stdcall D2COMMON_10254_Return0(D2InventoryStrc*, int); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 #define ITEMACTION_FLAG_BELT 0x20
 
@@ -4217,7 +4217,7 @@ int __fastcall ITEMMODE_ReplaceOppositeHandItem(D2GameStrc* ptGame, D2UnitStrc* 
     D2_ASSERT(hRemove, 0xBC8);
     D2_ASSERT(hOpposite == hRemove, 0xBC9);
 
-    D2COMMON_10254_Return0(pInventory, nOtherBodyLoc);
+    INVENTORY_OnBodyLocChanged(pInventory, nOtherBodyLoc);
 
     if (ITEMS_GetItemType(hRemove) == ITEMTYPE_BELT)
     {

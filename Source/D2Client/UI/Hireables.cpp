@@ -121,11 +121,10 @@ D2CelFileStrc* __fastcall HIREABLES_GetPetIcon(D2UnitStrc* pOwner, int nPetType,
 
 const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB);                                         // 0x0046A530
 
-void __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 void __stdcall D2GFX_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned char nColor, int eDrawMode); // 0x004F6300
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
@@ -597,21 +596,21 @@ void __cdecl VIEW_DrawHelpFrameLowRes()
     tContext.pCelFile = gpHelpBorderCel;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, 0, 0x100, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0, 0x100, -1, 5, 0);
     tContext.nFrame = 1;
-    sub_004F6480(&tContext, 0x100, 0x100, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x100, 0x100, -1, 5, 0);
     tContext.nFrame = 2;
-    sub_004F6480(&tContext, 0, gnScreenHeight - 0x30, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0, gnScreenHeight - 0x30, -1, 5, 0);
     tContext.nFrame = 3;
-    sub_004F6480(&tContext, 0x100, gnScreenHeight - 0x30, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x100, gnScreenHeight - 0x30, -1, 5, 0);
     tContext.nFrame = 4;
-    sub_004F6480(&tContext, 0x140, 0x100, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x140, 0x100, -1, 5, 0);
     tContext.nFrame = 5;
-    sub_004F6480(&tContext, 0x240, 0x100, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x240, 0x100, -1, 5, 0);
     tContext.nFrame = 6;
-    sub_004F6480(&tContext, 0x140, gnScreenHeight - 0x30, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x140, gnScreenHeight - 0x30, -1, 5, 0);
     tContext.nFrame = 7;
-    sub_004F6480(&tContext, 0x240, gnScreenHeight - 0x30, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x240, gnScreenHeight - 0x30, -1, 5, 0);
 }
 
 // 0x004944F0
@@ -622,19 +621,19 @@ void __cdecl VIEW_DrawHelpFrameHighRes()
     tContext.pCelFile = gpHelpBorderCel;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, 0, 0x100, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0, 0x100, -1, 5, 0);
     tContext.nFrame = 1;
-    sub_004F6480(&tContext, 0, 0x200, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0, 0x200, -1, 5, 0);
     tContext.nFrame = 2;
-    sub_004F6480(&tContext, 0x42, 0x14, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x42, 0x14, -1, 5, 0);
     tContext.nFrame = 3;
-    sub_004F6480(&tContext, 0x142, 0x14, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x142, 0x14, -1, 5, 0);
     tContext.nFrame = 4;
-    sub_004F6480(&tContext, 0x217, 0x100, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x217, 0x100, -1, 5, 0);
     tContext.nFrame = 5;
-    sub_004F6480(&tContext, 0x30C, 0x100, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x30C, 0x100, -1, 5, 0);
     tContext.nFrame = 6;
-    sub_004F6480(&tContext, 0x30C, 0x200, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x30C, 0x200, -1, 5, 0);
 }
 
 // 0x004945F0
@@ -656,7 +655,7 @@ void __cdecl ROSTERPETS_DrawHelpColumn()
     int nY = 0x49;
     for (int i = 0; i < 8; ++i)
     {
-        sub_004F6480(&tContext, 0x68, nY, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, 0x68, nY, -1, 5, 0);
         nY += 0x14;
     }
 }
@@ -669,31 +668,31 @@ void __cdecl VIEW_DrawHelpLinesLowRes()
     tContext.pCelFile = gpHelpWhiteBulletCel;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, 0x33, 0x19E, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x33, 0x19E, -1, 5, 0);
     D2GFX_DrawLine(0x36, 0x16D, 0x36, 0x19B, 0xFF, 0xFF);
     D2GFX_DrawLine(0x37, 0x16D, 0x37, 0x19B, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x7F, 0x1BC, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x7F, 0x1BC, -1, 5, 0);
     D2GFX_DrawLine(0x82, 0x145, 0x82, 0x1B9, 0xFF, 0xFF);
     D2GFX_DrawLine(0x83, 0x145, 0x83, 0x1B9, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0xB2, 0x1D0, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0xB2, 0x1D0, -1, 5, 0);
     D2GFX_DrawLine(0xB5, 0x195, 0xB5, 0x1CD, 0xFF, 0xFF);
     D2GFX_DrawLine(0xB6, 0x195, 0xB6, 0x1CD, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0xE3, 0x1D0, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0xE3, 0x1D0, -1, 5, 0);
     D2GFX_DrawLine(0xE6, 0x16D, 0xE6, 0x1CD, 0xFF, 0xFF);
     D2GFX_DrawLine(0xE7, 0x16D, 0xE7, 0x1CD, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x11C, 0x1BD, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x11C, 0x1BD, -1, 5, 0);
     D2GFX_DrawLine(0x11F, 0x195, 0x11F, 0x1BA, 0xFF, 0xFF);
     D2GFX_DrawLine(0x120, 0x195, 0x120, 0x1BA, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x15E, 0x19F, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x15E, 0x19F, -1, 5, 0);
     D2GFX_DrawLine(0x161, 0x145, 0x161, 0x19B, 0xFF, 0xFF);
     D2GFX_DrawLine(0x162, 0x145, 0x162, 0x19B, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x1BD, 0x1C2, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x1BD, 0x1C2, -1, 5, 0);
     D2GFX_DrawLine(0x1C0, 0x195, 0x1C0, 0x1BE, 0xFF, 0xFF);
     D2GFX_DrawLine(0x1C1, 0x195, 0x1C1, 0x1BE, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x1F7, 0x1BD, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x1F7, 0x1BD, -1, 5, 0);
     D2GFX_DrawLine(0x1FA, 0x145, 0x1FA, 0x1B9, 0xFF, 0xFF);
     D2GFX_DrawLine(0x1FB, 0x145, 0x1FB, 0x1B9, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x246, 0x19F, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x246, 0x19F, -1, 5, 0);
     D2GFX_DrawLine(0x249, 0x16D, 0x249, 0x19B, 0xFF, 0xFF);
     D2GFX_DrawLine(0x24A, 0x16D, 0x24A, 0x19B, 0xFF, 0xFF);
 }
@@ -706,37 +705,37 @@ void __cdecl VIEW_DrawHelpLinesHighRes()
     tContext.pCelFile = gpHelpWhiteBulletCel;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, 0x37, 0x217, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x37, 0x217, -1, 5, 0);
     D2GFX_DrawLine(0x3A, 0x1E6, 0x3A, 0x214, 0xFF, 0xFF);
     D2GFX_DrawLine(0x3B, 0x1E6, 0x3B, 0x214, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x82, 0x234, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x82, 0x234, -1, 5, 0);
     D2GFX_DrawLine(0x85, 0x1BD, 0x85, 0x231, 0xFF, 0xFF);
     D2GFX_DrawLine(0x86, 0x1BD, 0x86, 0x231, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0xD9, 0x23F, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0xD9, 0x23F, -1, 5, 0);
     D2GFX_DrawLine(0xDC, 0x177, 0xDC, 0x23C, 0xFF, 0xFF);
     D2GFX_DrawLine(0xDD, 0x177, 0xDD, 0x23C, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x104, 0x249, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x104, 0x249, -1, 5, 0);
     D2GFX_DrawLine(0x107, 0x20E, 0x107, 0x246, 0xFF, 0xFF);
     D2GFX_DrawLine(0x108, 0x20E, 0x108, 0x246, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x136, 0x249, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x136, 0x249, -1, 5, 0);
     D2GFX_DrawLine(0x139, 0x1E6, 0x139, 0x246, 0xFF, 0xFF);
     D2GFX_DrawLine(0x13A, 0x1E6, 0x13A, 0x246, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x16D, 0x235, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x16D, 0x235, -1, 5, 0);
     D2GFX_DrawLine(0x170, 0x20D, 0x170, 0x232, 0xFF, 0xFF);
     D2GFX_DrawLine(0x171, 0x20D, 0x171, 0x232, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x1BD, 0x21C, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x1BD, 0x21C, -1, 5, 0);
     D2GFX_DrawLine(0x1C0, 0x1C3, 0x1C0, 0x219, 0xFF, 0xFF);
     D2GFX_DrawLine(0x1C1, 0x1C3, 0x1C1, 0x219, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x212, 0x239, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x212, 0x239, -1, 5, 0);
     D2GFX_DrawLine(0x215, 0x20D, 0x215, 0x236, 0xFF, 0xFF);
     D2GFX_DrawLine(0x216, 0x20D, 0x216, 0x236, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x23C, 0x23F, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x23C, 0x23F, -1, 5, 0);
     D2GFX_DrawLine(0x23F, 0x177, 0x23F, 0x23C, 0xFF, 0xFF);
     D2GFX_DrawLine(0x240, 0x177, 0x240, 0x23C, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x29E, 0x234, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x29E, 0x234, -1, 5, 0);
     D2GFX_DrawLine(0x2A1, 0x1BD, 0x2A1, 0x231, 0xFF, 0xFF);
     D2GFX_DrawLine(0x2A2, 0x1BD, 0x2A2, 0x231, 0xFF, 0xFF);
-    sub_004F6480(&tContext, 0x2E4, 0x217, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x2E4, 0x217, -1, 5, 0);
     D2GFX_DrawLine(0x2E7, 0x1E6, 0x2E7, 0x214, 0xFF, 0xFF);
     D2GFX_DrawLine(0x2E8, 0x1E6, 0x2E8, 0x214, 0xFF, 0xFF);
 }
@@ -751,11 +750,11 @@ void __cdecl VIEW_DrawHelpPanelCel()
     tContext.nDirection = 0;
     if (D2GFX_GetResolutionMode() == 2)
     {
-        sub_004F6480(&tContext, 0x2AD, 0x38, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, 0x2AD, 0x38, -1, 5, 0);
     }
     else
     {
-        sub_004F6480(&tContext, 0x20D, 0x38, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, 0x20D, 0x38, -1, 5, 0);
     }
 }
 
@@ -860,13 +859,13 @@ void __cdecl HIREABLES_DrawKeyHelp()
     {
         memset(wszKey, 0, sizeof(wszKey));
         UNICODE_Sprintf(30, wszKey, D2LANG_GetStringFromTblIndex(0x1052), CMDTBL_GetKeyName(6, 1));
-        sub_00526700(wszText, wszKey);
+        Unicode::strcat(wszText, wszKey);
     }
     if (CUNIT_GetHotkeyBinding(6, 0) != 0xFFFF)
     {
         memset(wszKey, 0, sizeof(wszKey));
         UNICODE_Sprintf(30, wszKey, D2LANG_GetStringFromTblIndex(0x1052), CMDTBL_GetKeyName(6, 0));
-        sub_00526700(wszText, wszKey);
+        Unicode::strcat(wszText, wszKey);
     }
     const int nWidth = D2Win_10121_GetTextWidth(wszText);
     D2Win_10117_DrawText(wszText, gnScreenWidth - nWidth / 2 - 0x3A, gnScreenHeight - 0xC5, 0, 0);
@@ -890,10 +889,10 @@ void __cdecl VIEW_DrawHelpButtons()
         tContext.pCelFile = gpLevelSocketCel;
         tContext.nDirection = 0;
         tContext.nFrame = 0;
-        sub_004F6480(&tContext, gnScreenWidth - 0x4B, gnScreenHeight - 0xA0, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth - 0x4B, gnScreenHeight - 0xA0, -1, 5, 0);
         tContext.pCelFile = gpLevelCel;
         tContext.nFrame = gnGlobal_007BEF04 != 0;
-        sub_004F6480(&tContext, gnScreenWidth - 0x48, gnScreenHeight - 0xA4, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth - 0x48, gnScreenHeight - 0xA4, -1, 5, 0);
     }
     else
     {
@@ -945,7 +944,7 @@ void __stdcall HIREABLES_ButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
     }
 }
 
-void __stdcall sub_00420290_HandleMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
+int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
 extern void* gpArrowCel; // 0x007BEF78
 
@@ -1244,7 +1243,7 @@ void __stdcall INV_HelpCloseButtonMsg(SMSGHANDLER_PARAMS* pMsg)
                 HIREABLES_CloseHelpUi();
                 pMsg->bReturn = 1;
                 pMsg->lResult = 0;
-                sub_00420290_HandleMsg(pMsg);
+                SMsgBreakHandlerChain(pMsg);
                 return;
             }
         }
@@ -1256,7 +1255,7 @@ void __stdcall INV_HelpCloseButtonMsg(SMSGHANDLER_PARAMS* pMsg)
                 HIREABLES_CloseHelpUi();
                 pMsg->bReturn = 1;
                 pMsg->lResult = 0;
-                sub_00420290_HandleMsg(pMsg);
+                SMsgBreakHandlerChain(pMsg);
                 return;
             }
         }
@@ -1265,7 +1264,7 @@ void __stdcall INV_HelpCloseButtonMsg(SMSGHANDLER_PARAMS* pMsg)
     GAME_ResetMouseButtons();
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
-    sub_00420290_HandleMsg(pMsg);
+    SMsgBreakHandlerChain(pMsg);
 }
 
 // 0x004967A0
@@ -1399,7 +1398,7 @@ void __cdecl WARDENCLIENT_DrawHostileIcon()
     {
         nYOffset = 0x46;
     }
-    sub_004F6480(&tContext, gnScreenWidth - 0x3A, nYOffset + 0x2D, -1, 1, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - 0x3A, nYOffset + 0x2D, -1, 1, 0);
 }
 
 // 0x00496BE0
@@ -1745,7 +1744,7 @@ static int __stdcall HIREABLES_DrawRosterIcons(int* pnY, int* pbAlternate, D2Uni
             D2GfxDataStrc tContext;
             memset(&tContext, 0, sizeof(tContext));
             tContext.pCelFile = pCelFile;
-            sub_004F6480(&tContext, *pnX, 0x3C, -1, 1, 0);
+            TEXTURE_CelDraw(&tContext, *pnX, 0x3C, -1, 1, 0);
             *pnX += 0x38;
             bDrawn = 1;
         }
@@ -1785,9 +1784,9 @@ static int __stdcall HIREABLES_DrawSummonIcon(D2UnitStrc* pPlayer, int* pbAltern
         gbPopupShown = 1;
 
     if (gbPopupShown)
-        sub_004F6480(&tContext, *pnX, 0x3C, -1, 7, 0);
+        TEXTURE_CelDraw(&tContext, *pnX, 0x3C, -1, 7, 0);
     else
-        sub_004F6480(&tContext, *pnX, 0x3C, -1, 1, 0);
+        TEXTURE_CelDraw(&tContext, *pnX, 0x3C, -1, 1, 0);
 
     *pnX += 0x38;
     return 1;
@@ -1815,7 +1814,7 @@ static int __stdcall HIREABLES_DrawPetIcon(D2UnitStrc* pPlayer, int* pnX, int* p
         *pbAlternate = 10;
         *pnY += 10;
     }
-    sub_004F6480(&tContext, *pnX, 0x3C, -1, 1, 0);
+    TEXTURE_CelDraw(&tContext, *pnX, 0x3C, -1, 1, 0);
     *pnX += 0x38;
     return 1;
 }
@@ -1850,7 +1849,7 @@ static int __stdcall HIREABLES_DrawPetCountIcon(D2UnitStrc* pPlayer, int* pnY, i
         *pbAlternate = 10;
         *pnY += 10;
     }
-    sub_004F6480(&tContext, *pnX, 0x3C, -1, 1, 0);
+    TEXTURE_CelDraw(&tContext, *pnX, 0x3C, -1, 1, 0);
     *pnX += 0x38;
     return 1;
 }
@@ -1877,7 +1876,7 @@ static int __stdcall HIREABLES_DrawPetIcon3(D2UnitStrc* pPlayer, int* pnX, int* 
         *pbAlternate = 10;
         *pnY += 10;
     }
-    sub_004F6480(&tContext, *pnX, 0x3C, -1, 1, 0);
+    TEXTURE_CelDraw(&tContext, *pnX, 0x3C, -1, 1, 0);
     *pnX += 0x38;
     return 1;
 }
@@ -1935,8 +1934,8 @@ void __cdecl HIREABLES_DrawPetIcons()
             const Unicode* wszFormat = D2LANG_GetStringFromTblIndex(0x58A3);
             const Unicode* wszMiddle = D2LANG_GetStringFromTblIndex(0xF9E);
             UNICODE_Sprintf(0x100, wszText, wszFormat, CMDTBL_GetKeyName(0x36, 1));
-            sub_00526700(wszText, wszMiddle);
-            sub_00526700(wszText, wszSuffix);
+            Unicode::strcat(wszText, wszMiddle);
+            Unicode::strcat(wszText, wszSuffix);
             D2Win_10129_DrawFramedText(wszText, gnPopupX, gnPopupY + 0x24, 0, 0);
         }
     }
