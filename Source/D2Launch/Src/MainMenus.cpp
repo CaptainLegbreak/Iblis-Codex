@@ -264,7 +264,6 @@ void __fastcall MAINMENUS_ShowMessage(const Unicode* pText, D2LaunchDoneFn pfnDo
 
 extern "C" void _ReadWriteBarrier(void);
 
-void* __cdecl sub_00449AC0_GetHandle(); // 0x00449AC0
 
 int __cdecl MAINMENUS_IsListedCode(); // 0x00432350
 
@@ -333,7 +332,6 @@ int __fastcall TEXTBOX_GetCurrentLine(D2WinTextBoxStrc* pTextBox);              
 
 
 
-int __fastcall sub_00526590_Compare(const Unicode* pString1, const Unicode* pString2);                      // 0x00526590
 
 int __fastcall CHARSEL_Connect(D2ConfigStrc* pRecord, int bFlag, int nMode);                    // 0x0043C180
 
@@ -561,7 +559,6 @@ extern D2CelFileStrc* gpPaFwSCelFile; // 0x007798C4
 
 extern D2CelFileStrc* gpCharacterCreateCelFile; // 0x00779724
 
-extern int gnGatewayValue_007795BC; // 0x007795BC
 
 
 
@@ -1160,9 +1157,9 @@ void __fastcall MAINMENUS_InitStorm(int nDirectFlags, int nValue)
 }
 
 // 0x0042E6A0
-void __fastcall MAINMENUS_SetGatewayValue(int nValue)
+void __fastcall MAINMENUS_SetGatewayValue(void (__cdecl* pfnDone)())
 {
-    gnGatewayValue_007795BC = nValue;
+    gpfnGatewayDone = pfnDone;
 }
 
 // 0x0042E6B0
@@ -3322,9 +3319,9 @@ int __cdecl MAINMENUS_PollStatus()
 {
     if (gnWaitDone)
         return 1;
-    if (!sub_00449AC0_GetHandle())
+    if (!GAME_GetWaitHandle())
         return 2;
-    switch (WaitForSingleObject(sub_00449AC0_GetHandle(), 0))
+    switch (WaitForSingleObject(GAME_GetWaitHandle(), 0))
     {
     default:
         return 2;
@@ -3611,7 +3608,7 @@ int __cdecl sub_00432400_GetWaitStatus()
 
     if (GAME_GetWaitHandle())
     {
-        switch (WaitForSingleObject((void*)GAME_GetWaitHandle(), 0))
+        switch (WaitForSingleObject(GAME_GetWaitHandle(), 0))
         {
         case 0:
             return MAINMENUS_IsListedCode(GAME_GetConnectError()) ? 2 : 0;
@@ -4786,7 +4783,7 @@ int __stdcall MAINMENUS_ChangePasswordOk(int nArg)
         MAINMENUS_ShowMessage(pMessage, MAINMENUS_CreateLoginScreen, 1);
         return 1;
     }
-    if (sub_00526590_Compare(pPassword, pConfirm))
+    if (Unicode::stricmp(pPassword, pConfirm))
     {
         const Unicode* pMessage = D2LANG_GetStringFromTblIndex(0x1462);
         MAINMENUS_ShowMessage(pMessage, MAINMENUS_CreateLoginScreen, 1);
@@ -5628,7 +5625,7 @@ int __stdcall MAINMENUS_CreateAccountOk(int nArg)
         MAINMENUS_ShowMessage(pMessage, MAINMENUS_CreateMultiplayerScreen, 1);
         return 1;
     }
-    if (sub_00526590_Compare(pPassword, pConfirm))
+    if (Unicode::stricmp(pPassword, pConfirm))
     {
         const Unicode* pMessage = D2LANG_GetStringFromTblIndex(0x1462);
         MAINMENUS_ShowMessage(pMessage, MAINMENUS_CreateMultiplayerScreen, 1);

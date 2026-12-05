@@ -1546,7 +1546,7 @@ int __stdcall CHATDLG_ClearSelection(int nArg1, int nArg2, int nArg3)
 // 0x0043DBC0
 int __stdcall CHATDLG_OnWaitTick(int nArg)
 {
-    if (!WaitForSingleObject((void*)GAME_GetWaitHandle(), 0) || gfRealmConnectCancelled)
+    if (!WaitForSingleObject(GAME_GetWaitHandle(), 0) || gfRealmConnectCancelled)
         D2Win_StopMessageLoop();
     return 1;
 }

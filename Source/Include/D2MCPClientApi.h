@@ -5,7 +5,7 @@ struct D2LaunchRequestStrc;
 struct D2LaunchThreadRecordStrc;
 struct D2McpCreateGameStrc;
 
-int __cdecl GAME_GetWaitHandle(); // 0x00449AC0
+void* __cdecl GAME_GetWaitHandle(); // 0x00449AC0
 void __cdecl D2MCPClientCloseMCP(); // 0x00449AD0
 int __cdecl WINMAIN_PollMcpConnection(); // 0x00449B70
 void* __cdecl GAME_GetMcpGameServerIP(); // 0x00449BC0
