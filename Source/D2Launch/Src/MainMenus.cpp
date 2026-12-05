@@ -349,7 +349,7 @@ int gbConnectCancelled; // 0x007795F4
 
 struct UiControl;
 
-extern "C" int __cdecl sub_00525150_Language(); // 0x00525150
+int __cdecl STRTABLE_GetLanguage(); // 0x00525150
 
 extern "C" void __fastcall sub_004F9740_ControlFlag(UiControl* control,int value); // 0x004F9740
 
@@ -1712,9 +1712,9 @@ void __cdecl MAINMENUS_ShowProgressScreen()
     if (nPercent > 100)
         nPercent = 100;
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x114);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x143A), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x143A), 0, 0, 0);
     pControl = MAINMENUS_CreateControl(0x112);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x143B), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x143B), 0, 0, 0);
     MAINMENUS_CreateControl(0x118);
     IMAGE_SetFrame(static_cast<D2WinImageStrc*>(gpProgressBar), ProgressBarValue(nPercent));
     sprintf(szText, "%d%%", nPercent);
@@ -1725,7 +1725,7 @@ void __cdecl MAINMENUS_ShowProgressScreen()
 void __cdecl MAINMENUS_UpdateProgress()
 {
     char szText[100];
-    sub_004FB6A0_ClearText(gpProgressText);
+    TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpProgressText));
     int nPercent = gpFuncTable->pfnGetPatchState();
     if (nPercent > 100)
         nPercent = 100;
@@ -1812,8 +1812,8 @@ void __cdecl MAINMENUS_CreateVideoScreen()
         SStrCopy(pFound + SStrLen("2000 - 2016"), szTail, 0x7FFFFFFF);
     }
     UNICODE_ToUnicode((Unicode*)wszText, szText, 0x200);
-    sub_004FC9B0_SetText(pControl, (Unicode*)wszText, 4, 0, 0);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x13F1), 4, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), (Unicode*)wszText, 4, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x13F1), 4, 0, 0);
     D2WIN_SetDrawCursor(0);
 // build: symbol ?D2SOUND_GetOptionsMusicOption@* 0x00514D80
     if (D2SOUND_GetOptionsMusicOption())
@@ -1933,7 +1933,7 @@ void __fastcall MAINMENUS_SetValue(int nValue)
 void __cdecl MAINMENUS_ShowLocalAddress()
 {
     const char* szAddress = FOG_GetHostIPAddress();
-    sub_004FB6A0_ClearText(gpControl_00779588);
+    TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpControl_00779588));
     if (!strcmp(szAddress, "127.0.0.1"))
     {
         TEXTBOX_AddText(gpControl_00779588, D2LANG_GetStringFromTblIndex(0x1404));
@@ -1986,8 +1986,8 @@ void __cdecl CHARSEL_CreateTcpIpScreen()
     CONTROL_SetVisible(gpControl_007795E4, 0);
     CONTROL_SetEscapeButton(MAINMENUS_CreateControl(0x10A));
     gpControl_00779344 = MAINMENUS_CreateControl(0x10B);
-    sub_004FD830(gpControl_00779344);
-    sub_004FDA50(gpControl_00779344);
+    TIMER_DisableSpaceKey(static_cast<D2WinTimerStrc*>(gpControl_00779344));
+    TIMER_SetRepeating(static_cast<D2WinTimerStrc*>(gpControl_00779344));
     gpControl_00779588 = MAINMENUS_CreateControl(0x105);
     MAINMENUS_ShowLocalAddress();
 }
@@ -2030,26 +2030,26 @@ void __cdecl MAINMENUS_CreateMultiplayerScreen()
     if (!FOG_IsExpansion())
     {
         pControl = MAINMENUS_CreateControl(0x1F);
-        sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1466), 0, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1466), 0, 0, 0);
     }
 
     pControl = MAINMENUS_CreateControl(0x20);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1467), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1467), 0, 0, 0);
 
 // build: symbol ?gpAccountEdit@* 0x0077958C
     gpAccountEdit = MAINMENUS_CreateControl(0x54);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), MAINMENUS_FilterLoginChar);
-    sub_004FDD50_SetMaxLength(gpAccountEdit, 0x10);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), 0x10);
     EDITBOX_SetAnsiText(gpAccountEdit, gpLaunchRecord->szAccount);
 
 // build: symbol ?gpPasswordEdit@* 0x00779334
     gpPasswordEdit = MAINMENUS_CreateControl(0x55);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), MAINMENUS_FilterPasswordChar);
-    sub_004FDD50_SetMaxLength(gpPasswordEdit, 0x0D);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), 0x0D);
     EDITBOX_SetAnsiText(gpPasswordEdit, gpLaunchRecord->szPassword);
 
     gpCreatePasswordConfirmEdit = MAINMENUS_CreateControl(0x56);
-    sub_004FDD50_SetMaxLength(gpCreatePasswordConfirmEdit, 0x0D);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordConfirmEdit), 0x0D);
 
     if (gpLaunchRecord->szAccount[0])
     {
@@ -2067,9 +2067,9 @@ void __cdecl MAINMENUS_CreateMultiplayerScreen()
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
     }
 
-    sub_004FDDD0_LinkTab(gpAccountEdit, gpPasswordEdit);
-    sub_004FDDD0_LinkTab(gpPasswordEdit, gpCreatePasswordConfirmEdit);
-    sub_004FDDD0_LinkTab(gpCreatePasswordConfirmEdit, gpAccountEdit);
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), static_cast<D2WinEditBoxStrc*>(gpPasswordEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), static_cast<D2WinEditBoxStrc*>(gpCreatePasswordConfirmEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordConfirmEdit), static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
     MAINMENUS_CreateControl(0x57);
     MAINMENUS_CreateControl(0x58);
 }
@@ -2154,7 +2154,7 @@ void __cdecl sub_00430520_CreateControls()
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl3, 1);
     pControl = MAINMENUS_CreateFromTemplate(0xD0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x14B7), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x14B7), 0, 0, 0);
 }
 
 static __forceinline int FilterNoSeparator(D2WinControlStrc* pControl)
@@ -2268,17 +2268,17 @@ int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int
     {
         if (nArg)
         {
-            sub_004FB6A0_ClearText(gpTextControl1);
-            sub_004FC9B0_SetText(gpTextControl1, D2LANG_GetStringFromTblIndex(nStringId1), 0, 0, 0);
-            sub_004FB6A0_ClearText(gpTextControl2);
-            sub_004FC9B0_SetText(gpTextControl2, D2LANG_GetStringFromTblIndex(nStringId2), 0, 0, 0);
+            TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpTextControl1));
+            TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpTextControl1), D2LANG_GetStringFromTblIndex(nStringId1), 0, 0, 0);
+            TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpTextControl2));
+            TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpTextControl2), D2LANG_GetStringFromTblIndex(nStringId2), 0, 0, 0);
             gnTextMode = nMode;
             return 1;
         }
         if (gnTextMode == nMode)
         {
-            sub_004FB6A0_ClearText(gpTextControl1);
-            sub_004FB6A0_ClearText(gpTextControl2);
+            TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpTextControl1));
+            TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpTextControl2));
         }
     }
     return 1;
@@ -2506,7 +2506,7 @@ void __cdecl MAINMENUS_FillCreditsList()
     for (int i = 0; i < 50; i++)
         TEXTBOX_AddAnsiText(gpCreditsList, "");
     TEXTBOX_AddAnsiText(gpCreditsList, "The End");
-    gnListPos = sub_004FB950_GetFirstVisible(gpCreditsList);
+    gnListPos = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsList));
 }
 
 // 0x00430CD0
@@ -2590,29 +2590,29 @@ D2WinControlStrc* gpCreditsRightList;                                           
 // 0x00430EF0
 void __cdecl MAINMENUS_SyncCreditsLists()
 {
-    int nFirst = sub_004FB950_GetFirstVisible(gpCreditsList);
-    int nSecond = sub_004FB950_GetFirstVisible(gpCreditsLeftList);
-    int nThird = sub_004FB950_GetFirstVisible(gpCreditsRightList);
+    int nFirst = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsList));
+    int nSecond = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsLeftList));
+    int nThird = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsRightList));
     while (nSecond > nThird)
     {
         TEXTBOX_AddAnsiText(gpCreditsRightList, "");
-        nThird = sub_004FB950_GetFirstVisible(gpCreditsRightList);
+        nThird = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsRightList));
     }
     while (nSecond < nThird)
     {
         TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
-        nSecond = sub_004FB950_GetFirstVisible(gpCreditsLeftList);
+        nSecond = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsLeftList));
     }
     while (nFirst > nSecond)
     {
         TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
-        nSecond = sub_004FB950_GetFirstVisible(gpCreditsLeftList);
+        nSecond = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsLeftList));
         TEXTBOX_AddAnsiText(gpCreditsRightList, "");
     }
     while (nFirst < nSecond)
     {
         TEXTBOX_AddAnsiText(gpCreditsList, "");
-        nFirst = sub_004FB950_GetFirstVisible(gpCreditsList);
+        nFirst = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsList));
     }
     TEXTBOX_AddAnsiText(gpCreditsList, "");
     TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
@@ -2656,7 +2656,7 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
             TEXTBOX_AddAnsiText(gpCreditsRightList, "");
             ++pCursor;
             if (Unicode::strcpy(wszLine, pCursor))
-                sub_004FC9B0_SetText(gpCreditsList, wszLine, 1, 0, 0);
+                TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpCreditsList), wszLine, 1, 0, 0);
             else
                 nRemain = 0;
             int nSkip = UNICODE_StrLen(wszLine) + 2;
@@ -2740,8 +2740,8 @@ int __stdcall MAINMENUS_CreateCreditsScreen(int nUnused)
         gpCreditsList = MAINMENUS_CreateControl(0x31);
     }
     gpControl_00779968 = MAINMENUS_CreateControl(0x2E);
-    sub_004FD830(gpControl_00779968);
-    sub_004FDA50(gpControl_00779968);
+    TIMER_DisableSpaceKey(static_cast<D2WinTimerStrc*>(gpControl_00779968));
+    TIMER_SetRepeating(static_cast<D2WinTimerStrc*>(gpControl_00779968));
     MAINMENUS_ShowCredits(0);
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsList), 20);
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsLeftList), 20);
@@ -2827,11 +2827,11 @@ void __fastcall MAINMENUS_CreateExpansionDiscPopup(int bFlag)
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl2, 1);
     pControl = MAINMENUS_CreateFromTemplate(0xD9);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1430), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1430), 0, 0, 0);
     if (bFlag)
-        sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x5578), 0, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x5578), 0, 0, 0);
     else
-        sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1431), 0, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1431), 0, 0, 0);
 }
 
 // 0x00431600
@@ -3011,8 +3011,8 @@ void __cdecl MAINMENUS_CreateArchivePopup()
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = MAINMENUS_CreateFromTemplate(0xD9);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1430), 0, 0, 0);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1432), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1430), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1432), 0, 0, 0);
 }
 
 // 0x00431A00
@@ -3175,8 +3175,8 @@ int __stdcall MAINMENUS_OnTcpIpJoin(int nArg)
 {
     MAINMENUS_DestroyControls();
     gpControl_00779344 = MAINMENUS_CreateControl(0x10B);
-    sub_004FD830(gpControl_00779344);
-    sub_004FDA50(gpControl_00779344);
+    TIMER_DisableSpaceKey(static_cast<D2WinTimerStrc*>(gpControl_00779344));
+    TIMER_SetRepeating(static_cast<D2WinTimerStrc*>(gpControl_00779344));
     return 1;
 }
 
@@ -3337,23 +3337,23 @@ void __cdecl MAINMENUS_CreateLoginScreen()
     TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B2B), 0x0, 0x0, 0x0);
     gpAccountEdit = MAINMENUS_CreateControl(0x59);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), MAINMENUS_FilterLoginChar);
-    sub_004FDD50_SetMaxLength(gpAccountEdit, 0x10);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), 0x10);
     EDITBOX_SetAnsiText(gpAccountEdit, gpLaunchRecord->szAccount);
     gpPasswordEdit = MAINMENUS_CreateControl(0x5A);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), MAINMENUS_FilterPasswordChar);
-    sub_004FDD50_SetMaxLength(gpPasswordEdit, 0xD);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), 0xD);
     gpCreatePasswordEdit = MAINMENUS_CreateControl(0x5B);
-    sub_004FDD50_SetMaxLength(gpCreatePasswordEdit, 0xD);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordEdit), 0xD);
     gpCreatePasswordConfirmEdit = MAINMENUS_CreateControl(0x5C);
-    sub_004FDD50_SetMaxLength(gpCreatePasswordConfirmEdit, 0xD);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordConfirmEdit), 0xD);
     if (gpLaunchRecord->szAccount[0] != 0x0)
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit));
     else
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
-    sub_004FDDD0_LinkTab(gpAccountEdit, gpPasswordEdit);
-    sub_004FDDD0_LinkTab(gpPasswordEdit, gpCreatePasswordEdit);
-    sub_004FDDD0_LinkTab(gpCreatePasswordEdit, gpCreatePasswordConfirmEdit);
-    sub_004FDDD0_LinkTab(gpCreatePasswordConfirmEdit, gpAccountEdit);
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), static_cast<D2WinEditBoxStrc*>(gpPasswordEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), static_cast<D2WinEditBoxStrc*>(gpCreatePasswordEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordEdit), static_cast<D2WinEditBoxStrc*>(gpCreatePasswordConfirmEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordConfirmEdit), static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
     MAINMENUS_CreateControl(0x5D);
     MAINMENUS_CreateControl(0x5E);
 }
@@ -3505,18 +3505,18 @@ void __cdecl MAINMENUS_CreateScreen()
     MAINMENUS_CreateFromTemplate(0x63);
     MAINMENUS_CreateFromTemplate(0x64);
     pControl = MAINMENUS_CreateFromTemplate(0x5F);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x146B), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x146B), 0, 0, 0);
     D2WinControlStrc* pList = MAINMENUS_CreateFromTemplate(0x60);
     int nOld = D2Win_10127_SetFont(5);
     int nValue = FONT_GetFontHeight();
     D2Win_10127_SetFont(nOld);
-    sub_004FC9B0_SetText(pList, D2LANG_GetStringFromTblIndex(0x146C), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pList), D2LANG_GetStringFromTblIndex(0x146C), 0, 0, 0);
     TEXTBOX_SetLineGaps(static_cast<D2WinTextBoxStrc*>(pList), nValue / -10, 0);
     pControl = MAINMENUS_CreateFromTemplate(0x61);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x146D), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x146D), 0, 0, 0);
     TEXTBOX_SetLineGaps(static_cast<D2WinTextBoxStrc*>(pControl), nValue / -10, 0);
     pControl = MAINMENUS_CreateFromTemplate(0x62);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B77), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B77), 0, 0, 0);
 }
 
 // 0x004326F0
@@ -3641,7 +3641,7 @@ int __stdcall MAINMENUS_CloseBox(int nArg)
 // 0x00432EF0
 extern "C" void __cdecl MAINMENUS_ConfigureLanguageLayout()
 {
-    if (sub_00525150_Language() == 9)
+    if (STRTABLE_GetLanguage() == 9)
     {
         gatControlTemplates[0x51].nY = 0x9B;
         gatControlTemplates[0x1A].nY = 0x14E;
@@ -4309,7 +4309,7 @@ void __cdecl MAINMENUS_BuildRealmList()
 // 0x004341F0
 int __stdcall MAINMENUS_CheckCreditsEnd(int nArg)
 {
-    if (gnListPos <= sub_004FB950_GetFirstVisible(gpCreditsList) + 10)
+    if (gnListPos <= TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpCreditsList)) + 10)
         MAINMENUS_ShowMainMenu();
     return 1;
 }
@@ -4326,8 +4326,8 @@ int __cdecl MAINMENUS_PromptPlayDisc()
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl2, 1);
     pControl = MAINMENUS_CreateFromTemplate(0xD9);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1430), 0, 0, 0);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1431), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1430), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1431), 0, 0, 0);
     gnFlag_007798D0 = 0;
     gnFlag_007798D4 = 0;
     gpfnArchiveLoader2 = (void*)ARCHIVE_LoadExpansionArchives;
@@ -4471,7 +4471,7 @@ int __stdcall MAINMENUS_CreateGatewayScreen(int nUnused)
     {
         TEXTBOX_AddAnsiText(gpGatewayList, pGateways->Name(i));
     }
-    int nFirst = sub_004FB950_GetFirstVisible(gpGatewayList);
+    int nFirst = TEXTBOX_GetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGatewayList));
     int nVisible = TEXTBOX_GetVisibleLineCount(static_cast<D2WinTextBoxStrc*>(gpGatewayList));
     int nLine = nCur - 1;
     if (nLine < nFirst || nLine - nFirst > nVisible)
@@ -5001,16 +5001,16 @@ create:
     if (!FOG_IsExpansion())
     {
         pControl = MAINMENUS_CreateControl(0x1F);
-        sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1454), 0, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1454), 0, 0, 0);
     }
     pControl = MAINMENUS_CreateControl(0x20);
-    sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1455), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x1455), 0, 0, 0);
     gpAccountEdit = MAINMENUS_CreateControl(0x22);
-    sub_004FDD50_SetMaxLength(gpAccountEdit, 0x10);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), 0x10);
     EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), MAINMENUS_OnLoginChanged);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), MAINMENUS_IsRestrictedChar);
     gpPasswordEdit = MAINMENUS_CreateControl(0x23);
-    sub_004FDD50_SetMaxLength(gpPasswordEdit, 0xD);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), 0xD);
     EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), MAINMENUS_OnLoginChanged);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), sub_0042FE60_FilterChar);
     if (SRegLoadString("Diablo II", "Last BNet", 0, szAccount, 0x400))
@@ -5020,8 +5020,8 @@ create:
     }
     else
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
-    sub_004FDDD0_LinkTab(gpAccountEdit, gpPasswordEdit);
-    sub_004FDDD0_LinkTab(gpPasswordEdit, gpAccountEdit);
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), static_cast<D2WinEditBoxStrc*>(gpPasswordEdit));
+    D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
     MAINMENUS_CreateControl(0x24);
     MAINMENUS_CreateControl(0x25);
     gpControl_00779594 = MAINMENUS_CreateControl(0x26);
@@ -5050,36 +5050,36 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
     gpTextControl1 = MAINMENUS_CreateControl(0xC5);
     gpTextControl2 = MAINMENUS_CreateControl(0xC6);
     D2WinControlStrc* pTitle = MAINMENUS_CreateControl(0xAE);
-    sub_004FC9B0_SetText(pTitle, D2LANG_GetStringFromTblIndex(0x1407), 0, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pTitle), D2LANG_GetStringFromTblIndex(0x1407), 0, 0, 0);
 
     if (gnLaunchMode == 1)
     {
         gpControl_0077933C = MAINMENUS_CreateControl(0xC7);
         TEXTBOX_SetLineGaps(static_cast<D2WinTextBoxStrc*>(gpControl_0077933C), -6, 0);
-        sub_004FC9B0_SetText(gpControl_0077933C, D2LANG_GetStringFromTblIndex(0x2B87), 1, 0, 0);
-        sub_004FC9B0_SetText(gpControl_0077933C, D2LANG_GetStringFromTblIndex(0x2B88), 1, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_0077933C), D2LANG_GetStringFromTblIndex(0x2B87), 1, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_0077933C), D2LANG_GetStringFromTblIndex(0x2B88), 1, 0, 0);
     }
 
     CONTROL_SetEscapeButton(MAINMENUS_CreateControl(0xAF));
     gpControl_00779598 = MAINMENUS_CreateControl(0xC8);
     gpControl_007795CC = MAINMENUS_CreateControl(0xC9);
-    sub_004FC9B0_SetText(gpControl_007795CC, D2LANG_GetStringFromTblIndex(0x1405), 4, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_007795CC), D2LANG_GetStringFromTblIndex(0x1405), 4, 0, 0);
     gpNameEdit = MAINMENUS_CreateControl(0xCC);
-    sub_004FDD50_SetMaxLength(gpNameEdit, 0x10);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpNameEdit), 0x10);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpNameEdit), MAINMENUS_FilterNameChar);
     EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpNameEdit), MAINMENUS_OnNameChanged);
 
     if (FOG_IsExpansion())
     {
         gpControl_00779568 = MAINMENUS_CreateControl(0xD3);
-        sub_004FC9B0_SetText(gpControl_00779568, D2LANG_GetStringFromTblIndex(0x58CB), 4, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_00779568), D2LANG_GetStringFromTblIndex(0x58CB), 4, 0, 0);
         CONTROL_SetVisible(gpControl_00779568, 0);
         gpControl_007795C8 = MAINMENUS_CreateControl(0xD4);
         CONTROL_SetVisible(gpControl_007795C8, 0);
         gpControl_007795B4 = MAINMENUS_CreateControl(0xD5);
         CONTROL_SetVisible(gpControl_007795B4, 0);
         gpControl_007795B0 = MAINMENUS_CreateControl(0xBD);
-        sub_004FC9B0_SetText(gpControl_007795B0, D2LANG_GetStringFromTblIndex(0x1406), 4, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_007795B0), D2LANG_GetStringFromTblIndex(0x1406), 4, 0, 0);
         gpControl_007795C4 = MAINMENUS_CreateControl(0xBE);
         if (gnLaunchMode == 1)
         {
@@ -5098,7 +5098,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
     else
     {
         gpControl_007795B0 = MAINMENUS_CreateControl(0xCA);
-        sub_004FC9B0_SetText(gpControl_007795B0, D2LANG_GetStringFromTblIndex(0x1406), 4, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_007795B0), D2LANG_GetStringFromTblIndex(0x1406), 4, 0, 0);
         gpControl_007795C4 = MAINMENUS_CreateControl(0xCB);
         if (gnLaunchMode == 1)
         {
@@ -5117,7 +5117,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
 
     if (gnLaunchMode == 1)
     {
-        sub_004FC9B0_SetText(gpControl_007795B8, D2LANG_GetStringFromTblIndex(0x2AAF), 4, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_007795B8), D2LANG_GetStringFromTblIndex(0x2AAF), 4, 0, 0);
     }
 
     gpOkButton = MAINMENUS_CreateControl(0xB0);
@@ -5204,13 +5204,13 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
         if (gpFuncTable->pfnIsSocketConnected())
         {
             gnLaunchMode = 1;
-            sub_004F90A0(1);
+            D2WIN_SetResolution(1);
             CHARSEL_InitCharSelectScreen();
         }
         else
         {
             gnLaunchMode = 1;
-            sub_004F90A0(1);
+            D2WIN_SetResolution(1);
             MAINMENUS_ShowLoginScreen();
         }
     }
@@ -5219,13 +5219,13 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
         if (gpFuncTable->pfnIsSocketConnected())
         {
             gnLaunchMode = 3;
-            sub_004F90A0(1);
+            D2WIN_SetResolution(1);
             CHARSEL_InitCharSelectScreen();
         }
         else
         {
             gnLaunchMode = 3;
-            sub_004F90A0(1);
+            D2WIN_SetResolution(1);
             MAINMENUS_ShowLoginScreen();
         }
     }
@@ -5233,7 +5233,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
     {
         CHARSEL_InitFuncTable(gpLaunchRecord);
         gnLaunchMode = 2;
-        sub_004F90A0(1);
+        D2WIN_SetResolution(1);
 // build: symbol ?CHARSEL_CreateTcpIpScreen@* 0x0042FFE0
         CHARSEL_CreateTcpIpScreen();
     }
@@ -5246,7 +5246,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
             SRegLoadValue("Diablo II", "Skip To Open", 0, &nValue);
             gpLaunchRecord->bRegistryMode = 0;
             gpLaunchRecord->bIntroPlayed = 1;
-            sub_004F90A0(1);
+            D2WIN_SetResolution(1);
             WINDOW_CenterWindow(1);
             gnLaunchMode = nValue ? 3 : 1;
             MAINMENUS_ShowLoginScreen();
@@ -5256,7 +5256,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
             if (!gpLaunchRecord->bIntroPlayed)
             {
                 gnLaunchMode = 0;
-                sub_004F90A0(1);
+                D2WIN_SetResolution(1);
                 WINDOW_CenterWindow(1);
                 MAINMENUS_PlayIntroVideos();
                 gpLaunchRecord->bIntroPlayed = 1;
@@ -5264,7 +5264,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
             else
             {
                 gnLaunchMode = 0;
-                sub_004F90A0(1);
+                D2WIN_SetResolution(1);
                 MAINMENUS_ShowMainMenu();
             }
         }
@@ -5281,7 +5281,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
 // build: symbol ?STRTABLE_UnloadStringTables@* 0x00524E40
     STRTABLE_UnloadStringTables();
     memset(gpLaunchRecord->adwSecret, 0, sizeof(gpLaunchRecord->adwSecret));
-    sub_004FA550();
+    D2WIN_Shutdown();
     return gnLaunchState;
 }
 

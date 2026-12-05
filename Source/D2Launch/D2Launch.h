@@ -13,6 +13,7 @@ struct D2ConfigStrc;
 struct D2LaunchFuncsStrc;
 struct D2WinTextBoxStrc;
 struct D2WinEditBoxStrc;
+struct D2WinTimerStrc;
 struct D2WinControlStrc;
 struct Unicode;
 struct D2ConfigStrc;
@@ -59,7 +60,7 @@ void __cdecl CHARSEL_InitCharSelectScreen(); // 0x0043B080
 void __cdecl CHARSEL_ClearCancelled(); // 0x0043B820
 void __cdecl CHARSEL_DisconnectBattleNet(); // 0x0043B9A0
 void __cdecl CHARSEL_CreateBaseScreen(); // 0x0043C4F0
-void __fastcall sub_004FA550(); // 0x004FA550
+int __fastcall D2WIN_Shutdown(); // 0x004FA550
 void __cdecl ARCHIVE_UnloadExpansionArchives(); // 0x004FAD70
 void __cdecl STRTABLE_UnloadStringTables(); // 0x00524E40
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
@@ -70,7 +71,7 @@ void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 void __stdcall D2WIN_EndCutscene(int nResolution); // 0x004F9060
 void __stdcall D2WIN_SetDrawCursor(int bDrawCursor); // 0x004FA410
 void __stdcall WINDOW_OpenSmackCutscene(const char* szFile, int nResolution, void* pfFrame); // 0x004F5D90
-void __stdcall sub_004F90A0(int nResolution); // 0x004F90A0
+int __stdcall D2WIN_SetResolution(int nResolution); // 0x004F90A0
 struct D2StatusStrc
 {
     int nCode;
@@ -154,8 +155,9 @@ int __fastcall TEXTBOX_SetLineColor(D2WinTextBoxStrc* pTextBox, int nLineNum, in
 int __fastcall MAINMENUS_ConnectToRealm(const char* szName, int bFlag); // 0x00432480
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
-int __fastcall sub_004FB950_GetFirstVisible(D2WinControlStrc* pControl); // 0x004FB950
+int __fastcall TEXTBOX_GetCurrentLine(D2WinTextBoxStrc* ptTextData); // 0x004FB950
 int __fastcall sub_004FC620_GetValue(D2WinControlStrc* pControl); // 0x004FC620
+int __fastcall D2Win_10192(D2WinTextBoxStrc* ptTextData); // 0x004FC620
 int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControlList, int bDimBehind); // 0x004FA470
 int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int dwFlags, void** phFile); // 0x004192F0
 int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, unsigned int nFlags, char* szBuffer, unsigned long nBufferSize); // 0x00414E50
@@ -192,15 +194,19 @@ int __fastcall CHATDLG_WriteSaveHeader(const char* szName); // 0x0043C6B0
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl); // 0x004FB6A0
+int __fastcall TEXTBOX_ClearLines(D2WinTextBoxStrc* ptTextData); // 0x004FB6A0
 void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
+int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
 void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
 void __fastcall sub_004FD830(D2WinControlStrc* pControl); // 0x004FD830
+void __fastcall TIMER_DisableSpaceKey(D2WinTimerStrc* ptTimerData); // 0x004FD830
 void __fastcall sub_004FDA50(D2WinControlStrc* pControl); // 0x004FDA50
+void __fastcall TIMER_SetRepeating(D2WinTimerStrc* ptTimerData); // 0x004FDA50
 void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
 void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
-void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
-void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
+void __fastcall EDITBOX_SetMaxLength(D2WinEditBoxStrc* pEditBox, int nMaxLength); // 0x004FDD50
+void __fastcall D2Win_10080_EDITBOX_SetNextEditBox(D2WinEditBoxStrc* pEditBox, D2WinEditBoxStrc* hNext); // 0x004FDDD0
 int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nTime); // 0x00515F50
