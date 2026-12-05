@@ -1308,4 +1308,95 @@ void __fastcall MONSTER_GetMonsterName(D2UnitStrc* pUnit, Unicode* wszName, int 
     D2Win_10127_SetFont(nOldFont);
 }
 
-#include "gen/data/Source/D2Client/UNIT/MonUnique.inc"
+extern const D2HoverModeStrc gaHoverModes[5] = { // 0x006DA488
+    { 16, 3220 },
+    { 36, 11084 },
+    { 37, 11085 },
+    { 38, 11086 },
+    { 39, 11087 }
+};
+
+extern const int gaUModList[4] = { 1, 2, 3, 4 }; // 0x006DA4C8
+
+extern "C" const char* gData_00724D3C[15] = { // 0x00724D3C
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+UMODCALLBACK gpfnUModCallbacks[44] = { // 0x00724D78
+    0, &MONUNIQUE_SetMonsterHoverName, 0, &MONUNIQUE_InitUModLight,
+    0, 0, 0, 0,
+    (UMODCALLBACK)&MONUNIQUE_ApplyResistantMod, (UMODCALLBACK)&MONUNIQUE_ApplyResistantMod, 0, (UMODCALLBACK)&MONUNIQUE_ClearDurielFlag,
+    &MONUNIQUE_SetMonsterHoverName, 0, 0, 0,
+    &MONUNIQUE_SetMonsterHoverName, (UMODCALLBACK)&MONUNIQUE_ApplyResistantMod, (UMODCALLBACK)&MONUNIQUE_ApplyResistantMod, 0,
+    0, 0, 0, (UMODCALLBACK)&MONUNIQUE_ApplyResistantMod,
+    0, (UMODCALLBACK)&MONUNIQUE_ApplyResistantMod, &MONUNIQUE_AssignTeleportSkill, (UMODCALLBACK)&MONUNIQUE_ApplyResistantMod,
+    (UMODCALLBACK)&MONUNIQUE_ApplyResistantMod, 0, 0, 0,
+    0, 0, 0, 0,
+    &MONUNIQUE_SetMonsterHoverName, &MONUNIQUE_SetMonsterHoverName, &MONUNIQUE_SetMonsterHoverName, &MONUNIQUE_SetMonsterHoverName,
+    0, 0, 0, 0
+};
+
+D2UModCallbacksStrc gaUModCallbacks[43] = { // 0x00724E28
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0, 0, &NPCMENU_StateOverlayCross, 0, 0 } },
+    { { 0, 0, &NPCMENU_StateStartEffect, 0, 0 } },
+    { { 0, 0, &NPCMENU_StateDurielDeath, 0, 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0, 0, &NPCMENU_StateBurstOnFrame, &NPCMENU_StateBurst, 0 } },
+    { { 0, 0, &NPCMENU_StateStartEffect, 0, 0 } },
+    { { 0 } },
+    { { 0, 0, &NPCMENU_StateBurstNeutral, 0, 0 } },
+    { { 0 } },
+    { { 0, &NPCMENU_HandleUnitClassEvent, 0, 0, 0 } },
+    { { &NPCMENU_StateBurstOnFrame, 0, 0, 0, 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0, 0, 0, 0, &NPCMENU_StateMissileSplit } },
+    { { 0 } },
+    { { 0, 0, &NPCMENU_StateOverlayBurst, 0, 0 } },
+    { { 0, 0, &NPCMENU_StateOverlayAtPath, 0, 0 } },
+    { { 0, 0, &NPCMENU_StateMonOverlay, 0, 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0 } },
+    { { 0, 0, &NPCMENU_StateRequestsCallback, 0, 0 } },
+    { { 0 } },
+    { { 0, 0, &NPCMENU_StateStartEffect, 0, 0 } }
+};
+
+unsigned short gwUniqueModNameIds[44] = { // 0x00725188
+    0, 0, 0, 0, 0, 3205, 3206, 3207, 3208, 3209, 0, 0, 0, 0, 0, 0,
+    0, 3211, 3210, 0, 0, 0, 0, 0, 3217, 3212, 3214, 3213, 3215, 3216, 3218
+};

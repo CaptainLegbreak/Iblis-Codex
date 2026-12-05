@@ -1096,4 +1096,4 @@ D2DrlgStrc* __fastcall DRLGROOM_GetDrlgFromRoomEx(D2DrlgRoomStrc* pRoom)
     return pRoom->ptDrlgLevel->pDrlg;
 }
 
-#include "gen/data/Source/D2Common/DRLG/DrlgRoom.inc"
+extern "C" const unsigned char gData_006EEE11[3] = { 0 }; // 0x006EEE11

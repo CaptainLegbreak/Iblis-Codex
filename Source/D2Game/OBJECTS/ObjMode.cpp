@@ -3939,4 +3939,166 @@ extern const D2ShrineTableStrc sgcptShrineChart[24] = { // 0x006E1850
     { 0, -1, 0 }
 };
 
-#include "gen/data/Source/D2Game/OBJECTS/ObjMode.inc"
+int __fastcall OBJECTS_OperateFunction06_TowerTome(D2ObjOperateFnStrc*, int); // 0x00594E70
+int __fastcall OBJECTS_OperateFunction10_CainGibbet(D2ObjOperateFnStrc*, int); // 0x00593480
+int __fastcall OBJECTS_OperateFunction21_HoradrimMalus(D2ObjOperateFnStrc*, int); // 0x00591AC0
+int __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*, int); // 0x0059A7E0
+int __fastcall OBJECTS_OperateFunction25_StaffOrifice(D2ObjOperateFnStrc*, int); // 0x0059DC70
+int __fastcall OBJECTS_OperateFunction28_LamEsenTome(D2ObjOperateFnStrc*, int); // 0x005B7A60
+int __fastcall OBJECTS_OperateFunction39_HoradricCubeChest(D2ObjOperateFnStrc*, int); // 0x00599DF0
+int __fastcall OBJECTS_OperateFunction40_HoradricScrollChest(D2ObjOperateFnStrc*, int); // 0x00599C10
+int __fastcall OBJECTS_OperateFunction42_SanctuaryTome(D2ObjOperateFnStrc*, int); // 0x0059B970
+int __fastcall OBJECTS_OperateFunction44_SewerStairs(D2ObjOperateFnStrc*, int); // 0x005B84E0
+int __fastcall OBJECTS_OperateFunction52_DiabloSeal(D2ObjOperateFnStrc* pOp); // 0x005B5630
+int __fastcall OBJECTS_OperateFunction53_CompellingOrb(D2ObjOperateFnStrc*, int); // 0x005BB980
+int __fastcall OBJECTS_OperateFunction54_DiabloSeal(D2ObjOperateFnStrc*, int); // 0x005B6B70
+int __fastcall OBJECTS_OperateFunction55_DiabloSeal(D2ObjOperateFnStrc*, int); // 0x005B6BC0
+int __fastcall OBJECTS_OperateFunction56_DiabloSeal(D2ObjOperateFnStrc*, int); // 0x005B6C10
+int __fastcall OBJECTS_OperateFunction57_KhalimChest(D2ObjOperateFnStrc*, int); // 0x005B8860
+int __fastcall OBJECTS_OperateFunction58_KhalimChest(D2ObjOperateFnStrc*, int); // 0x005B8940
+int __fastcall OBJECTS_OperateFunction59_KhalimChest(D2ObjOperateFnStrc*, int); // 0x005B8A20
+int __fastcall OBJECTS_OperateFunction65_AncientsAltar(D2ObjOperateFnStrc*, int); // 0x0058D310
+int __fastcall OBJECTS_OperateFunction66_AncientsDoor(D2ObjOperateFnStrc*, int); // 0x0058D400
+int __fastcall OBJECTS_OperateFunction67_FrozenAnya(D2ObjOperateFnStrc*, int); // 0x0058ABC0
+int __fastcall OBJECTS_OperateFunction69_InvisibleAncient(D2ObjOperateFnStrc*, int); // 0x0058D5E0
+int __fastcall OBJECTS_OperateFunction70_BaalPortal(D2ObjOperateFnStrc*, int); // 0x0058E6A0
+int __fastcall OBJECTS_OperateFunction71_SummitDoor(D2ObjOperateFnStrc*, int); // 0x0058D6A0
+int __fastcall OBJECTS_OperateFunction72_LastPortal(D2ObjOperateFnStrc*, int); // 0x0058E740
+int __fastcall OBJECTS_OperateFunction73_LastLastPortal(D2ObjOperateFnStrc*, int); // 0x005B5880
+int __fastcall OBJECTS_OperateFunction32_Bank(D2ObjOperateFnStrc*, int); // 0x00564CD0
+extern "C" void __cdecl sub_00584870(); // 0x00584870
+int __fastcall OBJECTS_OperateFunction62_AncientStatue(D2ObjOperateFnStrc*, int); // 0x0058D1E0
+int __fastcall OBJECTS_OperateFunction63_AncientStatue(D2ObjOperateFnStrc*, int); // 0x0058D200
+int __fastcall OBJECTS_OperateFunction64_AncientStatue(D2ObjOperateFnStrc*, int); // 0x0058D220
+int __fastcall OBJECTS_OperateFunction09_Monolith(D2ObjOperateFnStrc*, int); // 0x00593710
+extern "C" void __cdecl sub_00593AF0(); // 0x00593AF0
+int __fastcall OBJECTS_OperateFunction41_StaffOfKingsChest(D2ObjOperateFnStrc*, int); // 0x00599CF0
+int __fastcall OBJECTS_OperateFunction49_HellForge(D2ObjOperateFnStrc* pOp); // 0x005B5C10
+extern "C" void __cdecl sub_005B8530(); // 0x005B8530
+int __fastcall OBJECTS_OperateFunction31_GidbinnDecoy(D2ObjOperateFnStrc* pOp); // 0x005B9B40
+extern "C" void __cdecl OBJMODE_ObjectTimer_Light(); // 0x00581250
+extern "C" void __cdecl OBJMODE_OpenLinkPortal(); // 0x00581410
+
+extern "C" const char gszObjModeSourceFile[22] = ".\\OBJECTS\\ObjMode.cpp"; // 0x006E1970
+
+extern const int gnChestActLevelIds[10] = { 2, 37, 41, 73, 76, 102, 104, 108, 109, 136 }; // 0x006E1988
+
+extern const EventCallbackFunction gpfnObjectEventFunctions[15] = { // 0x006E19B0
+    &OBJMODE_UpdateTrapProximity, &OBJMODE_CompleteObjectAnimation, &OBJMODE_RegenerateWell, &D2GAME_SpikeTraps,
+    &OBJMODE_DispatchTrap, &OBJMODE_ResetShrine, &OBJMODE_ExpireHoverText, &OBJMODE_HandleQuestObjectEvent,
+    (EventCallbackFunction)&OBJMODE_ObjectTimer_Light, &OBJMODE_UpdateTrappedSoul, &OBJMODE_DropJungleStashItems, (EventCallbackFunction)&OBJMODE_OpenLinkPortal,
+    0, 0, 0
+};
+
+ObjTrapHandlerFunction sgObjectTrapHandlers[10] = { // 0x00732CEC
+    0, &D2GAME_OBJECTS_TrapHandler1, &D2GAME_OBJECTS_TrapHandler2_6, &D2GAME_OBJECTS_TrapHandler3,
+    &D2GAME_OBJECTS_TrapHandler4, &D2GAME_OBJECTS_TrapHandler5_7, &D2GAME_OBJECTS_TrapHandler2_6, &D2GAME_OBJECTS_TrapHandler5_7,
+    &D2GAME_OBJECTS_TrapHandler8_9, &D2GAME_OBJECTS_TrapHandler8_9
+};
+
+int gnObjectTrapHandlerCount = 10; // 0x00732D14
+
+ObjOperateFunction gpfnObjOperateFunctions[101] = { // 0x00732D18
+    0,
+    &OBJECTS_OperateFunction01_Casket,
+    &OBJECTS_OperateFunction02_Shrine,
+    &OBJECTS_OperateFunction03_Urn_Basket_Jar,
+    &OBJECTS_OperateFunction04_Chest,
+    &OBJECTS_OperateFunction05_Barrel,
+    &OBJECTS_OperateFunction06_TowerTome,
+    (ObjOperateFunction)&OBJECTS_OperateFunction07_ExplodingBarrel,
+    (ObjOperateFunction)&OBJECTS_OperateFunction08_Door,
+    &OBJECTS_OperateFunction09_Monolith,
+    &OBJECTS_OperateFunction10_CainGibbet,
+    &OBJECTS_OperateFunction11_Torch,
+    (ObjOperateFunction)&sub_00593AF0,
+    &OBJECTS_OperateFunction13_TorchTiki,
+    &OBJECTS_OperateFunction14_Corpse,
+    (ObjOperateFunction)&sub_00584870,
+    &OBJECTS_OperateFunction16_TrapDoor,
+    &OBJECTS_OperateFunction17_Obelisk,
+    &OBJECTS_OperateFunction18_SecretDoor,
+    &OBJECTS_OperateFunction19_ArmorStand,
+    &OBJECTS_OperateFunction20_WeaponRack,
+    &OBJECTS_OperateFunction21_HoradrimMalus,
+    &OBJECTS_OperateFunction22_Well,
+    &OBJECTS_OperateFunction23_Waypoint,
+    &OBJECTS_OperateFunction24_TaintedSunAltar,
+    &OBJECTS_OperateFunction25_StaffOrifice,
+    &OBJECTS_OperateFunction26_BookShelf,
+    &OBJECTS_OperateFunction27_TeleportPad,
+    &OBJECTS_OperateFunction28_LamEsenTome,
+    &OBJECTS_OperateFunction29_SlimeDoor,
+    &OBJECTS_OperateFunction30_ExplodingChest,
+    (ObjOperateFunction)&OBJECTS_OperateFunction31_GidbinnDecoy,
+    &OBJECTS_OperateFunction32_Bank,
+    &OBJECTS_OperateFunction33_WirtsBody,
+    &OBJECTS_OperateFunction34_ArcaneSanctuaryPortal,
+    0,
+    0,
+    0,
+    0,
+    &OBJECTS_OperateFunction39_HoradricCubeChest,
+    &OBJECTS_OperateFunction40_HoradricScrollChest,
+    &OBJECTS_OperateFunction41_StaffOfKingsChest,
+    &OBJECTS_OperateFunction42_SanctuaryTome,
+    &OBJECTS_OperateFunction43_DurielPortal,
+    &OBJECTS_OperateFunction44_SewerStairs,
+    (ObjOperateFunction)&sub_005B8530,
+    &OBJECTS_OperateFunction46_HellGatePortal,
+    (ObjOperateFunction)&OBJECTS_OperateFunction47_Stair,
+    &OBJECTS_OperateFunction48_TrappedSoul,
+    (ObjOperateFunction)&OBJECTS_OperateFunction49_HellForge,
+    &OBJECTS_OperateFunction50_Stair,
+    &OBJECTS_OperateFunction51_JungleStash,
+    (ObjOperateFunction)&OBJECTS_OperateFunction52_DiabloSeal,
+    &OBJECTS_OperateFunction53_CompellingOrb,
+    &OBJECTS_OperateFunction54_DiabloSeal,
+    &OBJECTS_OperateFunction55_DiabloSeal,
+    &OBJECTS_OperateFunction56_DiabloSeal,
+    &OBJECTS_OperateFunction57_KhalimChest,
+    &OBJECTS_OperateFunction58_KhalimChest,
+    &OBJECTS_OperateFunction59_KhalimChest,
+    0,
+    &OBJECTS_OperateFunction61_HarrogathMainGate,
+    &OBJECTS_OperateFunction62_AncientStatue,
+    &OBJECTS_OperateFunction63_AncientStatue,
+    &OBJECTS_OperateFunction64_AncientStatue,
+    &OBJECTS_OperateFunction65_AncientsAltar,
+    &OBJECTS_OperateFunction66_AncientsDoor,
+    &OBJECTS_OperateFunction67_FrozenAnya,
+    &OBJECTS_OperateFunction68_EvilUrn,
+    &OBJECTS_OperateFunction69_InvisibleAncient,
+    &OBJECTS_OperateFunction70_BaalPortal,
+    &OBJECTS_OperateFunction71_SummitDoor,
+    &OBJECTS_OperateFunction72_LastPortal,
+    &OBJECTS_OperateFunction73_LastLastPortal
+};
+
+int gnShrineTableCount = 24; // 0x00732EAC
+
+D2ObeliskPowerUpStrc gaObeliskPowerUps[21] = { // 0x00732EB0
+    { &OBJMODE_ObeliskPowerUp_IncreaseMana, 100, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseMana, 100, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseMana, 100, 2 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseEnergy, 5, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseEnergy, 10, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseEnergy, 15, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseDexterity, 5, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseDexterity, 10, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseDexterity, 15, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseVitality, 5, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseVitality, 10, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseVitality, 15, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseStrength, 5, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseStrength, 10, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseStrength, 15, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseHitpoints, 100, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseHitpoints, 100, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseHitpoints, 100, 2 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseSkillpoints, 3, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseSkillpoints, 6, 1 },
+    { &OBJMODE_ObeliskPowerUp_IncreaseSkillpoints, 10, 1 }
+};
+
+int gnObeliskPowerUpCount = 21; // 0x00732FAC

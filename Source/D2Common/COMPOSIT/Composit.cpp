@@ -431,4 +431,28 @@ void __stdcall D2Common_10885_COMPOSIT_unk(D2UnitStrc* hUnit, char* szPath, int*
     D2Common_10884_COMPOSIT_unk(hUnit, nClass, nAnimMode, nType, pInventory, szPath, pWeaponClassCode, bAddPathPrefix, determine);
 }
 
-#include "gen/data/Source/D2Common/COMPOSIT/Composit.inc"
+extern const char gszObjectsDir[20] = "DATA\\GLOBAL\\OBJECTS"; // 0x006E3628
+
+extern const D2CompositStrc gaWeaponClassCodeTable[13] = { // 0x006EB748
+    { 0x20736831, 2 },
+    { 0x20746831, 3 },
+    { 0x20776F62, 1 },
+    { 0x20736832, 5 },
+    { 0x20746832, 6 },
+    { 0x20736A31, 8 },
+    { 0x20746A31, 9 },
+    { 0x20737331, 10 },
+    { 0x20747331, 11 },
+    { 0x20667473, 4 },
+    { 0x20776278, 7 },
+    { 0x20317468, 12 },
+    { 0x20327468, 13 }
+};
+
+D2CompositStrc gaCompositPlayerModes[2] = { { 0x20206867, 18 }, { 0x20206867, 19 } }; // 0x00745900
+
+unsigned int gnCompositPlayerModeCount = 2; // 0x00745910
+
+D2CompositStrc gaCompositMonsterModes[1] = { { 0x20206867, 13 } }; // 0x00745914
+
+unsigned int gnCompositMonsterModeCount = 1; // 0x0074591C

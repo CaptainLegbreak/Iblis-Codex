@@ -880,4 +880,6 @@ int __fastcall MONSTER_Reinitialize(D2GameStrc* pGame, D2UnitStrc* pUnit, int nC
     return 0;
 }
 
-#include "gen/data/Source/D2Game/MONSTER/Monster.inc"
+extern const int gnHpBonusTable[9] = { 0, 0, 50, 100, 150, 200, 250, 300, 350 }; // 0x006E1590
+
+extern const int gnExperienceBonusTable[9] = { 0, 0, 50, 100, 150, 200, 250, 300, 350 }; // 0x006E15B4

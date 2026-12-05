@@ -329,4 +329,4 @@ void __cdecl RECORD_ReplayRecords()
     }
 }
 
-#include "gen/data/Source/D2Client/GAME/Record.inc"
+static D2MsgRecordChunkStrc* gpMsgRecordChunk = &gtMsgRecordChunkFirst; // 0x0070F7A0

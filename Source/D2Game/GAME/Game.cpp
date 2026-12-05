@@ -1084,7 +1084,7 @@ static void GAME_SendGameInit(D2GameStrc* pGame, D2ClientStrc* pClient)
 }
 
 // build: symbol ?gnInitSeed@* 0x00731004
-#include "gen/data/Source/D2Game/GAME/Game/gnInitSeed.inc"
+static int gnInitSeed = -1;                                                                        // 0x00731004
 
 // 0x0052C320
 void __stdcall GAME_SetInitSeed(int nInitSeed)
@@ -4253,4 +4253,82 @@ bool R0052E0F0::sub_0052E0F0_IsOpen()
     return m_pFile != 0;
 }
 
-#include "gen/data/Source/D2Game/GAME/Game.inc"
+#pragma pack(push, 1)
+struct d2data_00731018_t
+{
+    void (__stdcall* p0)(int nUnused1, int nUnused2);
+    void (__stdcall* p1)(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6, int nUnused7, int nUnused8, int nUnused9, int nUnused10, int nUnused11, int nUnused12, int nUnused13, int nUnused14, int nUnused15, int nUnused16, int nUnused17, int nUnused18);
+    void (__stdcall* p2)(int nUnused1, int nUnused2);
+    void (__stdcall* p3)(int nUnused1, int nUnused2, int nUnused3, int nUnused4);
+    void (__cdecl* p4)(void);
+    void (__stdcall* p5)(int nUnused1, int nUnused2, int nUnused3);
+    int (__stdcall* p6)(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6, int nUnused7);
+    void (__stdcall* p7)(int nUnused1);
+    void (__stdcall* p8)(int nUnused1);
+    void (__stdcall* p9)(int nUnused1, int nUnused2);
+    void (__stdcall* p10)(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5);
+    void (__stdcall* p11)(int nUnused1, int nUnused2);
+    void (__cdecl* p12)(void);
+    int (__cdecl* p13)(void);
+    void (__stdcall* p14)(int nUnused1);
+    const char* (__cdecl* p15)(void);
+    void (__stdcall* p16)(int nUnused1, int nUnused2);
+    void (__stdcall* p17)(int nUnused1, int nUnused2, int nUnused3, int nUnused4);
+    int (__cdecl* p18)(void);
+    int (__cdecl* p19)(void);
+    int (__cdecl* p20)(void);
+    void (__fastcall* p21)(void* pData);
+    const void* (__cdecl* p22)(void);
+    const void* (__cdecl* p23)(void);
+    void (__stdcall* p24)(int nUnused1, int nUnused2, int nUnused3, int nUnused4);
+};
+#pragma pack(pop)
+
+extern const char gszEmptyLoadComplete[184] = ""; // 0x006E0498
+
+extern const char gData_006E0550[24] = ""; // 0x006E0550
+
+extern const char gData_006E0568[272] = ""; // 0x006E0568
+
+int gbCheckHeartbeat = 1; // 0x00730FFC
+
+unsigned short gwGameId = 1; // 0x00731000
+
+int gdwGlobal_00731008 = 100; // 0x00731008
+
+int gbFixedCpuTargetRatio = 1; // 0x0073100C
+
+int gnTargetFrameRate = 25; // 0x00731014
+
+extern "C" struct d2data_00731018_t gtDefaultServerCallbackFunctions = { // 0x00731018
+    &GAME_DefaultCloseGame,
+    &NET_DefaultLeaveGame,
+    &GAME_DefaultGetDatabaseCharacter,
+    &NET_DefaultSaveDatabaseCharacter,
+    &NET_DefaultServerLogMessage,
+    &NET_DefaultEnterGame,
+    &NET_DefaultFindPlayerToken,
+    &GAME_DefaultSaveDatabaseGuild,
+    &GAME_DefaultUnlockDatabaseCharacter,
+    &GAME_DefaultUnusedCallback24,
+    &NET_DefaultUpdateCharacterLadder,
+    &GAME_DefaultUpdateGameInformation,
+    &GAME_DefaultGetGameServerInfo,
+    &GAME_DefaultGetValue,
+    &GAME_DefaultRelockDatabaseCharacter,
+    &GAME_DefaultLoadComplete,
+    &GAME_DefaultUnusedCallback40,
+    &GAME_DefaultUnusedCallback44,
+    &GAME_DefaultUnusedCallback48,
+    &GAME_DefaultUnusedCallback4C,
+    &GAME_DefaultUnusedCallback50,
+    &GAME_ZeroBlock8,
+    &sub_0052BF90_GetData6E0550,
+    &sub_0052BFA0_GetData6E0568,
+    &sub_0052BFB0_Stub
+};
+
+UnitDescriptionFunction gpfnGetDescription[5] = { // 0x0073107C
+    &GAME_GetPlayerDescription, &GAME_GetMonsterDescription, &GAME_GetObjectDescription, &GAME_GetItemDescription,
+    &GAME_GetMissileDescription
+};

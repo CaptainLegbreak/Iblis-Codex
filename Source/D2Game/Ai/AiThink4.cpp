@@ -9849,4 +9849,51 @@ void __fastcall AITHINK_Fn137_PutridDefiler(D2GameStrc* pGame, D2UnitStrc* pUnit
     AITACTICS_IdleInNeutralMode(pGame, pUnit, 25);
 }
 
-#include "gen/data/Source/D2Game/Ai/AiThink4.inc"
+bool __fastcall AITHINK_MapAiAction_QueueSkill1(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam, D2MapAIPathPositionStrc* pPosition); // 0x005E6F00
+bool __fastcall AITHINK_MapAiAction_QueueSkill2(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam, D2MapAIPathPositionStrc* pPosition); // 0x005E6FC0
+
+extern const D2CoordStrc gaHighPriestSkillOffsets[4] = { { -5, -5 }, { 5, -5 }, { 5, 5 }, { -5, 5 } }; // 0x006E337C
+
+extern "C" const D2CoordStrc gaDesertTurretOffsets[8] = { // 0x006E33A0
+    { 1, 1 },
+    { 0, 1 },
+    { -1, 1 },
+    { -1, 0 },
+    { -1, -1 },
+    { 0, -1 },
+    { 1, -1 },
+    { 1, 0 }
+};
+
+extern "C" const int gnDesertTurretIndices[64] = { // 0x006E33E0
+    0, 0, 1, 2, 5, 6, 7, 0, 1, 1, 1, 2, 3, 6, 7, 0,
+    1, 2, 2, 2, 3, 4, 7, 0, 1, 2, 3, 3, 3, 4, 5, 6,
+    1, 2, 3, 4, 4, 4, 5, 6, 7, 2, 3, 4, 5, 5, 5, 6,
+    7, 0, 3, 4, 5, 6, 6, 6, 7, 0, 1, 4, 5, 6, 7, 7
+};
+
+extern const int skill_choices[2][2] = { { 2, 0 }, { 4, 0 } }; // 0x006E34E0
+
+extern const unsigned char gnPetMoveDirections[8] = { 4, 3, 2, 1, 0, 7, 6, 5 }; // 0x006E34F0
+
+extern const unsigned char gnPetDirections[8] = { 4, 3, 2, 1, 0, 7, 6, 5 }; // 0x006E34F8
+
+extern "C" const unsigned char gData_006E3512[2] = { 0 }; // 0x006E3512
+
+extern const int gnCatapultSkills[5] = { 287, 288, 303, 304, 305 }; // 0x006E3514
+
+extern const int gnBaalThroneSuperUniqueIds[5] = { 61, 62, 63, 64, 65 }; // 0x006E3528
+
+extern const unsigned char gnGargoyleTrapDirectionAxis[4] = { 31, 49, 0, 17 }; // 0x006E353C
+
+extern const unsigned char gnGargoyleTrapDirectionMap[64] = { // 0x006E3540
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3,
+    3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0
+};
+
+MAPAIACTIONFN gpfnMapAiActions[7] = { // 0x00741D74
+    0, &AITHINK_MapAiAction_WalkToPosition, &AITHINK_MapAiAction_WalkToPositionOrWait, &AITHINK_MapAiAction_ForwardWalkToPosition,
+    &AITHINK_MapAiAction_QueueSkill1, &AITHINK_MapAiAction_QueueSkill2, 0
+};

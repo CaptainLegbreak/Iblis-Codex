@@ -982,7 +982,7 @@ int __cdecl UI_GetPanelSlideMode(); // 0x0045AE90
 
 void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
 
-int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS*); // 0x00498DC0
+int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
 
 void __cdecl INV_ResetEquipSounds(); // 0x0048A730
 
@@ -9988,4 +9988,236 @@ void __stdcall INV_DrawRecipeScroll()
     D2Win_10127_SetFont(nOldSize);
 }
 
-#include "gen/data/Source/D2Client/UI/inv.inc"
+extern const D2CoordStrc gSocketLayouts[48][6] = { // 0x006D91E8
+    { { 1, 1 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 2 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 3 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 4 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 1 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 2 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 3 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 4 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 1 }, { 1, 3 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 2 }, { 1, 4 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 3 }, { 1, 5 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 1 }, { 3, 1 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 1 }, { 2, 3 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 2 }, { 2, 4 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 2 }, { 2, 6 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 1 }, { 1, 3 }, { 1, 5 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 2 }, { 1, 4 }, { 1, 6 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 1 }, { 3, 1 }, { 2, 3 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 1 }, { 2, 3 }, { 2, 5 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 2 }, { 2, 4 }, { 2, 6 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 1 }, { 1, 3 }, { 1, 5 }, { 1, 7 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 1 }, { 3, 3 }, { 1, 3 }, { 3, 1 }, { 0 }, { 0 } },
+    { { 1, 2 }, { 3, 4 }, { 1, 4 }, { 3, 2 }, { 0 }, { 0 } },
+    { { 2, 1 }, { 2, 3 }, { 2, 5 }, { 2, 7 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 2, 3 }, { 1, 1 }, { 3, 5 }, { 1, 5 }, { 3, 1 }, { 0 } },
+    { { 2, 4 }, { 1, 2 }, { 3, 6 }, { 1, 6 }, { 3, 2 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
+    { { 1, 1 }, { 1, 3 }, { 1, 5 }, { 3, 1 }, { 3, 3 }, { 3, 5 } },
+    { { 1, 2 }, { 1, 4 }, { 1, 6 }, { 3, 2 }, { 3, 4 }, { 3, 6 } }
+};
+
+extern const D2PanelLabelStrc gaPanelLabels[12] = { // 0x006D9AE8
+    { 15, 0, 236, 4058 },
+    { 145, 0, 236, 4057 },
+    { 200, 0, 236, 4059 },
+    { 15, 0, 281, 4060 },
+    { 15, 0, 305, 4062 },
+    { 15, 0, 329, 4061 },
+    { 15, 0, 353, 4064 },
+    { 180, 245, 281, 4071 },
+    { 180, 245, 305, 4072 },
+    { 180, 245, 329, 4073 },
+    { 180, 245, 353, 4074 },
+    { 180, 0, 214, 4068 }
+};
+
+extern "C" const char* gData_00721DF8[15] = { // 0x00721DF8
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+int gnDialogState = 1; // 0x00721E34
+
+int gbHoverPlayerItem = 1; // 0x00721E38
+
+int gnHoverTopX = -1; // 0x00721E3C
+
+int gnHoverTopY = -1; // 0x00721E40
+
+int gnHoverBottomX = -1; // 0x00721E44
+
+int gnHoverBottomY = -1; // 0x00721E48
+
+int gnHoverCellX = -1; // 0x00721E4C
+
+int gnHoverCellY = -1; // 0x00721E50
+
+int gnStashObjectId = -1; // 0x00721E54
+
+D2BodyClickFn gaBodyClick[12] = { // 0x00721E58
+    0, &INV_ClickBodyLoc, &INV_ClickBodyLoc, &INV_ClickBodyLoc,
+    &INV_ClickRightArm, &INV_ClickLeftArm, &INV_ClickBodyLoc, &INV_ClickBodyLoc,
+    &INV_ClickBodyLoc, &INV_ClickBodyLoc, &INV_ClickBodyLoc, 0
+};
+
+D2SpeedNameStrc gaSpeedNames[6] = { // 0x00721E88
+    { 4088, { 1, 0 } },
+    { 4089, { 2, 0 } },
+    { 4090, { 3, 0 } },
+    { 4091, { 4, 0 } },
+    { 4092, { 5, 0 } },
+    { 4093, { 6, 0 } }
+};
+
+extern "C" unsigned char gData_00721EAC[4] = { 0xFE, 0x0F, 0x00, 0x00 }; // 0x00721EAC
+
+D2ItemTypeNameStrc gaItemTypeNames[15] = { // 0x00721EB0
+    { 26, 4085 },
+    { 28, 4078 },
+    { 30, 4079 },
+    { 32, 4080 },
+    { 38, 4081 },
+    { 44, 4082 },
+    { 33, 4083 },
+    { 27, 4084 },
+    { 34, 4086 },
+    { 35, 4087 },
+    { 67, 21258 },
+    { 88, 21258 },
+    { 68, 4085 },
+    { 25, 4085 },
+    { 57, 4077 }
+};
+
+int gaSpeedTable[18][5] = { // 0x00721F10
+    { 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1 },
+    { 1, 1, 2, 1, 1 },
+    { 2, 1, 2, 2, 1 },
+    { 2, 1, 2, 2, 2 },
+    { 2, 2, 3, 2, 2 },
+    { 3, 2, 3, 3, 2 },
+    { 3, 2, 3, 3, 3 },
+    { 3, 2, 4, 3, 3 },
+    { 4, 3, 4, 4, 3 },
+    { 4, 3, 4, 4, 4 },
+    { 4, 3, 5, 4, 4 },
+    { 5, 4, 5, 5, 4 },
+    { 5, 4, 5, 5, 5 },
+    { 5, 4, 5, 5, 5 },
+    { 5, 5, 5, 5, 5 },
+    { 5, 5, 5, 5, 5 }
+};
+
+int gaClassSpeedOffsets[7][2] = { { 0, 2 }, { 1, 4 }, { 1, 4 }, { 0, 3 }, { 0, 3 }, { 1, 4 }, { 0, 3 } }; // 0x00722078
+
+D2CoordStrc gtOffsetTorso = { 2, -2 }; // 0x007220B0
+
+D2CoordStrc gtOffsetBelt = { 0, -1 }; // 0x007220B8
+
+D2CoordStrc gtOffsetFeet = { -1, -4 }; // 0x007220C0
+
+D2CoordStrc gtOffsetHead = { 0, -1 }; // 0x007220C8
+
+D2CoordStrc gtOffsetGloves = { -1, -2 }; // 0x007220D0
+
+D2CoordStrc gtOffsetNeck = { 0, -1 }; // 0x007220D8
+
+D2CoordStrc gtOffsetLRing = { 0, -1 }; // 0x007220E0
+
+D2CoordStrc gtOffsetRRing = { 0, -1 }; // 0x007220E8
+
+D2CoordStrc gtOffsetRArm = { 0, -2 }; // 0x007220F0
+
+D2CoordStrc gtOffsetLArm = { 0, -2 }; // 0x007220F8
+
+D2CoordStrc gtOffsetRArmTab = { -5, 4 }; // 0x00722100
+
+D2CoordStrc gtOffsetLArmTab = { -5, 4 }; // 0x00722108
+
+D2PanelTabStrc gaNpcTabs[4] = { // 0x00722110
+    { 42, 20, 4036, 0, 0 },
+    { 121, 20, 4037, 0, 0 },
+    { 201, 20, 4037, 0, 0 },
+    { 281, 20, 4039, 0, 0 }
+};
+
+int gnNpcTabCount = 4; // 0x00722158
+
+int gnButtonRow = 3; // 0x0072215C
+
+int gnButtonCount = 4; // 0x00722160
+
+extern "C" unsigned char gData_00722164[4] = { 0xFF, 0xFF, 0xFF, 0xFF }; // 0x00722164
+
+int gaNpcButtonX[4][4] = { { 273, 0, 0, 0 }, { 169, 273, 0, 0 }, { 169, 221, 273, 0 }, { 116, 169, 221, 273 } }; // 0x00722168
+
+D2MercStatLineStrc gaMercStatLines[12] = { // 0x007221A8
+    { 0, 120, 254, 0, 13 },
+    { 0, 175, 254, 0, 12 },
+    { 0, 305, 254, 0, 30 },
+    { 0, 154, 282, 48, 0 },
+    { 0, 154, 306, 48, 2 },
+    { 0, 154, 330, 48, 21 },
+    { 0, 154, 354, 48, 31 },
+    { 0, 309, 282, 48, 39 },
+    { 0, 309, 306, 48, 43 },
+    { 0, 309, 330, 48, 41 },
+    { 0, 309, 354, 48, 45 },
+    { 210, 305, 215, 0, 6 }
+};
+
+extern "C" const char* gData_00722298[15] = { // 0x00722298
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};

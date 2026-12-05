@@ -684,4 +684,13 @@ void __fastcall DRLGLOGIC_InitializeDrlgCoordList(D2DrlgRoomStrc* pDrlgRoom, D2D
     DRLGLOGIC_MergeCoordListsWithNearRooms(pDrlgRoom);
 }
 
-#include "gen/data/Source/D2Common/DRLG/DrlgLogic.inc"
+extern "C" const D2CoordStrc gLogicDirections[4] = { { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } }; // 0x006EEE14
+
+extern "C" const int gnLogicTileFlags[26] = { // 0x006EEE38
+    0x00000017, 0x00000000, 0x00000005, 0x00000015, 0x00000011, 0x0000000F, 0x00000003, 0x00000000,
+    0x00000009, 0x00000007, 0x00000027, 0x00000000, 0x00000000, 0x00000005, 0x00000003, 0x0000001F,
+    0x0000001F, 0x0000001F, 0x0000001F, 0x0000001F, 0x0000001F, 0x0000001F, 0x0000001F, 0x0000001F,
+    0x0000001F, 0x00000000
+};
+
+extern "C" const int gnLogicTileIndex[20] = { -1, 0, 1, 2, 2, 0, 1, 3, 0, 1, 0, 1, 4, -1, 4, 0, 0, 0, 0, 0 }; // 0x006EEEA0

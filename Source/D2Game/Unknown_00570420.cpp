@@ -162,7 +162,9 @@ void __fastcall PLAYERSTATS_SetStatsForStartingAct(D2GameStrc* pGame, D2UnitStrc
     }
 }
 
-#include "gen/data/Source/D2Game/Unknown_00570420.inc"
+extern const int gnStartingActTargetLevels[5] = { 1, 15, 20, 26, 32 }; // 0x006E1520
+
+int gnActCount = 5; // 0x007326B4
 struct D2MonStatsTxt;
 
 // 0x00570870

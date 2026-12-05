@@ -658,4 +658,12 @@ void __fastcall DATATBLS_CubeMainParamLinker(char* pSrc, void* pRecord, int nOff
     }
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/HoradricCube_00668510.inc"
+extern "C" const char gszEqualComma[3] = "=,"; // 0x006EE824
+
+extern "C" const char gszComma[2] = ","; // 0x006EE82C
+
+extern "C" const char gszPandemoniumFinalePortal[28] = "Pandemonium Finale Portal"; // 0x006EE85C
+
+extern "C" const char gszPandemoniumPortal[20] = "Pandemonium Portal"; // 0x006EE878
+
+extern "C" const char gszCowPortal[12] = "Cow Portal"; // 0x006EE88C

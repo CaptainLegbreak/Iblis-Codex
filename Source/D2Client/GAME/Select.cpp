@@ -938,5 +938,15 @@ NonDoorA:
 }
 
 
-#include "gen/data/Source/D2Client/GAME/Select.inc"
+extern const int gaDirectionDY[8] = { 3, 2, 0, -2, -3, -2, 0, 2 }; // 0x006D6AF4
+
+extern const int gaDirectionDX[8] = { 0, -2, -3, -2, 0, 2, 3, 2 }; // 0x006D6B14
+
+extern const int gaAdjacentDirOffsets[7] = { 0, -1, 1, -2, 2, -3, 3 }; // 0x006D6B34
+
+int gnHoverMonClassId = 19; // 0x00711F90
+
+int gnHoverClassId = 19; // 0x00711F94
+
+int gaUnitHoverPriority[6] = { 0, 0, -6, 0, -4, 0 }; // 0x00711F98
 int gbNoPickup; // 0x007A6A90

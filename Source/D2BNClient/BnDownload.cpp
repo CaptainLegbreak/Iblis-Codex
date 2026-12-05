@@ -2653,4 +2653,6 @@ int __cdecl BNSEND_SubmitAuthCheck(); // 0x00521DC0
 
 int gnLastStatus = 255; // 0x0072FFA8
 
+extern "C" const char gszBnDownloadFile[17] = ".\\BnDownload.cpp"; // 0x006DF338
+
 #include "gen/data/Source/D2BNClient/BnDownload.inc"

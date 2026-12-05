@@ -642,4 +642,4 @@ void __fastcall EVENT_SetEventWithCallback(D2GameStrc* pGame, D2UnitStrc* pUnit,
     EVENT_ScheduleTimer(pUnit, pCallback, nCustomId, nCustomParam, pGame, nEventType, nExpireFrame);
 }
 
-#include "gen/data/Source/D2Game/GAME/Event.inc"
+extern const int gaSlotRows[6] = { 0, 1, 3, 2, 4, -1 }; // 0x006E0B9C

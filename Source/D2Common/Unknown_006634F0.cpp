@@ -199,7 +199,88 @@ int __fastcall MONSTERS_RollSeededRecord(int nSeed, D2Rolled6634F0Strc* pOut, un
     return 1;
 }
 
-#include "gen/data/Source/D2Common/Unknown_006634F0.inc"
+extern "C" const unsigned short gnHirelingDescStringIds[9] = { 0, 3371, 3372, 11090, 11088, 11089, 3377, 3376, 3375 }; // 0x006EE410
+
+extern const int gnItemSetStates[7] = { 165, 166, 167, 168, 169, 170, 0 }; // 0x006EE424
+
+extern const int gnSetMaskToBonusMappingTable[0x40] = { // 0x006EE440
+    0x00000000, 0x00000001, 0x00000001, 0x00000002, 0x00000001, 0x00000002, 0x00000002, 0x00000003,
+    0x00000001, 0x00000002, 0x00000002, 0x00000003, 0x00000002, 0x00000003, 0x00000003, 0x00000004,
+    0x00000001, 0x00000002, 0x00000002, 0x00000003, 0x00000002, 0x00000003, 0x00000003, 0x00000004,
+    0x00000002, 0x00000003, 0x00000003, 0x00000004, 0x00000003, 0x00000004, 0x00000004, 0x00000005,
+    0x00000001, 0x00000002, 0x00000002, 0x00000003, 0x00000002, 0x00000003, 0x00000003, 0x00000004,
+    0x00000002, 0x00000003, 0x00000003, 0x00000004, 0x00000003, 0x00000004, 0x00000004, 0x00000005,
+    0x00000002, 0x00000003, 0x00000003, 0x00000004, 0x00000003, 0x00000004, 0x00000004, 0x00000005,
+    0x00000003, 0x00000004, 0x00000004, 0x00000005, 0x00000004, 0x00000005, 0x00000005, 0x00000006
+};
+
+extern "C" unsigned char gData_007484C4[8] = { 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00 }; // 0x007484C4
+
+extern const int gnHirelingRollBase1[4] = { 0, 2, 4, 0 }; // 0x007484CC
+
+extern const int gnHirelingRollCount1[5] = { 2, 2, 2, 0, 6 }; // 0x007484DC
+
+extern const int gnHirelingRollBase2[4] = { 0, 2, 4, 0 }; // 0x007484F0
+
+extern const int gnHirelingRollCount2[5] = { 2, 2, 2, 0, 6 }; // 0x00748500
+
+extern const int gnHirelingRollBase3[4] = { 0, 2, 4, 0 }; // 0x00748514
+
+extern const int gnHirelingRollCount3[5] = { 2, 2, 2, 0, 12 }; // 0x00748524
+
+extern const int gnHirelingRollBase4[4] = { 0, 3, 6, 0 }; // 0x00748538
+
+extern const int gnHirelingRollCount4[4] = { 3, 3, 6, 0 }; // 0x00748548
+
+extern const D2Roll8Strc gaHirelingRollStart[4] = { { 150, 3 }, { 300, 9 }, { 600, 15 }, { 0 } }; // 0x00748558
+
+extern const D2Roll16Strc gaHirelingRoll1[6] = { // 0x00748578
+    { 0, 30, 0, 0 },
+    { 0, 60, 100, 2 },
+    { 0, 120, 0, 0 },
+    { 1, 180, 110, 3 },
+    { 0, 240, 0, 0 },
+    { 1, 400, 170, 3 }
+};
+
+extern const D2Roll16Strc gaHirelingRoll2[6] = { // 0x007485D8
+    { 0, 15, 0, 0 },
+    { 1, 45, 80, 1 },
+    { 0, 25, 0, 0 },
+    { 1, 60, 90, 2 },
+    { 0, 80, 0, 0 },
+    { 1, 150, 125, 2 }
+};
+
+extern const D2Roll24Strc gaHirelingRoll3[6] = { // 0x00748638
+    { 0, 1, 1, 3, 0, 0 },
+    { 1, 1, 2, 4, 75, 2 },
+    { 0, 1, 2, 6, 0, 0 },
+    { 1, 1, 3, 8, 125, 2 },
+    { 1, 1, 4, 10, 200, 4 },
+    { 0, 1, 3, 8, 0, 0 }
+};
+
+extern const D2Roll20Strc gaHirelingRoll4[12] = { // 0x007486C8
+    { 0 },
+    { 1, 55, 2, 0, 3371 },
+    { 2, 85, 2, 0, 3372 },
+    { 3, 0, 0, 0, 0 },
+    { 4, 65, 1, 3, 3373 },
+    { 5, 75, 1, 0, 3374 },
+    { 6, 0, 0, 2, 3375 },
+    { 7, 50, 1, 2, 3376 },
+    { 8, 0, 0, 2, 3377 },
+    { 9, 145, 1, 3, 3378 },
+    { 10, 190, 2, 3, 3379 },
+    { 11, 130, 1, 3, 3380 }
+};
+
+extern const D2Roll28Strc gaHirelingRollLevel[3] = { // 0x007487B8
+    { 0, 0, 0, 1, 1, 0, 1 },
+    { 80, 40, 25, 2, 2, 3, 2 },
+    { 120, 60, 40, 3, 3, 5, 3 }
+};
 
 // 0x00663720
 const Unicode* __fastcall MONSTERS_GetHirelingDescString(int nId)

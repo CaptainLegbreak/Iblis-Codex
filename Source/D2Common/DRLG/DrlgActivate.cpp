@@ -614,5 +614,17 @@ void __fastcall DRLGACTIVATE_RoomExSetStatus_ClientOutOfSight(D2DrlgRoomStrc* pD
 }
 
 
-#include "gen/data/Source/D2Common/DRLG/DrlgActivate.inc"
+ROOMEXSTATUSFN gRoomExSetStatus[4] = { // 0x00744384
+    &DRLGACTIVATE_RoomExSetStatus_ClientInRoom,
+    &DRLGACTIVATE_RoomExSetStatus_ClientInSight,
+    &DRLGACTIVATE_RoomExSetStatus_ClientOutOfSight,
+    &DRLGACTIVATE_RoomExSetStatus_Untile
+};
+
+ROOMEXSTATUSFN gRoomExUnsetStatus[4] = { // 0x00744394
+    &DRLGACTIVATE_RoomExStatusUnset_ClientInRoom,
+    &DRLGACTIVATE_RoomExStatusUnset_ClientInSight,
+    &DRLGACTIVATE_RoomExStatusUnset_ClientOutOfSight,
+    &DRLGACTIVATE_RoomExStatusUnset_Untile
+};
 #include "D2CommonApi.h"

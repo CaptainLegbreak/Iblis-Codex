@@ -2340,4 +2340,48 @@ void* __cdecl BNSEND_GetInfoText()
     return gszInfoText;
 }
 
+extern "C" void __cdecl BNDOWNLOAD_HandleChatEvent(); // 0x00520660
+extern "C" void __cdecl BNDOWNLOAD_HandleCreateAccount(); // 0x00520C50
+extern "C" void __cdecl BNDOWNLOAD_HandleCreateAccountEx(); // 0x00520C60
+extern "C" void __cdecl BNDOWNLOAD_HandleChangePassword(); // 0x00520C80
+extern "C" void __cdecl BNDOWNLOAD_HandleClientId(); // 0x00520CB0
+extern "C" void __cdecl BNDOWNLOAD_HandleLogonChallenge(); // 0x00520D50
+extern "C" void __cdecl BNDOWNLOAD_HandleStartAdvex(); // 0x00520D60
+extern "C" void __cdecl BNDOWNLOAD_HandleLogonChallengeEx(); // 0x00520D70
+extern "C" void __cdecl BNDOWNLOAD_HandleLogonResponse(); // 0x00520DA0
+extern "C" void __cdecl BNDOWNLOAD_HandleStatus(); // 0x00520DC0
+extern "C" void __cdecl sub_00520E50(); // 0x00520E50
+extern "C" void __cdecl BNDOWNLOAD_HandleStartVersioning(); // 0x00520F60
+extern "C" void __cdecl BNDOWNLOAD_HandlePing(); // 0x00520FC0
+extern "C" void __cdecl BNDOWNLOAD_HandleCdKeyReply(); // 0x00520FE0
+extern "C" void __cdecl BNDOWNLOAD_HandleServerList(); // 0x005210A0
+extern "C" void __cdecl BNDOWNLOAD_HandleGetChannelList(); // 0x005210C0
+extern "C" void __cdecl BNDOWNLOAD_HandleGetAdvListEx(); // 0x005210D0
+extern "C" void __cdecl BNDOWNLOAD_HandleEnterChat(); // 0x005210F0
+extern "C" void __cdecl BNDOWNLOAD_HandleGetFileTime(); // 0x00521110
+extern "C" void __cdecl BNDOWNLOAD_HandleCheckAd(); // 0x00521150
+extern "C" void __cdecl BNDOWNLOAD_HandleQueryRealms(); // 0x005211D0
+extern "C" void __cdecl BNDOWNLOAD_HandleQueryAdUrl(); // 0x005211E0
+extern "C" void __cdecl BNDOWNLOAD_HandleLogonRealmEx(); // 0x005211F0
+extern "C" void __cdecl BNDOWNLOAD_HandleReadUserData(); // 0x00521200
+extern "C" void __cdecl BNDOWNLOAD_HandleNewsInfo(); // 0x00521210
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthInfo(); // 0x00521220
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthCheck(); // 0x005212D0
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountCreate(); // 0x005215B0
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountLogon(); // 0x005216B0
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountLogonProof(); // 0x00521760
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountChange(); // 0x00521800
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountChangeProof(); // 0x005218A0
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountUpgrade(); // 0x00521950
+extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountUpgradeProof(); // 0x005219B0
+extern "C" void __cdecl BNDOWNLOAD_HandleSetEmail(); // 0x00521AB0
+extern "C" void __cdecl BNDOWNLOAD_HandleOptionalWork(); // 0x00521AC0
+extern "C" void __cdecl BNDOWNLOAD_HandleRequiredWork(); // 0x00521AE0
+extern "C" void __cdecl sub_00520C40_AlwaysOne(); // 0x00520C40
+extern "C" void __cdecl sub_005210E0_AlwaysOne(); // 0x005210E0
+
+extern "C" const char gszKernel32[13] = "kernel32.dll"; // 0x006CD6E4
+
+extern "C" const char gszSemicolon[2] = ";"; // 0x006CDA54
+
 #include "gen/data/Source/D2BNClient/BnSend.inc"

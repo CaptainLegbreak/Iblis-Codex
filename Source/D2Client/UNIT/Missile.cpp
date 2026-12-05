@@ -7742,4 +7742,203 @@ void __fastcall MISSILE_CltDoFallingSpawn(D2UnitStrc* pMissile)
 struct D2DynamicPathStrc;
 
 
-#include "gen/data/Source/D2Client/UNIT/Missile.inc"
+extern "C" void __cdecl sub_004D2610(); // 0x004D2610
+extern "C" void __cdecl sub_004D6130(); // 0x004D6130
+
+extern const int gaEffectRingOffsetY[16] = { 2, 2, 2, 1, 0, -1, -2, -2, -2, -2, -2, -1, 0, 1, 2, 2 }; // 0x006DAF08
+
+extern const int gaEffectRingOffsetX[16] = { 0, 1, 2, 2, 2, 2, 2, 1, 0, -1, -2, -2, -2, -2, -2, -1 }; // 0x006DAF48
+
+extern const int gaCltHitRingOffsetY[8] = { 0, 16, 16, 16, 0, -16, -16, -16 }; // 0x006DAF88
+
+extern const int gaCltHitRingOffsetX[8] = { 16, 16, 0, -16, -16, -16, 0, 16 }; // 0x006DAFA8
+
+extern const int gaCltHitOffsetX[8] = { 0, 1, 1, 1, 0, -1, -1, -1 }; // 0x006DAFC8
+
+extern const int gaCltHitOffsetY[8] = { 1, 1, 0, -1, -1, -1, 0, 1 }; // 0x006DAFE8
+
+extern const D2CltHitPatternStrc gaCltHitPatterns[3] = { // 0x006DB008
+    { 4, { 0, 1, 4, 5 } },
+    { 4, { 0, 2, 4, 6 } },
+    { 3, { 0, 3, 5, 0 } }
+};
+
+extern const int gaRing18OffsetY[18] = { -2, -2, 2, 5, 3, 3, 3, 2, 1, -1, -1, -2, -2, -3, -4, -3, -3, -2 }; // 0x006DB048
+
+extern const int gaRing18OffsetX[18] = { 2, -2, 0, 0, -3, 0, 3, -1, 1, -1, 2, -4, -3, -1, 0, 1, 3, 4 }; // 0x006DB090
+
+extern const int gaRing5OffsetY[5] = { 0, 0, 4, 0, -4 }; // 0x006DB0D8
+
+extern const int gaRing5OffsetX[5] = { 0, 4, 0, -4, 0 }; // 0x006DB0EC
+
+extern const int gaMissileFanTargetX[8] = { 0, 2, 2, 2, 0, -2, -2, -2 }; // 0x006DB100
+
+extern const int gaMissileFanTargetY[8] = { 2, 2, 0, -2, -2, -2, 0, 2 }; // 0x006DB120
+
+extern const int gaHitRing64OffsetY[64] = { // 0x006DB140
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29,
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
+};
+
+extern const int gaHitRing64OffsetX[64] = { // 0x006DB240
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2,
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29
+};
+
+extern const int gaRingOffsetY[64] = { // 0x006DB340
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29,
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
+};
+
+extern const int gaRingOffsetX[64] = { // 0x006DB440
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2,
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29
+};
+
+extern const int gaHitRingX[18] = { 2, -2, 0, 0, -3, 0, 3, -1, 1, -1, 2, -4, -3, -1, 0, 1, 3, 4 }; // 0x006DB540
+
+extern const int gaHitRingY[18] = { -2, -2, 2, 5, 3, 3, 3, 2, 1, -1, -1, -2, -2, -3, -4, -3, -3, -2 }; // 0x006DB588
+
+extern const int gaCltDoRingOffsetY[64] = { // 0x006DB5D0
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29,
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
+};
+
+extern const int gaCltDoRingOffsetX[64] = { // 0x006DB6D0
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2,
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29
+};
+
+extern const int gaQuadOffsetY[4] = { 0, -1, 0, 1 }; // 0x006DB7D0
+
+extern const int gaQuadOffsetX[4] = { -1, 0, 1, 0 }; // 0x006DB7E0
+
+extern "C" const unsigned char gData_006DB7F0[8] = { 0x03, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0xFF, 0xFF }; // 0x006DB7F0
+
+extern "C" const unsigned char gData_006DB7F8[80] = { // 0x006DB7F8
+    0x04, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xFD, 0xFF, 0xFF, 0xFF, 0x3A, 0x00, 0x00, 0x00,
+    0x03, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0xFF, 0xFF,
+    0xFD, 0xFF, 0xFF, 0xFF, 0x31, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00,
+    0x16, 0x00, 0x00, 0x00, 0xFD, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00,
+    0xFE, 0xFF, 0xFF, 0xFF, 0x02, 0x00, 0x00, 0x00, 0x1F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+};
+
+extern const D2CltRateStrc gaCltRateTable[6] = { // 0x006DB848
+    { 300, 25, 1 },
+    { 250, 10, 3 },
+    { 100, 8, 4 },
+    { 75, 6, 4 },
+    { 30, 4, 3 },
+    { 0, 100, 0 }
+};
+
+extern const D2CltRateStrc gaCltRateJitter[4] = { { 350, 10, 1 }, { 300, 5, 1 }, { 200, 4, 1 }, { 175, 3, 1 } }; // 0x006DB890
+
+extern "C" const unsigned char gData_006DB8C0[12] = { // 0x006DB8C0
+    0x00, 0x00, 0x00, 0x00, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+};
+
+extern const D2ScatterRateStrc gaScatterRates[4] = { { 350, 3, 5 }, { 300, 2, 3 }, { 200, 3, 2 }, { 175, 5, 1 } }; // 0x006DB8CC
+
+extern "C" const unsigned char gData_006DB8FC[12] = { // 0x006DB8FC
+    0x00, 0x00, 0x00, 0x00, 0x64, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00
+};
+
+extern const D2StormPhaseStrc gaBaalStormPhases[5] = { // 0x006DB908
+    { 420, 64, 0 },
+    { 435, 20, 1 },
+    { 470, 8, 1 },
+    { 270, 5, 1 },
+    { 0, 64, 0 }
+};
+
+extern "C" const char* gData_0072A300[15] = { // 0x0072A300
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+extern const int gaCollisionBurstMissiles[3] = { 69, 104, 105 }; // 0x0072A33C
+
+int gbMissileLights = 1; // 0x0072A348
+
+int gnCltDoFuncs = 91; // 0x0072A34C
+
+D2CltMissileModeStrc gaCltMissileModes[9] = { // 0x0072A350
+    { 0 },
+    { (D2UnitFindCallback)&MISSILE_CltCanCollideWithGoodAlignmentUnit, 0x84 },
+    { (D2UnitFindCallback)&MISSILE_CltCanCollideWithMonster, 0x104 },
+    { (D2UnitFindCallback)&MISSILE_CltCanCollideWithPlayerOrMonster, 0x184 },
+    { 0 },
+    { (D2UnitFindCallback)&MISSILE_CltCanCollideWithMonster, 0x104 },
+    { 0, 0x4 },
+    { &MISSILE_CltCanMissileDestroy, 0x40 },
+    { (D2UnitFindCallback)&MISSILE_CltCanCollideWithPlayerOrMonster, 0x185 }
+};
+
+D2CltDoFunc gpfnCltDoFuncs[91] = { // 0x0072A398
+    0, &MISSILE_CltDoCommon, &MISSILE_CltDoOnScreen, &MISSILE_CltDoFollowUp,
+    &MISSILE_CltDoParamCall, &MISSILE_CltDoSubLoop, &MISSILE_CltDoRandomTrail, &MISSILE_CltDoSeekTarget,
+    &MISSILE_CltDoTimedSubMissile, &MISSILE_CltDoLightGrow, &MISSILE_CltDoRangeSpawn, &MISSILE_CltDoFrameEndFree,
+    &MISSILE_CltDoTiming, &MISSILE_ClientMissileDo, &MISSILE_CltDoHoming, &MISSILE_CltDoHomingSubMissile,
+    &MISSILE_CltDoRandomSubMissile, &MISSILE_CltDoBurst, &MISSILE_CltDoCopySubMissile, &MISSILE_CltDoRing,
+    &MISSILE_CltDoPeriodicRetarget, &MISSILE_CltDoDelayedSpawn, &MISSILE_CltDoWeave, &MISSILE_CltDoFrameFloor,
+    &MISSILE_CltDoObjectSpawn, &MISSILE_CltDoPickSubMissile, &MISSILE_CltDoSubMissileTimers, &MISSILE_CltDoTurn,
+    &MISSILE_CltDoOwnerQuad, &MISSILE_CltDoSubMissiles, &MISSILE_CltDoScatterSub, &MISSILE_CltDoSpreadSpawn,
+    &MISSILE_CltDoRateTable, &MISSILE_CltDoRateJitterSpawn, &MISSILE_CltDoLinked, &MISSILE_CltDoPeriodicSpawn,
+    &MISSILE_CltDoScatterRate, &MISSILE_CltDoTimedSound, &MISSILE_CltDoObjectRing, &MISSILE_CltDoClearFrameWithOwner,
+    &MISSILE_CltDoOffsetMissileTimer, &MISSILE_CltDoAnimSpeedSteps, &MISSILE_CltDoFallingSpawn, &MISSILE_CltDoOwnerStep,
+    &MISSILE_CltDoOwnerSkill, &MISSILE_CltDoParamCallSub, &MISSILE_CltDoPerpendicular, &MISSILE_CltDoProgSound,
+    &MISSILE_CltDoSeededSpawn, &MISSILE_CltDoPeriodicSub, &MISSILE_CltDoVolcano, &MISSILE_CltDoTimedBurst,
+    &MISSILE_CltDoMirrorPair, &MISSILE_CltDoOwnerSubMissile, &MISSILE_CltDoEruption, &MISSILE_CltDoMissileSpray,
+    (D2CltDoFunc)&sub_004D6130, &MISSILE_CltDoOwnerTarget, &MISSILE_CltDoZigZag, &MISSILE_CltDoZRange,
+    &MISSILE_CltDoRotateTargetPoint, &MISSILE_CltDoOwnerSpawner, &MISSILE_CltDoSpawner, &MISSILE_CltDoRotateTarget,
+    &MISSILE_CltDoBaalStormMissile, &MISSILE_CltDoStateTarget, (D2CltDoFunc)&sub_004D2610, &MISSILE_CltDoTimedRequests,
+    &MISSILE_CltDoPathSubMissile
+};
+
+int gnCltHitFuncCount = 81; // 0x0072A504
+
+CLTHITFUNC gpfnCltHitFuncs[82] = { // 0x0072A508
+    0, &MISSILE_CltHitSubMissileBurst, &MISSILE_CltHitEffect, &MISSILE_CltHitTwoSubMissiles,
+    &sub_004D05E0_HitRing64, 0, 0, 0,
+    0, &MISSILE_CltHitUnit, &MISSILE_CltHitProgOverlay, 0,
+    &MISSILE_CltHitSpawnSubMissiles, &MISSILE_UpdateGuidedMissile, &MISSILE_CltHitPatternSubMissiles, 0,
+    &MISSILE_CltHitChain, 0, &MISSILE_CltHitRingSubMissiles, &MISSILE_CltHitRandomSubMissile,
+    0, 0, 0, 0,
+    &MISSILE_CltHitOwnerRequest, (CLTHITFUNC)&MISSILE_ScanAreaCreateMissiles, &MISSILE_CltHitScanArea, 0,
+    &MISSILE_CltHitForward, (CLTHITFUNC)&MISSILE_CreateChildMissile, &MISSILE_HitRing64, &MISSILE_CltHitFollowUp,
+    &MISSILE_CltHitSubMissiles, &MISSILE_CltHitScatter, &MISSILE_CltHitFlagOwner, 0,
+    &MISSILE_CltHitCollisionBurst, &MISSILE_CltHitScatterNoUnit, &MISSILE_CltHitLinkMissile, &MISSILE_CltHitRolledRequest,
+    &MISSILE_IsOwnersPet, &MISSILE_CltHitSpawnRequest, (CLTHITFUNC)&MISSILE_SpawnOwnerSubMissile, (CLTHITFUNC)&MISSILE_SpawnHellfireFragments,
+    &MISSILE_CltHitSubMissileOwner, 0, &MISSILE_CltHitSpiral, &MISSILE_CltHitBurst,
+    (CLTHITFUNC)&MISSILE_CltDoEightWaySpawn, 0, &MISSILE_CltHitParamBurst, &MISSILE_CltHitSpiralGrid,
+    &MISSILE_CltHitBurstSub, &MISSILE_CltHitLob, &MISSILE_CltHitCreateSubMissile, &MISSILE_CltHitTripleSubMissiles,
+    &MISSILE_CltHitSubMissileDir, &MISSILE_CltHitBurstNoUnit, 0, 0,
+    &MISSILE_CltHitSubMissilesWithMotion, &MISSILE_CltHitClearGlobals, (CLTHITFUNC)&MISSILE_CltDoScatterHit, (CLTHITFUNC)&MISSILE_CltHitSubMissile,
+    &MISSILE_CltHitRing
+};

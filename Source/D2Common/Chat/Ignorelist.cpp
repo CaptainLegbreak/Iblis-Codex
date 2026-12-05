@@ -2563,4 +2563,87 @@ int D2CommonIgnoreListStrc::IGNORELIST_StoreAccountAlias(char* szRaw, int nRawLe
     return 1;
 }
 
-#include "gen/data/Source/D2Common/Chat/Ignorelist.inc"
+extern "C" char gData_006F28F8[]; // 0x006F28F8
+
+#pragma pack(push, 1)
+struct d2data_0074362C_t
+{
+    unsigned char b0[24];
+    const void* p1;
+    unsigned char b2[4];
+};
+#pragma pack(pop)
+
+#pragma pack(push, 1)
+struct d2data_0074364C_t
+{
+    unsigned char b0[24];
+    const void* p1;
+    unsigned char b2[4];
+};
+#pragma pack(pop)
+
+#pragma pack(push, 1)
+struct d2data_0074366C_t
+{
+    unsigned char b0[56];
+    const void* p1;
+    unsigned char b2[4];
+};
+#pragma pack(pop)
+
+extern const char gszBangLineFormat[8] = "!%s\n"; // 0x006E62A8
+
+extern "C" struct d2data_0074362C_t gData_0074362C = { // 0x0074362C
+    {
+        0x2E, 0x3F, 0x41, 0x55, 0x4D, 0x61, 0x70, 0x70, 0x69, 0x6E, 0x67, 0x45, 0x6E, 0x74, 0x72, 0x79,
+        0x4E, 0x6F, 0x64, 0x65, 0x40, 0x40, 0x00, 0x00
+    },
+    gData_006F28F8,
+    { 0 }
+};
+#pragma comment(linker, "/alternatename:_gszTypeNameMappingEntryNode_0074362C=_gData_0074362C")
+
+extern "C" struct d2data_0074364C_t gData_0074364C = { // 0x0074364C
+    {
+        0x2E, 0x3F, 0x41, 0x55, 0x53, 0x74, 0x72, 0x69, 0x6E, 0x67, 0x45, 0x6E, 0x74, 0x72, 0x79, 0x4E,
+        0x6F, 0x64, 0x65, 0x40, 0x40, 0x00, 0x00, 0x00
+    },
+    gData_006F28F8,
+    { 0 }
+};
+#pragma comment(linker, "/alternatename:_gszTypeNameStringEntryNode_0074364C=_gData_0074364C")
+
+extern "C" struct d2data_0074366C_t gData_0074366C = { // 0x0074366C
+    {
+        0x2E, 0x3F, 0x41, 0x56, 0x3F, 0x24, 0x54, 0x53, 0x45, 0x78, 0x70, 0x6C, 0x69, 0x63, 0x69, 0x74,
+        0x4C, 0x69, 0x73, 0x74, 0x40, 0x55, 0x53, 0x74, 0x72, 0x69, 0x6E, 0x67, 0x45, 0x6E, 0x74, 0x72,
+        0x79, 0x4E, 0x6F, 0x64, 0x65, 0x40, 0x40, 0x24, 0x30, 0x3F, 0x43, 0x43, 0x43, 0x43, 0x43, 0x43,
+        0x43, 0x44, 0x40, 0x40, 0x40, 0x00, 0x00, 0x00
+    },
+    gData_006F28F8,
+    { 0 }
+};
+#pragma comment(linker, "/alternatename:_gszTypeNameStringEntryList_0074366C=_gData_0074366C")
+
+extern "C" const char gszTypeNameMappingEntryList[56] = ".?AV?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@"; // 0x007436AC
+
+extern "C" const char* gData_00743780[15] = { // 0x00743780
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+extern "C" unsigned char gData_007437BC[4] = { 0 }; // 0x007437BC

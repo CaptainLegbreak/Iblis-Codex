@@ -1881,4 +1881,4 @@ void __fastcall COLLISION_SetUnitCollisionMask(D2ActiveRoomStrc* pRoom1, int nX1
     }
 }
 
-#include "gen/data/Source/D2Common/COLLISN/Collisn.inc"
+extern "C" const char gszCollisnSourceFile[22] = ".\\COLLISN\\Collisn.cpp"; // 0x006EB730

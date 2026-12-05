@@ -91,5 +91,29 @@ void __cdecl PROFCORE_DumpAndResetProfile()
     }
 }
 
-#include "gen/data/Source/D2Common/Logging/ProfCore.inc"
+D2ProfileCounterStrc gaProfEntries[23] = { // 0x00743800
+    { "Sample", 0, 0, 0 },
+    { "Server Loop", 0, 0, 0 },
+    { "Server Display", 0, 0, 0 },
+    { "Srv Process All Games", 0, 0, 0 },
+    { "-Srv Process Game", 0, 0, 0 },
+    { "-Srv Update Clients", 0, 0, 0 },
+    { "--Srv Process Units", 0, 0, 0 },
+    { "---Srv Player Do Mode", 0, 0, 0 },
+    { "---Srv Monster Do Mode", 0, 0, 0 },
+    { "----Srv Monster Awake", 0, 0, 0 },
+    { "----Srv Monster Run AI", 0, 0, 0 },
+    { "---Com Stats Calc All Outer", 0, 0, 0 },
+    { "----Com Stats Calc All Inner", 0, 0, 0 },
+    { "----Com Stats Calc All Test", 0, 0, 0 },
+    { "Srv Send All Msgs", 0, 0, 0 },
+    { "-Srv Send Client Packets", 0, 0, 0 },
+    { "Srv Process Msgs", 0, 0, 0 },
+    { "-Process Sys Message", 0, 0, 0 },
+    { "--Srv Join Game", 0, 0, 0 },
+    { "-Process Client Message", 0, 0, 0 },
+    { "--Srv Player Process Msg", 0, 0, 0 },
+    { "Com Find Path", 0, 0, 0 },
+    { "Com Path Step", 0, 0, 0 }
+};
 #include "D2CommonApi.h"

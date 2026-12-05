@@ -967,4 +967,7 @@ static int MONSTERREGION_CanRetryPresetSpawn(int nMonsterId)
     return 1;
 }
 
-#include "gen/data/Source/D2Game/Unknown_0054DAC0.inc"
+int gnWanderingIds[1] = { 270 }; // 0x00731B2C
+
+extern "C" unsigned char gData_00731B30[16] = { 0x00, 0x01 }; // 0x00731B30
+#pragma comment(linker, "/alternatename:?gaWanderingRanges@@3PAUD2WanderingRange@@A=_gData_00731B30")

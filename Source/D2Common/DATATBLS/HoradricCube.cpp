@@ -155,4 +155,4 @@ void __fastcall DATATBLS_LoadCubeMainTxt(void* hArchive)
     gpCubeMainTxt = (D2CubeMainTxt*)DATATBLS_CompileTxt(hArchive, "cubemain", pTbl, &gnCubeMainTxtRecordCount, 0x148);
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/HoradricCube.inc"
+extern "C" const char gszExcelDirectory[18] = "DATA\\GLOBAL\\EXCEL"; // 0x006D8ED4

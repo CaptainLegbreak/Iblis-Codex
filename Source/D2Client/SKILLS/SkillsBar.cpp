@@ -897,4 +897,6 @@ int __fastcall SKILLSBAR_SkillCltDoCollide(D2UnitStrc* pUnit, int nSkillId, int 
 }
 
 
-#include "gen/data/Source/D2Client/SKILLS/SkillsBar.inc"
+extern "C" const char gszSkillsBarSourceFile[23] = ".\\SKILLS\\SkillsBar.cpp"; // 0x006DAE58
+
+extern const D2LobBracketStrc gaLobBrackets[2] = { { 27, -270, 8462 }, { 36, -72, 1224 } }; // 0x006DAE70

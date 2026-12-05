@@ -2578,4 +2578,29 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc* pUnit)
     PLAYER_PlaceOnFreeCoords(pUnit);
 }
 
-#include "gen/data/Source/D2Client/UNIT/Player.inc"
+D2StringRefStrc gaStringRefs[9] = { { 0 }, { 21, 0 }, { 19, 0 }, { 19, 0 }, { 19, 0 }, { 0 }, { 0 }, { 0 }, { 0 } }; // 0x00711DDC
+
+D2PlayerModeInfoStrc gaPlayerModeInfo[20] = { // 0x00711E00
+    { 0, 2, 0 },
+    { 0 },
+    { 1, 0, 1 },
+    { 1, 0, 1 },
+    { 0, 1, 2 },
+    { 0 },
+    { 1, 0, 1 },
+    { 2, 1, 3 },
+    { 2, 1, 3 },
+    { 0, 1, 2 },
+    { 2, 1, 3 },
+    { 2, 1, 3 },
+    { 2, 1, 3 },
+    { 0, 1, 2 },
+    { 2, 1, 3 },
+    { 2, 1, 3 },
+    { 2, 1, 3 },
+    { 0, 2, 0 },
+    { 2, 1, 3 },
+    { 1, 3, 1 }
+};
+
+int gnStringCount = 9; // 0x00711EF0

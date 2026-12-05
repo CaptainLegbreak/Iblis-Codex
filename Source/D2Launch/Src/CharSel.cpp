@@ -165,7 +165,7 @@ void* gapRowControlsX[8];                                                       
 
 D2WinControlStrc* gpControl_00779C84;                                                                       // 0x00779C84
 
-#include "gen/data/Source/D2Launch/Src/CharSel/gnSelected.inc"
+static int gnSelected = -1;                                                                                 // 0x0070CC00
 
 static D2WinControlStrc* gpCharSelectText; // 0x00779DD4
 
@@ -231,7 +231,7 @@ int __stdcall SetCurGateway(D2FuncRecordStrc* pRecord, int nIndex);             
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
-#include "gen/data/Source/D2Launch/Src/CharSel/gnSelectionA.inc"
+static int gnSelectionA = -999;                                                                             // 0x0070CC04
 #include "D2WinApi2.h"
 #include "D2BNClientApi.h"
 #include "D2WinControls.h"
@@ -536,7 +536,7 @@ int gnCharCount;                                                                
 
 static int CHARSEL_IsNotListedCode(int nValue); // 0x00438030
 
-#include "gen/data/Source/D2Launch/Src/CharSel/gnSelectionB.inc"
+static int gnSelectionB = -999;                                                                             // 0x0070CC08
 #include "D2ClientDecls.h"
 
 extern int gnCharEntryCount; // 0x00779DC4
@@ -2758,4 +2758,56 @@ static int BNSEND_MapKeyChar(unsigned char cChar)
     return gacCDKeyMap[cChar];
 }
 
-#include "gen/data/Source/D2Launch/Src/CharSel.inc"
+extern "C" const char* const gData_006D3A00[2] = { "palette\\fechar\\pal.dat", "palette\\fechar\\pal.pl2" }; // 0x006D3A00
+
+extern "C" const char* const gData_006D3A08[2] = { "palette\\sky\\pal.dat", "palette\\sky\\pal.pl2" }; // 0x006D3A08
+#pragma comment(linker, "/alternatename:_gapszSkyPalette=_gData_006D3A08")
+
+extern "C" const char* gData_0070CBC4[15] = { // 0x0070CBC4
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+int gnVisibleRows = 5; // 0x0070CC0C
+
+char gszLevelDiffText[4] = "4"; // 0x0070EBD0
+
+char gszMaxPlayersText[4] = "4"; // 0x0070EBD4
+
+int gnProgressiveStatesBottomWide = 64; // 0x007111CC
+
+int gnProgressiveStatesRight = 148; // 0x007111D0
+
+int gnProgressiveStatesBottom = 64; // 0x007111D4
+
+extern "C" const char* gData_007111D8[16] = { // 0x007111D8
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};

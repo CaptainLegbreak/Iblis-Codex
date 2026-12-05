@@ -4003,4 +4003,98 @@ int __stdcall UNITS_IsObjectInInteractRange(D2UnitStrc* pUnit, D2UnitStrc* pObje
     return nX1 >= nX - 1 && nX1 <= nX + 1 && nY1 >= nY - 1 && nY1 <= nY + 1;
 }
 
-#include "gen/data/Source/D2Common/UNITS/Units.inc"
+extern const D2AnimModeModulatorStrc gaPlayerModesAnimModulators[20] = { // 0x006E8A00
+    { 0, 0, 0, 0, 1 },
+    { 0 },
+    { 0, 1, 0, 0, 0 },
+    { 0, 1, 0, 0, 0 },
+    { 0 },
+    { 0 },
+    { 0, 1, 0, 0, 0 },
+    { 0, 0, 0, 1, 0 },
+    { 0, 0, 0, 1, 0 },
+    { 0 },
+    { 0 },
+    { 0, 0, 0, 1, 0 },
+    { 0, 0, 0, 1, 0 },
+    { 1, 0, 1, 0, 0 },
+    { 1, 0, 1, 0, 0 },
+    { 1, 0, 1, 0, 0 },
+    { 1, 0, 1, 0, 0 },
+    { 0, 0, 0, 0, 1 },
+    { 1, 0, 1, 0, 0 },
+    { 0 }
+};
+
+extern const D2AnimModeModulatorStrc gaMonModesAnimModulators[16] = { // 0x006E8B90
+    { 0, 0, 0, 0, 1 },
+    { 0 },
+    { 0, 1, 0, 0, 0 },
+    { 0 },
+    { 0, 0, 0, 1, 0 },
+    { 0, 0, 0, 1, 0 },
+    { 0 },
+    { 0 },
+    { 1, 1, 1, 0, 0 },
+    { 1, 1, 1, 0, 0 },
+    { 1, 1, 1, 0, 0 },
+    { 1, 1, 1, 0, 0 },
+    { 0, 0, 0, 0, 1 },
+    { 0 },
+    { 1, 0, 1, 0, 0 },
+    { 0, 1, 0, 0, 0 }
+};
+
+extern const D2AnimModeModulatorStrc gaMonModesAnimModulatorsExpansion[16] = { // 0x006E8CD0
+    { 0, 0, 0, 0, 1 },
+    { 0 },
+    { 0, 1, 0, 0, 0 },
+    { 0 },
+    { 0, 0, 0, 1, 0 },
+    { 0, 0, 0, 1, 0 },
+    { 0 },
+    { 0 },
+    { 1, 0, 1, 0, 0 },
+    { 1, 0, 1, 0, 0 },
+    { 1, 0, 1, 0, 0 },
+    { 1, 0, 1, 0, 0 },
+    { 0, 0, 0, 0, 1 },
+    { 0 },
+    { 1, 0, 1, 0, 0 },
+    { 0, 1, 0, 0, 0 }
+};
+
+extern "C" const unsigned char gData_006E8E22[2] = { 0 }; // 0x006E8E22
+
+extern const D2AnimModeStatBasePercentageStrc gaAnimModeStatBasePercentage[5] = { // 0x006E8E24
+    { 1, 120, 93 },
+    { 1, 120, 99 },
+    { 1, 120, 105 },
+    { 1, 120, 102 },
+    { 1, 150, 96 }
+};
+
+extern const int gaClassesWeaponFrameBonus[14][7] = { // 0x006E8E60
+    { 1, 1, 0, 0, 0, 0, 0 },
+    { 0 },
+    { 2, 2, 0, 0, 0, 0, 0 },
+    { 2, 2, 0, 0, 0, 0, 0 },
+    { 2, 2, 0, 0, 0, 0, 0 },
+    { 2, 2, 0, 0, 0, 0, 0 },
+    { 2, 2, 0, 0, 0, 0, 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 }
+};
+
+D2InventoryRecordMapStrc gaInventoryRecordMap[7] = { { 0 }, { 1, 1 }, { 2, 2 }, { 3, 3 }, { 4, 4 }, { 5, 14 }, { 6, 15 } }; // 0x00744544
+
+unsigned int gnInventoryRecordMapCount = 7; // 0x0074457C
+
+unsigned int gdwNoBlockItemCodes[1] = { 0x20686374 }; // 0x00744580
+
+unsigned int gnNoBlockItemCodeCount = 1; // 0x00744584

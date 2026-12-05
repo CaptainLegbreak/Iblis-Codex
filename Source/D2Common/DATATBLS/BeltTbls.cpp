@@ -131,4 +131,4 @@ void __stdcall DATATBLS_GetInvRectFromBeltsTxt(int nIndex, int bHigherRes, D2Inv
 }
 
 
-#include "gen/data/Source/D2Common/DATATBLS/BeltTbls.inc"
+extern "C" unsigned char gData_007463E4[4] = { 0 }; // 0x007463E4

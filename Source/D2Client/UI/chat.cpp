@@ -1923,4 +1923,88 @@ void __stdcall sub_M134_Use(const char* szText);
 
 
 
-#include "gen/data/Source/D2Client/UI/chat.inc"
+extern "C" char gData_006D7280[]; // 0x006D7280
+extern "C" char gData_006D7284[]; // 0x006D7284
+
+#pragma pack(push, 1)
+struct d2data_00712F4C_t
+{
+    unsigned char b0[8];
+    void (__stdcall* p1)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b2[8];
+    void (__stdcall* p3)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b4[8];
+    void (__stdcall* p5)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b6[8];
+    void (__stdcall* p7)(SMSGHANDLER_PARAMS* pMsg);
+};
+#pragma pack(pop)
+
+#pragma pack(push, 1)
+struct d2data_00712FA8_t
+{
+    unsigned char b0[8];
+    void (__stdcall* p1)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b2[8];
+    void (__stdcall* p3)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b4[8];
+    void (__stdcall* p5)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b6[8];
+    void (__stdcall* p7)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b8[8];
+    void (__stdcall* p9)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b10[8];
+    void (__stdcall* p11)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b12[8];
+    void (__stdcall* p13)(SMSGHANDLER_PARAMS* pMsg);
+};
+#pragma pack(pop)
+
+extern "C" const char gszBattleNetPrefix[14] = "<BattleNet>: "; // 0x006D72B0
+
+extern "C" const char gszNameAccountFormat[12] = "%s (*%s)"; // 0x006D72C0
+
+extern "C" const char gszSpace[2] = " "; // 0x006FFC44
+
+int gnChatHistoryHead = 7; // 0x00712F44
+
+int gnChatHistoryTail = 7; // 0x00712F48
+
+extern "C" struct d2data_00712F4C_t gData_00712F4C = { // 0x00712F4C
+    { 0x00, 0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00 },
+    &CHAT_OnChatChar,
+    { 0x03, 0x00, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00 },
+    &CHAT_HandleChatKeyDown,
+    { 0x03, 0x00, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00 },
+    &CHAT_HandleChatKeyDown,
+    { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x00, 0x00 },
+    &CHAT_CloseChatOnPanelClickMsg
+};
+#pragma comment(linker, "/alternatename:?gaChatHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_00712F4C")
+
+D2ChatCommandStrc gaChatCommands[3] = { { gData_006D7284, 3, 0, 0 }, { gData_006D7280, 0, 0, 1 }, { "@", 2, 1, 0 } }; // 0x00712F7C
+
+extern "C" struct d2data_00712FA8_t gData_00712FA8 = { // 0x00712FA8
+    { 0x00, 0x00, 0x00, 0x00, 0x82, 0x02, 0x00, 0x00 },
+    &CHAT_ImeNotifyMsg,
+    { 0x00, 0x00, 0x00, 0x00, 0x0F, 0x01, 0x00, 0x00 },
+    &CHAT_OnImeComposition,
+    { 0x00, 0x00, 0x00, 0x00, 0x0D, 0x01, 0x00, 0x00 },
+    &CHAT_HandleImeStartComposition,
+    { 0x00, 0x00, 0x00, 0x00, 0x0E, 0x01, 0x00, 0x00 },
+    &CHAT_ResetImeCompositionMsg,
+    { 0x00, 0x00, 0x00, 0x00, 0x84, 0x02, 0x00, 0x00 },
+    &CHAT_SetMsgHandled,
+    { 0x00, 0x00, 0x00, 0x00, 0x85, 0x02, 0x00, 0x00 },
+    &CHAT_SetMsgHandled,
+    { 0x00, 0x00, 0x00, 0x00, 0x83, 0x02, 0x00, 0x00 },
+    &CHAT_SetMsgHandled
+};
+#pragma comment(linker, "/alternatename:?gaChatInputHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_00712FA8")
+
+extern "C" char gData_00712FFC[4] = " "; // 0x00712FFC
+#pragma comment(linker, "/alternatename:_gszTokenSeparator=_gData_00712FFC")
+
+unsigned short gwBlinkDelay = 500; // 0x00713000
+
+int gnBlinkOn = 1; // 0x00713004

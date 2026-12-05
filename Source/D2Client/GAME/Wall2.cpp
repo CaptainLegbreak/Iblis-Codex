@@ -1302,4 +1302,22 @@ void __cdecl WALL2_UpdateRoomColor()
     }
 }
 
-#include "gen/data/Source/D2Client/GAME/Wall2.inc"
+s32 gVar_0072A968_Mode = 1; // 0x0072A968
+
+extern "C" const char* gData_0072A96C[15] = { // 0x0072A96C
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};

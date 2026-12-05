@@ -2730,4 +2730,213 @@ void __fastcall SKILLS_SpawnOffsetMissile(int nUnitId, int nUnused, D2UnitStrc* 
 
 
 
-#include "gen/data/Source/D2Client/SKILLS/Skills.inc"
+int __fastcall SKILLSBAR_SkillCltDoLeap(D2UnitStrc*, int, int); // 0x004C8C60
+int __fastcall SKILLSBAR_SkillCltDoLeapAttack(D2UnitStrc*, int, int); // 0x004C8ED0
+int __fastcall SKILLSBAR_SkillCltDoCollide(D2UnitStrc*, int, int); // 0x004C9320
+int __fastcall SKILLS_MissileAroundUnit(D2UnitStrc*, int, int); // 0x004C9490
+extern "C" void __cdecl sub_004C97C0(); // 0x004C97C0
+int __fastcall SKILLS_CltDoClearSeqSpeed(D2UnitStrc*, int, int); // 0x004E0A30
+int __fastcall GFXUTIL_CltDoSetAnimFrameFromCalc(D2UnitStrc*, int, int); // 0x004E0F40
+int __fastcall MISSILE_SkillDoClearTarget(D2UnitStrc*, int, int); // 0x004E1090
+extern "C" void __cdecl sub_004E1120(); // 0x004E1120
+int __fastcall SKILLS_CltDoMissilePair(D2UnitStrc*, int, int); // 0x004E1620
+int __fastcall SKILLS_SpawnSkillMissileRing(D2UnitStrc*, int, int); // 0x004E1770
+int __fastcall SKILLS_CltDoChargedMissile(D2UnitStrc*, int, int); // 0x004E1A20
+extern "C" void __cdecl PLRSKILLS_FireAtTarget(); // 0x004E1B10
+int __fastcall SKILLSMON_FireVolley(D2UnitStrc*, int, int); // 0x004E1D30
+int __fastcall SKILLSMON_ChargeFrames(D2UnitStrc*, int, int); // 0x004E1E50
+int __fastcall SKILLDESC_CltDoMissileWall(D2UnitStrc*, int, int); // 0x004E1FF0
+int __fastcall SKILLSMON_MissileRing(D2UnitStrc*, int, int); // 0x004E21D0
+int __fastcall SKILLSMON_RepeatOnTarget(D2UnitStrc*, int, int); // 0x004E2410
+int __fastcall SKILLSMON_SpreadTwoMissiles(D2UnitStrc*, int, int); // 0x004E2530
+int __fastcall SKILLDESC_CltDoFrameSteps(D2UnitStrc*, int, int); // 0x004E2630
+int __fastcall SKILLSMON_StreamAtTarget(D2UnitStrc*, int, int); // 0x004E26C0
+int __fastcall SKILLDESC_CltDoComponentMissileA(D2UnitStrc*, int, int); // 0x004E2A40
+int __fastcall SKILLDESC_CltDoComponentMissileB(D2UnitStrc*, int, int); // 0x004E2B30
+int __fastcall SKILLDESC_CltDoWeaponOrSkillMissile(D2UnitStrc*, int, int); // 0x004E2C20
+int __fastcall GFXUTIL_CltDoTest(D2UnitStrc*, int, int); // 0x004E3330
+int __fastcall MISSILE_StartMissileEffect(D2UnitStrc*, int, int); // 0x004E34E0
+int __fastcall SKILLSMON_FlankTarget(D2UnitStrc*, int, int); // 0x004E3590
+int __fastcall SKILLDESC_CltDoMissileAtTargetOffset(D2UnitStrc*, int, int); // 0x004E37C0
+int __fastcall SKILLDESC_CltDoMissileIfCollision(D2UnitStrc*, int, int); // 0x004E3910
+int __fastcall SKILLDESC_CltDoFirstMissile(D2UnitStrc*, int, int); // 0x004E3A30
+int __fastcall SKILLDESC_CltDoScatterMissile(D2UnitStrc*, int, int); // 0x004E3EB0
+int __fastcall SKILLDESC_CltDoTurnedMissile(D2UnitStrc*, int, int); // 0x004EFCF0
+int __fastcall SKILLDESC_CltDoLobMissile(D2UnitStrc*, int, int); // 0x004EFDF0
+extern "C" void __cdecl sub_004F0050(); // 0x004F0050
+int __fastcall SKILLSEMON_CltMissileRequest(D2UnitStrc*, int, int); // 0x004F03C0
+int __fastcall SKILLSEMON_CreateTargetMissile(D2UnitStrc*, int, int); // 0x004F0430
+int __fastcall SKILLSMON_SetParamTimes(D2UnitStrc*, int, int); // 0x004F0710
+extern "C" void __cdecl sub_004F0830(); // 0x004F0830
+int __fastcall SKILLSMON_TimedMissile(D2UnitStrc*, int, int); // 0x004F0B50
+int __fastcall SKILLSMON_RequestAtSkillPos(D2UnitStrc*, int, int); // 0x004F0CD0
+int __fastcall SKILLSMON_MoveToSkillPos(D2UnitStrc*, int, int); // 0x004F0E30
+int __fastcall SKILLSEMON_UpdateRiderPath(D2UnitStrc*, int, int); // 0x004F0EF0
+extern "C" void __cdecl sub_004F0F30(); // 0x004F0F30
+int __fastcall SKILLSMON_MissileFromTarget(D2UnitStrc*, int, int); // 0x004F1120
+int __fastcall SKILLDESC_CltDoMissileLine(D2UnitStrc*, int, int); // 0x004F11D0
+int __fastcall SKILLDESC_CltDoFirstMissileTurned(D2UnitStrc*, int, int); // 0x004F1370
+int __fastcall SKILLS_MissilesOnUnitsInRadius(D2UnitStrc*, int, int); // 0x004F1430
+int __fastcall SKILLDESC_CltDoMissileFanA(D2UnitStrc*, int, int); // 0x004F1850
+int __fastcall SKILLDESC_CltDoMissileFanB(D2UnitStrc*, int, int); // 0x004F18F0
+int __fastcall SKILLDESC_CltDoMissileFanC(D2UnitStrc*, int, int); // 0x004F1990
+int __fastcall SKILLS_CltDoSpray(D2UnitStrc*, int, int); // 0x004F1C80
+int __fastcall PLRSKILLS_MotionMissiles(D2UnitStrc*, int, int); // 0x004F1D80
+int __fastcall SKILLS_FireTwinCltMissiles(D2UnitStrc*, int, int); // 0x004F1F20
+int __fastcall SKILLS_CheckTargetSetFlag(D2UnitStrc*, int, int); // 0x004F2060
+int __fastcall SKILLDESC_CltDoMissileRows(D2UnitStrc*, int, int); // 0x004F2340
+int __fastcall SKILLDESC_CltDoRepeatMissile(D2UnitStrc*, int, int); // 0x004F25A0
+int __fastcall SKILLDESC_CltDoTargetMissile(D2UnitStrc*, int, int); // 0x004F2720
+int __fastcall SKILLSMON_StreamFromTarget(D2UnitStrc*, int, int); // 0x004F2790
+int __fastcall SKILLDESC_CltDoMissileScatterAtTarget(D2UnitStrc*, int, int); // 0x004F29F0
+int __fastcall SKILLDESC_CltDoUnitEffect(D2UnitStrc*, int, int); // 0x004F2E90
+int __fastcall SKILLS_CltMissileRing(D2UnitStrc*, int, int); // 0x004F2F20
+int __fastcall SKILLS_CltMissileRing2(D2UnitStrc*, int, int); // 0x004F2FE0
+int __fastcall SKILLDESC_CltDoTargetPrgOverlay(D2UnitStrc*, int, int); // 0x004F30A0
+int __fastcall SKILLDESC_CltDoPrgOverlay(D2UnitStrc*, int, int); // 0x004F31A0
+int __fastcall SKILLDESC_CltDoPositionMissile(D2UnitStrc*, int, int); // 0x004F33B0
+int __fastcall SKILLS_CltMissileBurst(D2UnitStrc*, int, int); // 0x004F3430
+int __fastcall SKILLSMON_LightAtTarget(D2UnitStrc*, int, int); // 0x004F3530
+int __fastcall SKILLDESC_CltDoParamMissile(D2UnitStrc*, int, int); // 0x004F38D0
+int __fastcall SKILLSMON_UseSkillParamsA(D2UnitStrc*, int, int); // 0x004F3C80
+int __fastcall SKILLSMON_UseSkillParamsB(D2UnitStrc*, int, int); // 0x004F3E50
+int __fastcall SKILLS_DoSkillSound(D2UnitStrc*, int, int); // 0x004F4590
+int __fastcall SKILLSMON_MissileLine(D2UnitStrc*, int, int); // 0x004F4610
+int __fastcall SKILLDESC_CltDoTargetedMissile(D2UnitStrc*, int, int); // 0x004F47B0
+int __fastcall SKILLDESC_CltDoMirrorMissiles(D2UnitStrc*, int, int); // 0x004F48F0
+int __fastcall SKILLSBAR_SkillCltStartPosition(D2UnitStrc*, int, int); // 0x004C83C0
+int __fastcall SKILLSBAR_SkillCltStartLeap(D2UnitStrc*, int, int); // 0x004C8D90
+int __fastcall SKILLSBAR_SkillCltStartRun(D2UnitStrc*, int, int); // 0x004C9120
+int __fastcall GFXUTIL_CltStartClearCollision(D2UnitStrc*, int, int); // 0x004E0BD0
+int __fastcall GFXUTIL_CltStartPathToTarget(D2UnitStrc*, int, int); // 0x004E0EB0
+int __fastcall PLRSKILLS_SkillStartMarkTarget(D2UnitStrc*, int, int); // 0x004E0FD0
+int __fastcall SKILLS_ClearTargetFlags(D2UnitStrc*, int, int); // 0x004E12D0
+int __fastcall SKILLS_SetTargetFlags(D2UnitStrc*, int, int); // 0x004E1720
+int __fastcall SKILLS_NeedTarget(D2UnitStrc*, int, int); // 0x004E1740
+int __fastcall MISSILE_SkillStartCltCalc(D2UnitStrc*, int, int); // 0x004E18F0
+extern "C" void __cdecl sub_004E2320(); // 0x004E2320
+int __fastcall GFXUTIL_CltDoMissileA(D2UnitStrc*, int, int); // 0x004E24D0
+int __fastcall MISSILE_SkillStartSpawnRing(D2UnitStrc*, int, int); // 0x004E27C0
+int __fastcall SKILLDESC_CltDoPrgState(D2UnitStrc*, int, int); // 0x004E3060
+int __fastcall MISSILE_CheckTargetInRange(D2UnitStrc*, int, int); // 0x004E3350
+int __fastcall SKILLSMON_CheckTargetRoom(D2UnitStrc*, int, int); // 0x004E39A0
+int __fastcall SKILLDESC_CltDoSoundMissile(D2UnitStrc*, int, int); // 0x004F0160
+int __fastcall SKILLDESC_CltDoDirectionMissile(D2UnitStrc*, int, int); // 0x004F01F0
+int __fastcall SKILLSMON_RequestMissile(D2UnitStrc*, int, int); // 0x004F0350
+extern "C" void __cdecl SKILLSEMON_CltMissileFan(); // 0x004F0650
+int __fastcall SKILLSMON_StartTimedState(D2UnitStrc*, int, int); // 0x004F0AB0
+int __fastcall SKILLSMON_StoreTargetPos(D2UnitStrc*, int, int); // 0x004F0C20
+int __fastcall SKILLSMON_StoreTargetInfo(D2UnitStrc*, int, int); // 0x004F0DD0
+int __fastcall SKILLS_AuraStateOverlay(D2UnitStrc*, int, int); // 0x004F1640
+int __fastcall GFXUTIL_CltDoSetParamFromCalc(D2UnitStrc*, int, int); // 0x004F20C0
+int __fastcall SKILLS_StartStateListEntry(D2UnitStrc*, int, int); // 0x004F2590
+int __fastcall SKILLSEMON_ApplyCltCalc(D2UnitStrc*, int, int); // 0x004F26D0
+int __fastcall GFXUTIL_CltDoMissileC(D2UnitStrc*, int, int); // 0x004F34D0
+int __fastcall SKILLDESC_CltStartMissileC(D2UnitStrc*, int, int); // 0x004F3810
+int __fastcall SKILLS_SetTargetPosParams(D2UnitStrc*, int, int); // 0x004F3870
+int __fastcall SKILLDESC_CltStartSetTargetParams(D2UnitStrc*, int, int); // 0x004F39A0
+int __fastcall SKILLSMON_CheckTargetRoom2(D2UnitStrc*, int, int); // 0x004F3EB0
+int __fastcall SKILLSNEC_CheckNecromancerSkill(D2UnitStrc*, int, int); // 0x004F3F50
+int __fastcall PLRSKILLS_MissileByOverlay(D2UnitStrc*, int, int); // 0x004F4000
+int __fastcall SKILLS_CanThrowCheck(D2UnitStrc*, int, int); // 0x004F4140
+int __fastcall SKILLS_ClearSkillParam(D2UnitStrc*, int, int); // 0x004F4150
+extern "C" void __cdecl sub_004F4170(); // 0x004F4170
+extern "C" void __cdecl sub_004F42E0(); // 0x004F42E0
+int __fastcall SKILLS_InitializeSkillTarget(D2UnitStrc*, int, int); // 0x004F4450
+int __fastcall SKILLSAMA_CltDoRepeatAttack(D2UnitStrc*, int, int); // 0x004F4C20
+int __fastcall SKILLSPAL_StartCharge(D2UnitStrc*, int, int); // 0x004C9B40
+int __fastcall SKILLSMON_CreateTargetMissile(D2UnitStrc*, int, int); // 0x004E3720
+int __fastcall SKILLSMON_ClearUsedSkillFlags(D2UnitStrc*, int, int); // 0x004E1E30
+int __fastcall SKILLDESC_CltDoChargedMissile(D2UnitStrc*, int, int); // 0x004F4A30
+int __fastcall SKILLDESC_CreateMissileAtTarget(D2UnitStrc*, int, int); // 0x004F4D90
+int __fastcall SKILLDESC_CanTargetHostile(D2UnitStrc*, int, int); // 0x004F2010
+int __fastcall SKILLDESC_IsAuraStateOff(D2UnitStrc*, int, int); // 0x004F23E0
+int __fastcall SKILLDESC_IsTargetPlayerOrMonster(D2UnitStrc*, int, int); // 0x004F2870
+int __fastcall GFXUTIL_CltDoResetActionFrame(D2UnitStrc*, int, int); // 0x004E0C60
+int __fastcall GFXUTIL_CltDoResetActionFrame2(D2UnitStrc*, int, int); // 0x004E12F0
+int __fastcall SKILLDESC_DecrementParam(D2UnitStrc*, int, int); // 0x004F2160
+int __fastcall GFXUTIL_SkillDoFrameOffset(D2UnitStrc*, int, int); // 0x004E0D40
+int __fastcall SKILLDESC_VolleyAtTarget(D2UnitStrc*, int, int); // 0x004E2F40
+int __fastcall SKILLDESC_MissileAtTargetUnit(D2UnitStrc*, int, int); // 0x004E3C50
+int __fastcall GFXUTIL_SkillStartPlace(D2UnitStrc*, int, int); // 0x004E0A40
+int __fastcall GFXUTIL_SetSkillTargetPos(D2UnitStrc*, int, int); // 0x004E0C90
+int __fastcall SKILLS_CastMissileBurst(D2UnitStrc*, int, int); // 0x004E1320
+
+extern const int gaRingTargetY[64] = { // 0x006DABC0
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29,
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
+};
+
+extern const int gaRingTargetX[64] = { // 0x006DACC0
+    30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+    0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+    -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2,
+    0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29
+};
+
+extern const int gaSpiralOuterY[7] = { 0, 0, 20, -20, 14, 14, -14 }; // 0x006DADC0
+
+extern "C" const unsigned char gData_006DADDC[4] = { 0xF2, 0xFF, 0xFF, 0xFF }; // 0x006DADDC
+
+extern const int gaSpiralOuterX[7] = { 20, -20, 0, 0, 14, -14, -14 }; // 0x006DADE0
+
+extern "C" const unsigned char gData_006DADFC[4] = { 0x0E, 0x00, 0x00, 0x00 }; // 0x006DADFC
+
+extern const int gaSpiralOuterB[7] = { 8, 2, 11, 4, 13, 6, 9 }; // 0x006DAE00
+
+extern const int gaSpiralInnerY[4] = { -1, -1, 1, 1 }; // 0x006DAE1C
+
+extern const int gaSpiralOuterA[7] = { 18, 20, 17, 20, 15, 19, 18 }; // 0x006DAE2C
+
+extern const int gaSpiralInnerX[4] = { -1, 1, 1, -1 }; // 0x006DAE48
+
+int gnClientSkillStartFuncs = 70; // 0x00727A8C
+
+CLIENTSKILLSTARTFN gpfnClientSkillStartFuncs[70] = { // 0x00727A90
+    0, &SKILLS_CheckWeaponStart, &SKILLS_CheckThrowStart, &SKILLS_CheckPetTarget,
+    (CLIENTSKILLSTARTFN)&sub_004C6020_AlwaysOne, &SKILLDESC_CanTargetHostile, &GFXUTIL_CltDoSetParamFromCalc, &SKILLDESC_IsAuraStateOff,
+    &SKILLS_StartStateListEntry, &SKILLSEMON_ApplyCltCalc, &SKILLDESC_IsTargetPlayerOrMonster, &SKILLS_CanThrowCheck,
+    &SKILLS_ClearSkillParam, (CLIENTSKILLSTARTFN)&sub_004F4170, (CLIENTSKILLSTARTFN)&sub_004F42E0, &SKILLDESC_CltDoPrgState,
+    &MISSILE_CheckTargetInRange, &SKILLSMON_CheckTargetRoom, &GFXUTIL_CltDoMissileC, &SKILLDESC_CltStartMissileC,
+    &SKILLS_SetTargetPosParams, &SKILLDESC_CltStartSetTargetParams, &SKILLSMON_CheckTargetRoom2, &SKILLSNEC_CheckNecromancerSkill,
+    &PLRSKILLS_MissileByOverlay, &SKILLSPAL_StartCharge, &SKILLS_TestTarget11018, &SKILLS_EvaluateClientSkillCalc,
+    &SKILLS_TestTarget11019, &SKILLSBAR_SkillCltStartPosition, &SKILLSBAR_SkillCltStartLeap, &SKILLSBAR_SkillCltStartRun,
+    &GFXUTIL_SkillStartPlace, &GFXUTIL_CltStartClearCollision, &GFXUTIL_SetSkillTargetPos, &GFXUTIL_CltStartPathToTarget,
+    &PLRSKILLS_SkillStartMarkTarget, &SKILLS_ClearTargetFlags, &SKILLS_SetTargetFlags, &SKILLS_NeedTarget,
+    &MISSILE_SkillStartCltCalc, &SKILLSMON_ClearUsedSkillFlags, (CLIENTSKILLSTARTFN)&sub_004E2320, &GFXUTIL_CltDoMissileA,
+    &MISSILE_SkillStartSpawnRing, &SKILLS_AuraStateOverlay, &SKILLDESC_CltDoSoundMissile, &SKILLDESC_CltDoDirectionMissile,
+    &SKILLSMON_RequestMissile, (CLIENTSKILLSTARTFN)&SKILLSEMON_CltMissileFan, &SKILLSMON_StoreTargetPos, &SKILLSMON_StoreTargetInfo,
+    &SKILLSMON_StartTimedState, &SKILLS_InitializeSkillTarget
+};
+
+CLIENTSKILLDOFN gpfnClientSkillDoFuncs[130] = { // 0x00727BA8
+    0, &SKILLS_UseBowOrCallTarget, &SKILLS_ThrowWeapon, &SKILLS_CheckTargetSetFlag,
+    &SKILLDESC_DecrementParam, &SKILLDESC_CltDoMissileRows, &SKILLDESC_CltDoRepeatMissile, &SKILLDESC_CltDoTargetMissile,
+    &SKILLSMON_StreamFromTarget, &SKILLDESC_CltDoMissileScatterAtTarget, &SKILLDESC_CltDoUnitEffect, &SKILLS_CltMissileRing,
+    &SKILLDESC_CltDoTargetPrgOverlay, &SKILLDESC_CltDoPrgOverlay, &SKILLDESC_CltDoPositionMissile, &SKILLS_CltMissileBurst,
+    &SKILLS_DoSkillSound, &SKILLSMON_MissileLine, &SKILLDESC_CltDoTargetedMissile, &SKILLDESC_CltDoMirrorMissiles,
+    &SKILLDESC_CltDoChargedMissile, &SKILLSAMA_CltDoRepeatAttack, &SKILLDESC_CreateMissileAtTarget, &SKILLDESC_VolleyAtTarget,
+    &GFXUTIL_CltDoTest, &MISSILE_StartMissileEffect, &SKILLSMON_FlankTarget, &SKILLSMON_CreateTargetMissile,
+    &SKILLDESC_CltDoMissileIfCollision, &SKILLDESC_CltDoFirstMissile, &SKILLSMON_LightAtTarget, &SKILLDESC_CltDoParamMissile,
+    &SKILLSMON_UseSkillParamsA, &SKILLSMON_UseSkillParamsB, &SKILLS_MissileAroundUnit, &MISSILE_SkillStartAtTargetPos,
+    &SKILLS_CreateMissileAtTarget, &SKILLS_CltDoCharge, &SKILLS_BurstTargetCorpse, &SKILLS_LeapToTarget,
+    &SKILLS_BurstSoftTargetCorpse, &SKILLS_SpawnPairAtTarget, &SKILLS_FireWeaponMissile, &SKILLSBAR_SkillCltDoLeap,
+    &SKILLSBAR_SkillCltDoLeapAttack, &SKILLSBAR_SkillCltDoCollide, &SKILLS_CltDoClearSeqSpeed, &GFXUTIL_CltDoResetActionFrame,
+    &GFXUTIL_SkillDoFrameOffset, &GFXUTIL_CltDoSetAnimFrameFromCalc, &MISSILE_SkillDoClearTarget, (CLIENTSKILLDOFN)&sub_004E1120,
+    &GFXUTIL_CltDoResetActionFrame2, &SKILLS_CastMissileBurst, &SKILLS_CltDoMissilePair, &SKILLS_SpawnSkillMissileRing,
+    &SKILLS_CltDoChargedMissile, (CLIENTSKILLDOFN)&PLRSKILLS_FireAtTarget, &SKILLSMON_FireVolley, &SKILLSMON_ChargeFrames,
+    &SKILLDESC_CltDoMissileWall, &SKILLSMON_MissileRing, &SKILLSMON_RepeatOnTarget, &SKILLSMON_SpreadTwoMissiles,
+    &SKILLDESC_CltDoFrameSteps, &SKILLSMON_StreamAtTarget, &SKILLDESC_CltDoWeaponOrSkillMissile, &SKILLDESC_CltDoMissileFanA,
+    &SKILLDESC_CltDoMissileFanB, &SKILLDESC_CltDoMissileFanC, &SKILLDESC_CltDoTurnedMissile, &SKILLDESC_CltDoLobMissile,
+    (CLIENTSKILLDOFN)&sub_004F0050, &SKILLSEMON_CltMissileRequest, &SKILLSEMON_CreateTargetMissile, &SKILLSMON_SetParamTimes,
+    (CLIENTSKILLDOFN)&sub_004F0830, &SKILLSMON_TimedMissile, &SKILLSMON_RequestAtSkillPos, &SKILLSMON_MoveToSkillPos,
+    &SKILLDESC_CltDoMissileLine, &SKILLDESC_CltDoFirstMissileTurned, &SKILLS_MissilesOnUnitsInRadius, &SKILLS_CltMissileRing2,
+    &SKILLDESC_MissileAtTargetUnit, &SKILLS_TickEvent, (CLIENTSKILLDOFN)&sub_004C97C0, &SKILLDESC_CltDoScatterMissile,
+    &SKILLSEMON_UpdateRiderPath, (CLIENTSKILLDOFN)&sub_004F0F30, &SKILLS_CltDoSpray, &SKILLS_FireTwinCltMissiles,
+    &PLRSKILLS_MotionMissiles, &SKILLSMON_MissileFromTarget, &SKILLDESC_CltDoComponentMissileA, &SKILLDESC_CltDoComponentMissileB,
+    &SKILLDESC_CltDoMissileAtTargetOffset
+};
+
+int gnClientSkillDoFuncs = 130; // 0x00727DB0

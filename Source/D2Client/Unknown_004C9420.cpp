@@ -291,4 +291,6 @@ int __fastcall SKILLS_SpawnScatterMissiles(D2UnitStrc* pUnit, int nSkillId, int 
     return 1;
 }
 
-#include "gen/data/Source/D2Client/Unknown_004C9420.inc"
+extern const int gaMissileAroundOffsetY[8] = { 2, 1, 0, -1, -2, -1, 0, 1 }; // 0x006DAE88
+
+extern const int gaMissileAroundOffsetX[8] = { 0, -1, -2, -1, 0, 1, 2, 1 }; // 0x006DAEA8

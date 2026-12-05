@@ -5367,6 +5367,226 @@ int __fastcall GAME_GetUIVarState(unsigned int nUIVar)
     return gaUIVarStates[nUIVar];
 }
 
+extern "C" void __cdecl UI_DrawLoadingScreen2(); // 0x0045FDE0
+extern "C" void __cdecl UI_DrawFrame(); // 0x00460190
+extern "C" void __cdecl WINMAIN_IgnoreMcpPacket(); // 0x0044AB70
+extern "C" void __cdecl WINMAIN_HandleMcpCharCreate(); // 0x0044ABA0
+extern "C" void __cdecl WINMAIN_HandleMcpCharLogon(); // 0x0044ABC0
+extern "C" void __cdecl WINMAIN_HandleMcpCreateGame(); // 0x0044ABE0
+extern "C" void __cdecl WINMAIN_HandleMcpJoinGame(); // 0x0044AC20
+extern "C" void __cdecl WINMAIN_HandleMcpPacket08(); // 0x0044ADF0
+extern "C" void __cdecl WINMAIN_HandleMcpPacket09(); // 0x0044AE10
+extern "C" void __cdecl WINMAIN_HandleMcpCharDelete(); // 0x0044AE30
+extern "C" void __cdecl WINMAIN_HandleMcpCharUpgrade(); // 0x0044AE60
+extern "C" void __cdecl WINMAIN_HandleMcpPacket0B(); // 0x0044AE80
+extern "C" void __cdecl WINMAIN_HandleMcpPacket0C(); // 0x0044AEA0
+extern "C" void __cdecl WINMAIN_HandleMcpPacket0E(); // 0x0044AEC0
+extern "C" void __cdecl WINMAIN_HandleMcpPacket0D(); // 0x0044AEF0
+extern "C" void __cdecl WINMAIN_HandleMcpPacket0F(); // 0x0044AF10
+extern "C" void __cdecl WINMAIN_HandleMcpServerAddress(); // 0x0044AF30
+extern "C" void __cdecl sub_0044AFC0(); // 0x0044AFC0
+extern "C" void __cdecl WINMAIN_HandleMcpMotd(); // 0x0044B120
+extern "C" void __cdecl WINMAIN_HandleMcpCreateQueue(); // 0x0044B150
+extern "C" void __cdecl WINMAIN_HandleMcpCharList(); // 0x0044B170
+extern "C" void __cdecl WINMAIN_HandleMcpCharListExpanded(); // 0x0044B180
+extern "C" void __cdecl WINMAIN_HandleMcpGameList(); // 0x0044B2D0
+extern "C" char gData_006F28F8[]; // 0x006F28F8
+extern "C" void __cdecl WINMAIN_StartSession(); // 0x0044BC30
+extern "C" void __cdecl WINMAIN_StopSession(); // 0x0044BD90
+
+#pragma pack(push, 1)
+struct d2data_006D5EE0_t
+{
+    unsigned char b0[8];
+    const void* p1;
+    const void* p2;
+    const void* p3;
+};
+#pragma pack(pop)
+
+#pragma pack(push, 1)
+struct d2data_0070F2D0_t
+{
+    unsigned char b0[8];
+    void (__stdcall* p1)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b2[8];
+    void (__stdcall* p3)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b4[8];
+    void (__stdcall* p5)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b6[8];
+    void (__stdcall* p7)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b8[8];
+    void (__stdcall* p9)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b10[8];
+    void (__stdcall* p11)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b12[8];
+    void (__stdcall* p13)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b14[8];
+    void (__stdcall* p15)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b16[8];
+    void (__stdcall* p17)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b18[8];
+    void (__stdcall* p19)(SMSGHANDLER_PARAMS* pMessage);
+};
+#pragma pack(pop)
+
+extern "C" const char gszDataGlobal[12] = "DATA\\GLOBAL"; // 0x006D4118
+
+extern "C" const char gszDataLocal[11] = "DATA\\LOCAL"; // 0x006D41A8
+
+extern "C" const char gszFormatD[3] = "%d"; // 0x006D57BC
+
+extern "C" const struct d2data_006D5EE0_t gData_006D5EE0 = { { 0x44, 0x32, 0x2E, 0x4C, 0x4E, 0x47, 0x00, 0x00 }, gszLngFileName, "Unable to start LNG manager.", "Stupid Lng.cpp error." }; // 0x006D5EE0
+#pragma comment(linker, "/alternatename:_gszLngFileName=_gData_006D5EE0")
+
+extern "C" const char* gData_0070EED0[15] = { // 0x0070EED0
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+D2ClientCallbackFn gpfnClientCallbacks[3] = { // 0x0070EF0C
+    &GAME_DrawGameView, (D2ClientCallbackFn)&UI_DrawLoadingScreen2, (D2ClientCallbackFn)&UI_DrawFrame
+};
+
+int gnState_0070EF18 = 5; // 0x0070EF18
+
+unsigned int gdwFrameTime = 40; // 0x0070EF1C
+
+int gnBetaScreenCount = 10; // 0x0070F024
+
+char gszMcpIP[260] = "207.82.87.133"; // 0x0070F130
+
+int gnLeftClickState = 16; // 0x0070F234
+
+D2BetaScreenStrc gaBetaScreens[10] = { // 0x0070F238
+    { 0, 0, 0, "screen01" },
+    { 0, 0, 0, "screen02" },
+    { 0, 0, 0, "screen03" },
+    { 0, 0, 0, "screen04" },
+    { 0, 0, 0, "screen05" },
+    { 0, 0, 0, "screen06" },
+    { 0, 0, 0, "screen07" },
+    { 0, 0, 0, "screen08" },
+    { 0, 0, 0, "screen09" },
+    { 0, 0, 0, "screen10" }
+};
+
+int gnRightClickState = 16; // 0x0070F2BC
+
+int gnClearScreenCount = 1; // 0x0070F2C0
+
+extern "C" struct d2data_0070F2D0_t gData_0070F2D0 = { // 0x0070F2D0
+    { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x00, 0x00 },
+    &GAME_HandleLeftButtonDown,
+    { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x00, 0x00 },
+    &GAME_HandleLeftButtonUp,
+    { 0x00, 0x00, 0x00, 0x00, 0x04, 0x02, 0x00, 0x00 },
+    &GAME_HandleRightButtonDown,
+    { 0x00, 0x00, 0x00, 0x00, 0x05, 0x02, 0x00, 0x00 },
+    &GAME_HandleRightButtonUp,
+    { 0x03, 0x00, 0x00, 0x00, 0x5B, 0x00, 0x00, 0x00 },
+    &GAME_SwallowMessage,
+    { 0x03, 0x00, 0x00, 0x00, 0x5C, 0x00, 0x00, 0x00 },
+    &GAME_SwallowMessage,
+    { 0x03, 0x00, 0x00, 0x00, 0x5D, 0x00, 0x00, 0x00 },
+    &GAME_SwallowMessage,
+    { 0x00, 0x00, 0x00, 0x00, 0x12, 0x01, 0x00, 0x00 },
+    &GAME_HandleSysCommand,
+    { 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00 },
+    &GAME_HandleCloseMessage,
+    { 0x00, 0x00, 0x00, 0x00, 0x1C, 0x00, 0x00, 0x00 },
+    &GAME_HandleActivateApp
+};
+
+extern "C" void (__stdcall* gData_0070F378[3])(SMSGHANDLER_PARAMS* pMsg) = { 0, 0, &GAME_HandleMouseWheel }; // 0x0070F378
+
+unsigned short gawLoadingStrings[30] = { // 0x0070F384
+    5365, 5366, 5367, 5368, 5369, 5371, 5370, 5357, 5358, 5372, 5373, 5374, 5375, 5376, 5377, 5378,
+    5379, 5380, 5381, 5360, 5364, 5363, 5362, 5361, 5359, 10101, 10102, 5370, 5371, 0
+};
+
+int gbInitHandlersResult = 1; // 0x0070F414
+
+D2InitHandlerFn gpfnInitHandlers[52] = { // 0x0070F488
+    (D2InitHandlerFn)&GAME_ApplyConfigWindow,
+    (D2InitHandlerFn)&GAME_ApplyConfigWindow,
+    (D2InitHandlerFn)&GAME_ApplyConfigWindow,
+    (D2InitHandlerFn)&GAME_ApplyConfigNoFixAspect,
+    (D2InitHandlerFn)&GAME_ApplyConfigGlide,
+    (D2InitHandlerFn)&GAME_ApplyConfigOpenGL,
+    (D2InitHandlerFn)&GAME_ApplyConfigDirectX,
+    (D2InitHandlerFn)&GAME_ApplyConfigRave,
+    (D2InitHandlerFn)&sub_0044D7C0_ApplyConfigNop,
+    (D2InitHandlerFn)&GAME_ApplyConfigGamma,
+    (D2InitHandlerFn)&GAME_ApplyConfigVSync,
+    (D2InitHandlerFn)&sub_0044D810_ApplyConfigNop,
+    (D2InitHandlerFn)&GAME_ApplyConfigGame,
+    (D2InitHandlerFn)&GAME_ApplyConfigGame,
+    (D2InitHandlerFn)&GAME_ApplyConfigGame,
+    (D2InitHandlerFn)&GAME_ApplyConfigGame,
+    (D2InitHandlerFn)&GAME_ApplyConfigGame,
+    (D2InitHandlerFn)&GAME_ApplyConfigBattleNetIP,
+    (D2InitHandlerFn)&GAME_ApplyConfigMcpIP,
+    (D2InitHandlerFn)&GAME_ApplyConfigClass,
+    (D2InitHandlerFn)&GAME_ApplyConfigClass,
+    (D2InitHandlerFn)&GAME_ApplyConfigClass,
+    (D2InitHandlerFn)&GAME_ApplyConfigClass,
+    (D2InitHandlerFn)&GAME_ApplyConfigClass,
+    (D2InitHandlerFn)&sub_0044D750_ApplyConfigNop,
+    (D2InitHandlerFn)&GAME_ApplyConfigName,
+    (D2InitHandlerFn)&GAME_ApplyConfigRealm,
+    (D2InitHandlerFn)&GAME_ApplyConfigCTemp,
+    (D2InitHandlerFn)&sub_0044D730_ApplyConfigNop,
+    (D2InitHandlerFn)&sub_0044D740_ApplyConfigNop,
+    (D2InitHandlerFn)&sub_0044D7F0_ApplyConfigNop,
+    (D2InitHandlerFn)&sub_0044D820_ApplyConfigNop,
+    (D2InitHandlerFn)&sub_0044D830_ApplyConfigNop,
+    (D2InitHandlerFn)&GAME_ApplyConfigAct,
+    (D2InitHandlerFn)&GAME_ApplyConfigLog,
+    (D2InitHandlerFn)&sub_0044D880_ApplyConfigNop,
+    (D2InitHandlerFn)&GAME_ApplyConfigNoSave,
+    (D2InitHandlerFn)&GAME_ApplyConfigSeed,
+    (D2InitHandlerFn)&GAME_ApplyConfigSetClientFlag,
+    (D2InitHandlerFn)&sub_0044D930_ApplyConfigNop,
+    (D2InitHandlerFn)&sub_0044D940_ApplyConfigNop,
+    (D2InitHandlerFn)&sub_0044D800_ApplyConfigNop,
+    (D2InitHandlerFn)&sub_0044D980_ApplyConfigNop,
+    0,
+    (D2InitHandlerFn)&sub_0044D990_ApplyConfigNop,
+    (D2InitHandlerFn)&sub_0044D950_ApplyConfigNop,
+    (D2InitHandlerFn)&GAME_ApplyConfigComInterface,
+    (D2InitHandlerFn)&GAME_ApplyConfigGame,
+    0,
+    (D2InitHandlerFn)&GAME_ApplyConfigNoCompress,
+    (D2InitHandlerFn)&GAME_ApplyConfigTxt,
+    (D2InitHandlerFn)&sub_0044D9E0_ApplyConfigNop
+};
+
+int gnLastViewY = -1; // 0x0070F558
+
+int gnLastViewX = -1; // 0x0070F55C
+
+int gnQServerThreshold = 4; // 0x0070F560
+
+D2QuestScreenStrc gaQuestScreens[2] = { { "\x08", "\x01", "A1Q1" }, { "\x14", "\x05", "A1Q5" } }; // 0x0070F85C
+
+int gnQuestScreens = 2; // 0x0070F92C
+
+int gnLineHeight = 19; // 0x007111C8
+
 #include "gen/data/Source/D2Client/GAME/Game.inc"
 // 0x00453BB0
 void __cdecl GAME_DrawEntryList()

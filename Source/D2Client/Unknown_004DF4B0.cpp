@@ -396,7 +396,22 @@ void __fastcall sub_004E4050_Nothing(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
 {
 }
 
-#include "gen/data/Source/D2Client/Unknown_004DF4B0.inc"
+extern const unsigned char gaDirection4[4] = { 49, 31, 17, 0 }; // 0x006DBA58
+
+extern const unsigned char gaDirection64To4[64] = { // 0x006DBA60
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3,
+    3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0
+};
+
+extern const int gaMissileVelocityPair[6] = { -2, -1, 0, 1, 2, 0 }; // 0x006DBAA0
+
+extern const int gaSkillRingOffsetY[16] = { 2, 2, 2, 1, 0, -1, -2, -2, -2, -2, -2, -1, 0, 1, 2, 2 }; // 0x006DBAB8
+
+extern const int gaSkillRingOffsetX[16] = { 0, 1, 2, 2, 2, 2, 2, 1, 0, -1, -2, -2, -2, -2, -2, -1 }; // 0x006DBAF8
+
+extern const int gaMissileVelocityCharged[5] = { -1, -3, -2, -1, 0 }; // 0x006DBB38
 
 // 0x004E06A0
 WardenModule::~WardenModule()

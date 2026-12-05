@@ -60,7 +60,7 @@ void __fastcall D2GAME_UpdateSummonAI(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
     pUnit->dwNodeIndex = nNodeIndex;
 }
 
-#include "gen/data/Source/D2Game/GAME/Targets.inc"
+extern "C" const char gszTargetsSourceFile[20] = ".\\GAME\\Targets.cpp"; // 0x006E2C78
 
 // 0x005B1990
 void __fastcall TARGETS_InsertUnitNode(D2GameStrc* pGame, D2UnitStrc* pUnit, int nNodeData, int nNodeIndex)

@@ -1044,4 +1044,102 @@ int __cdecl DIALOG_GetDialogList()
     return gdwGlobal_007C0E54;
 }
 
+#pragma pack(push, 1)
+struct d2data_007273F8_t
+{
+    void (__stdcall* p0)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b1[4];
+};
+#pragma pack(pop)
+
+#pragma pack(push, 1)
+struct d2data_00727404_t
+{
+    void (__stdcall* p0)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b1[8];
+    void (__stdcall* p2)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b3[8];
+    void (__stdcall* p4)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b5[8];
+    void (__stdcall* p6)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b7[8];
+    void (__stdcall* p8)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b9[8];
+    void (__stdcall* p10)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b11[8];
+    void (__stdcall* p12)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b13[8];
+    void (__stdcall* p14)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b15[8];
+    void (__stdcall* p16)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b17[8];
+    void (__stdcall* p18)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b19[8];
+    void (__stdcall* p20)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b21[8];
+    void (__stdcall* p22)(SMSGHANDLER_PARAMS* pMsg);
+    unsigned char b23[8];
+    void (__stdcall* p24)(SMSGHANDLER_PARAMS* pMsg);
+};
+#pragma pack(pop)
+
+extern "C" const char* gData_007273A8[15] = { // 0x007273A8
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+extern "C" unsigned char gData_007273F0[4] = { 0x03, 0x00, 0x00, 0x00 }; // 0x007273F0
+#pragma comment(linker, "/alternatename:?gaDialogHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_007273F0")
+
+int gnGlobal_007273F4 = 27; // 0x007273F4
+
+extern "C" struct d2data_007273F8_t gData_007273F8 = { &DIALOG_KeyMsg, { 0x03, 0x00, 0x00, 0x00 } }; // 0x007273F8
+
+int gnGlobal_00727400 = 27; // 0x00727400
+
+extern "C" struct d2data_00727404_t gData_00727404 = { // 0x00727404
+    &DIALOG_KeyMsg,
+    { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x00, 0x00 },
+    &DIALOG_LButtonUpMsg,
+    { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x00, 0x00 },
+    &DIALOG_LButtonDownMsg,
+    { 0x00, 0x00, 0x00, 0x00, 0x05, 0x02, 0x00, 0x00 },
+    &DIALOG_LButtonUpMsg,
+    { 0x00, 0x00, 0x00, 0x00, 0x04, 0x02, 0x00, 0x00 },
+    &DIALOG_LButtonDownMsg,
+    { 0x03, 0x00, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00 },
+    &DIALOG_SelectPreviousAltMsg,
+    { 0x03, 0x00, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00 },
+    &DIALOG_SelectNextAltMsg,
+    { 0x03, 0x00, 0x00, 0x00, 0x27, 0x00, 0x00, 0x00 },
+    &DIALOG_SelectPreviousMsg,
+    { 0x03, 0x00, 0x00, 0x00, 0x25, 0x00, 0x00, 0x00 },
+    &DIALOG_SelectNextMsg,
+    { 0x03, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00 },
+    &DIALOG_EnterMsg,
+    { 0x03, 0x00, 0x00, 0x00, 0x1B, 0x00, 0x00, 0x00 },
+    &ROSTERPETS_HandleDialogEscape,
+    { 0x00, 0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00 },
+    &DIALOG_KeyDownMsg,
+    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00 },
+    &DIALOG_MouseMoveMsg
+};
+
+extern "C" char gszData_00727498[20] = "dialogbackground"; // 0x00727498
+
+extern const char* gaszDialogCels[1] = { gszData_00727498 }; // 0x007274AC
+
 #include "gen/data/Source/D2Client/UI/dialog.inc"

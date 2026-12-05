@@ -1741,4 +1741,65 @@ int __fastcall SKILLDESC_GetSkillParamSix(int nSkillId)
     return pSkillsTxtRecord->dwParam[5];
 }
 
-#include "gen/data/Source/D2Client/UI/SkillDesc_004E1FF0.inc"
+extern const int gaSetMaskToBonusMappingTable[0x40] = { // 0x006DBD90
+    0x00000000, 0x00000001, 0x00000001, 0x00000002, 0x00000001, 0x00000002, 0x00000002, 0x00000003,
+    0x00000001, 0x00000002, 0x00000002, 0x00000003, 0x00000002, 0x00000003, 0x00000003, 0x00000004,
+    0x00000001, 0x00000002, 0x00000002, 0x00000003, 0x00000002, 0x00000003, 0x00000003, 0x00000004,
+    0x00000002, 0x00000003, 0x00000003, 0x00000004, 0x00000003, 0x00000004, 0x00000004, 0x00000005,
+    0x00000001, 0x00000002, 0x00000002, 0x00000003, 0x00000002, 0x00000003, 0x00000003, 0x00000004,
+    0x00000002, 0x00000003, 0x00000003, 0x00000004, 0x00000003, 0x00000004, 0x00000004, 0x00000005,
+    0x00000002, 0x00000003, 0x00000003, 0x00000004, 0x00000003, 0x00000004, 0x00000004, 0x00000005,
+    0x00000003, 0x00000004, 0x00000004, 0x00000005, 0x00000004, 0x00000005, 0x00000005, 0x00000006
+};
+
+int gnTextOffset2 = 2; // 0x0072D8D0
+
+int gnTextOffset1 = -6; // 0x0072D8D4
+
+extern "C" const char* gData_0072D8D8[45] = { // 0x0072D8D8
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};

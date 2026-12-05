@@ -1193,4 +1193,22 @@ extern const D2CoordStrc gaMinionSpawnOffsets[2][6] = { // 0x006E2CF0
     { { -3, -1 }, { 3, 1 }, { 2, -1 }, { -2, 1 }, { 1, 0 }, { -1, 0 } }
 };
 
-#include "gen/data/Source/D2Game/MONSTER/MonsterSpawn.inc"
+extern const D2MonsterEquipmentStrc gtAncientEquipment[12] = { // 0x006E2C90
+    { 0x20647362, 4, 1, 0, 0 },
+    { 0x20786174, 4, 1, 0, 0 },
+    { 0x20756F76, 4, 1, 0, 0 },
+    { 0x20776F74, 5, 1, 0, 0 },
+    { 0x20786174, 5, 1, 0, 0 },
+    { 0x206E6972, 6, 1, 0, 0 },
+    { 0x20646C66, 3, 1, 0, 0 },
+    { 0x206C6768, 10, 1, 0, 0 },
+    { 0x20646C66, 3, 1, 0, 0 },
+    { 0x20746268, 9, 1, 0, 0 },
+    { 0x20746268, 9, 1, 0, 0 },
+    { 0x206E7263, 1, 1, 0, 0 }
+};
+
+extern "C" const D2CoordStrc gData_006E2D50[4] = { { 0, -3 }, { 3, 0 }, { 0, 3 }, { -3, 0 } }; // 0x006E2D50
+#pragma comment(linker, "/alternatename:?g_006E2D50_offsets@@3PAUD2CoordStrc@@A=_gData_006E2D50")
+
+D2UnkMonCreateStrc2 gtBonePrisonSpawnInfo = { 4, 0, 1, { 0 }, { { 1, 1, 1 }, { 1, -1, 3 }, { -1, -1, 3 }, { -1, 1, 3 } } }; // 0x0073D4F0

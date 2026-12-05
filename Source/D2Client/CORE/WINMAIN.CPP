@@ -1981,4 +1981,64 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
 
 
 
+int __cdecl RECORD_RegisterLngArgument(void); // 0x00451260
+int __cdecl GAME_RunGameSession(void); // 0x0044F360
+int __cdecl GAME_PushState(void); // 0x0044D080
+int __cdecl GAME_ShutdownClient(void); // 0x0044D550
+int __cdecl WINMAIN_StartSession(void); // 0x0044BC30
+int __cdecl WINMAIN_StopSession(void); // 0x0044BD90
+
+#pragma pack(push, 1)
+struct d2data_006D5BE0_t
+{
+    int (__cdecl* p0)(void);
+    const void* p1;
+};
+#pragma pack(pop)
+
+extern "C" const struct d2data_006D5BE0_t gData_006D5BE0 = { // 0x006D5BE0
+    &RECORD_RegisterLngArgument,
+    "Available command line options:\n  -set[default command line]\t\tSet new default command line string\n  -lng[lngfile]\t\t\tUse \"lngfile\" for language resources\n"
+};
+
+extern "C" const char* gData_0070EE10[15] = { // 0x0070EE10
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14"
+};
+
+int gnClientLaunchState = 3; // 0x0070EE4C
+
+extern const char* gpszDefaultCaption_0070EE50 = "Diablo II"; // 0x0070EE50
+
+extern "C" int (__cdecl* gData_0070EE54[7])(void) = { // 0x0070EE54
+    0,
+    0,
+    &GAME_RunGameSession,
+    &GAME_PushState,
+    &GAME_ShutdownClient,
+    &WINMAIN_StartSession,
+    &WINMAIN_StopSession
+};
+
+extern const char* gaszLaunchModeNames[7] = { 0, 0, "Game", 0, 0, 0, 0 }; // 0x0070EE70
+
+int gbExitApplication = 1; // 0x0070EE8C
+
+char gszServerIP[260] = "207.82.87.243"; // 0x0070EF20
+
+char gszBattleNetIP[264] = "207.82.87.139\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\x01"; // 0x0070F028
+
 #include "gen/data/Source/D2Client/CORE/WINMAIN.inc"

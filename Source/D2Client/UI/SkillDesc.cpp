@@ -6474,4 +6474,116 @@ void __stdcall TEXT_DrawHintText(int nArg1, int nStringIndex)
     D2Win_10129_DrawFramedText(wszText, gnScreenWidth - 0x80, gnScreenHeight - 0x34, 0, 1);
 }
 
-#include "gen/data/Source/D2Client/UI/SkillDesc.inc"
+void __fastcall SKILLSMON_DescIfRecord(D2UnitStrc*, void*, D2SkillsTxt*, int, int, int, int); // 0x004EC040
+
+#pragma pack(push, 1)
+struct d2data_0072D724_t
+{
+    unsigned char b0[4];
+    const void* p1;
+    const void* p2;
+    const void* p3;
+    const void* p4;
+    const void* p5;
+    const void* p6;
+    const void* p7;
+    const void* p8;
+    const void* p9;
+    const void* p10;
+    const void* p11;
+    const void* p12;
+    const void* p13;
+    const void* p14;
+    const void* p15;
+    unsigned char b16[4];
+};
+#pragma pack(pop)
+
+extern "C" const char gszFmtRange[6] = "%d-%d"; // 0x006D9D70
+
+extern const unsigned short gawPeriodOfDayStr[4] = { 21235, 21237, 21234, 21236 }; // 0x006DBD88
+
+extern "C" const char gszFmtRangeKK[10] = "%s%dK-%dK"; // 0x006DBEAC
+
+extern "C" const char gszFmtRangeK[9] = "%s%d-%dK"; // 0x006DBEB8
+
+extern "C" const char gszPlus[2] = "+"; // 0x006DBEC4
+
+extern const int gaElemDamageColors[4] = { 0x00000001, 0x00000009, 0x00000003, 0x00000003 }; // 0x006DBEE4
+
+extern const D2ElemDamageStatsStrc gaElemDamageStats[4] = { // 0x006DBEF4
+    { 48, 49, 329 },
+    { 50, 51, 330 },
+    { 54, 55, 331 },
+    { 52, 53, -1 }
+};
+
+extern "C" const char gszSkillDescFile[19] = ".\\UI\\SkillDesc.cpp"; // 0x006DBF24
+
+extern const int gaLobVelocityBonus[5] = { -2, -1, 0, 1, 2 }; // 0x006DBF38
+
+extern "C" const unsigned char gData_006DBF4C[4] = { 0 }; // 0x006DBF4C
+
+extern const int gaSprayOffsetX[8] = { 7, 5, 0, -5, -7, -5, 0, 5 }; // 0x006DBFA8
+
+extern const int gaSprayOffsetY[8] = { 0, 5, 7, 5, 0, -5, -7, -5 }; // 0x006DBFC8
+
+extern const int gaCurvingPathOffsetY[8] = { 0, 2, 2, 2, 0, -2, -2, -2 }; // 0x006DC1E8
+
+extern const int gaCurvingPathOffsetX[8] = { 2, 2, 0, -2, -2, -2, 0, 2 }; // 0x006DC208
+
+unsigned int gnFileIndexTextCount = 6; // 0x0072D720
+
+extern "C" struct d2data_0072D724_t gData_0072D724 = { // 0x0072D724
+    { 0 },
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    { 0x10, 0x00, 0x00, 0x00 }
+};
+
+SKILLDAMAGEFN gpfnSkillDamageFuncs[36] = { // 0x0072D768
+    0, &SKILLDESC_DrawDualWieldLine, &SKILLDESC_DrawKickBaseDamage, (SKILLDAMAGEFN)&SKILLDESC_DrawSkillDamage,
+    &SKILLDESC_DrawOtherHandDamage, &SKILLDESC_DrawWeaponPhysElemDamage, &SKILLDESC_DrawWeaponAndSkillDamage, &SKILLDESC_DrawSkillWeaponLine,
+    &SKILLDESC_DrawElemDamage, &SKILLDESC_DrawElementalDamageLine, &SKILLDESC_DrawThrowDamage, &SKILLDESC_DrawMasteryWeaponDamage,
+    &SKILLDESC_DrawBoostedElemDamage, &SKILLDESC_DrawSkillWeaponDamage, &SKILLDESC_DrawWeaponDamageWithParam, &SKILLDESC_DrawKickDamage,
+    &SKILLDESC_DrawKickDamagePercent, &SKILLDESC_DrawDescWeaponAndElemDamage, (SKILLDAMAGEFN)&SKILLSMON_DescIfRecord, &SKILLDESC_DrawWeaponDamageLine,
+    &SKILLDESC_DrawDualWieldLineNoElem, &SKILLDESC_DrawWeaponStatDamage, &SKILLDESC_DrawThrowAndElemDamage, &SKILLDESC_DrawWeaponAndElemDamage,
+    &SKILLDESC_DrawPhysWeaponElemDamage
+};
+
+SKILLDESCFN gpfnSkillDescFuncs[18] = { // 0x0072D7F8
+    0, &SKILLDESC_SkillDescAttackRatingMain, &SKILLDESC_DescAttackRating, &SKILLDESC_DescAttackRate,
+    &SKILLDESC_DescAttackRatingOffhand, (SKILLDESCFN)&PLRSKILLS_DescAttackRating
+};
+
+D2SkillTextPositionStrc gaSkillTextPositions[12] = { // 0x0072D840
+    { 162, 93, 258 },
+    { 162, 101, 258 },
+    { 263, 98, 307 },
+    { 162, 160, 270 },
+    { 162, 163, 270 },
+    { 270, 160, 310 },
+    { 162, 117, 258 },
+    { 162, 125, 258 },
+    { 263, 122, 307 },
+    { 162, 184, 270 },
+    { 162, 187, 270 },
+    { 270, 184, 310 }
+};
+
+int gnChargedBoltTurnEvery = 15; // 0x0072D98C
+
+int gnChargedBoltTurnBase = 2; // 0x0072D990

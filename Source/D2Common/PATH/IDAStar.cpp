@@ -447,4 +447,18 @@ height:
     return tPathRoomsAABB.PATH_IdaStar_ComputePathWithRooms(pPathInfo);
 }
 
-#include "gen/data/Source/D2Common/PATH/IDAStar.inc"
+extern const int gnIdaStarNeighborRandOffsets[32] = { // 0x006F18D8
+    -2, -1, 0, 1, 2, -2, -1, 0, 1, 2, -2, -1, 0, 1, 2, -2,
+    -1, 0, 1, 2, -2, -1, 0, 1, 2, -2, -1, 0, 1, 2, -1, 1
+};
+
+extern const D2CoordStrc aCoordOffsets[8] = { // 0x006F1958
+    { 1, 0 },
+    { 1, 1 },
+    { 0, 1 },
+    { -1, 1 },
+    { -1, 0 },
+    { -1, -1 },
+    { 0, -1 },
+    { 1, -1 }
+};

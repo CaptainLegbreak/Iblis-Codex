@@ -216,4 +216,6 @@ int __fastcall DATATBLS_GetClassFromCharTemplateTxtRecord(int nTemplate, int nLe
     return DATATBLS_GetCharTemplateTxtRecord(nTemplate, nLevel)->nClass;
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/Arena.inc"
+extern "C" const char gszTxtField_int[4] = "int"; // 0x006E67EC
+
+extern "C" unsigned char gData_00748A94[4] = { 0 }; // 0x00748A94

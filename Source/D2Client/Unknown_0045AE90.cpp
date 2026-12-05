@@ -455,4 +455,6 @@ void __stdcall AUTOMAP_DrawRoomCollision(D2ActiveRoomStrc* pRoom)
     }
 }
 
-#include "gen/data/Source/D2Client/Unknown_0045AE90.inc"
+int gdwGlobal_00711428 = 64; // 0x00711428
+
+int gdwGlobal_0071142C = 1; // 0x0071142C

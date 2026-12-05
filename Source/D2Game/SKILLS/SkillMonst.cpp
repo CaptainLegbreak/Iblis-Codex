@@ -2827,4 +2827,20 @@ int __fastcall SKILLS_SrvDo111_FetishAura(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     return 1;
 }
 
-#include "gen/data/Source/D2Game/SKILLS/SkillMonst.inc"
+extern const unsigned char gnMaggotLayDirections[8] = { 10, 8, 22, 20, 18, 16, 14, 12 }; // 0x006E3138
+
+extern const unsigned char gnAndrialSprayOffsets[72] = { // 0x006E3140
+    27, 14, 15, 3, 99, 7, 21, 22, 31, 26, 12, 13, 2, 99, 6, 19,
+    20, 30, 25, 10, 11, 1, 99, 5, 17, 18, 29, 24, 8, 9, 0, 99,
+    4, 15, 16, 28, 31, 22, 23, 7, 99, 3, 13, 14, 27, 30, 20, 7,
+    6, 99, 2, 1, 12, 26, 29, 18, 19, 5, 99, 1, 9, 10, 25, 28,
+    16, 17, 4, 99, 0, 23, 8, 24
+};
+
+extern const unsigned char gnAndrialSprayDirections[8] = { 29, 28, 27, 26, 25, 24, 31, 30 }; // 0x006E3188
+
+extern const int gnPrimePoisonNovaY[16] = { 2, 2, 2, 1, 0, -1, -2, -2, -2, -2, -2, -1, 0, 1, 2, 2 }; // 0x006E31A8
+
+extern const int gnPrimePoisonNovaX[16] = { 0, 1, 2, 2, 2, 2, 2, 1, 0, -1, -2, -2, -2, -2, -2, -1 }; // 0x006E31E8
+
+extern const int gaMonCurseIds[5] = { 66, 72, 82, 87, 91 }; // 0x006E3228

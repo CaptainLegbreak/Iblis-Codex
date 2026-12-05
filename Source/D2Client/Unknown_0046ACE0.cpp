@@ -53,7 +53,7 @@ void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsig
 int gbPulseDone; // 0x007A745C
 
 // build: symbol ?gnPulseTick@* 0x007129CC
-#include "gen/data/Source/D2Client/Unknown_0046ACE0/gnPulseTick.inc"
+static int gnPulseTick = -1;                                                                          // 0x007129CC
 #include "D2WinApi2.h"
 extern int gbChaosLightEvent; // 0x007A7460
 int gnTimerEnd; // 0x007A7464
@@ -1092,4 +1092,14 @@ void __fastcall VIEW_PopulateRoom(D2ActiveRoomStrc* pRoom)
     }
 }
 
-#include "gen/data/Source/D2Client/Unknown_0046ACE0.inc"
+int gnLevelEffectTick = -1; // 0x007129D0
+
+int gnTimerUnitId = -1; // 0x007129D4
+
+LEVELEVENT_Fn gpfnLevelEvents[20] = { // 0x007129D8
+    &VIEW_ResetPulseTick, &VIEW_ObjectMissileTimedBox, 0, &VIEW_EventObject98Request,
+    0, 0, &VIEW_EventObject95Request, 0,
+    0, 0, 0, 0,
+    &VIEW_EventLevel108Request, &VIEW_StartTimer, &VIEW_EventObject178Request, 0,
+    &VIEW_EventObject1CCRequest, &SCMD_TriggerNearbyMonsterEffect, 0, &sub_0046B520_SetFlag7A7468
+};

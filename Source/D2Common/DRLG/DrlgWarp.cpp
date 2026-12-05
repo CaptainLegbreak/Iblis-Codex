@@ -582,4 +582,19 @@ void __cdecl DRLGWARP_Nop()
 {
 }
 
-#include "gen/data/Source/D2Common/DRLG/DrlgWarp.inc"
+extern const D2TileGroupStrc gaTileGroups[14] = { // 0x006EED88
+    { 1, 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 1, 1 },
+    { 0, 1 },
+    { 0, 1 },
+    { 0, 1 },
+    { 0, 1 },
+    { 0, 2 },
+    { 0, 3 },
+    { 0, 4 },
+    { 0, 5 }
+};

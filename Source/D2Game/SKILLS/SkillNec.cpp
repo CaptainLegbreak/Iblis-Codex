@@ -2878,4 +2878,27 @@ D2NecroSkeletonComponentStrc gaNecroSkeletonComponents[11] = { // 0x00741940
     { 2, 3, 1, 0, 0, 1, 2, 2, 4 }
 };
 
-#include "gen/data/Source/D2Game/SKILLS/SkillNec.inc"
+extern const char gszSkillNecSourceFile[22] = ".\\SKILLS\\SkillNec.cpp"; // 0x006E3034
+
+extern const int gnBonePrisonOffsetX[12] = { -1, 1, 3, 4, 4, 3, -1, 1, -3, -4, -4, -3 }; // 0x006E304C
+
+extern const int gnBonePrisonOffsetY[12] = { -4, -4, -3, -1, 1, 3, 4, 4, 3, -1, 1, -3 }; // 0x006E307C
+
+extern "C" const char* gData_00741900[16] = { // 0x00741900
+    "English",
+    "Spanish",
+    "German",
+    "French",
+    "Portuguese",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Russian",
+    "English with Korean Chat",
+    "Unknown",
+    "14",
+    0
+};

@@ -504,7 +504,7 @@ inline UIWidget::UIWidget()
 }
 
 
-#include "gen/data/Source/D2Client/Unknown_004BABF0.inc"
+D2ButtonStringStrc gaButtonStrings[2] = { { 16, 3401 }, { 10, 4142 } }; // 0x007275A8
 
 
 
