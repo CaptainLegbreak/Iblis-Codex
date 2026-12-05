@@ -233,7 +233,7 @@ void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 void __fastcall UNITMODE_InteractWithUnit(unsigned short nType, int nUnitId); // 0x00480930
 
-void __cdecl sub_004B90B0(); // 0x004B90B0
+extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
@@ -3466,7 +3466,7 @@ int __cdecl INV_CheckTradeClickDelay()
     }
     if (MONSTER_PollWait())
     {
-        sub_004B90B0();
+        MONSTER_SendState();
         return 0;
     }
     if (GetTickCount() - gdwTradeCheckTick > 0xFA)

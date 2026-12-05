@@ -74,7 +74,7 @@ extern "C" const char gszNameTagFormat[]; // 0x006D4E34
 
 static int gnCharEntryCount; // 0x00779DC4
 
-extern int gdwGlobal_0070CC08; // 0x0070CC08
+extern int gnSelectionB; // 0x0070CC08
 
 
 
@@ -315,7 +315,7 @@ void __cdecl CHARSEL_UpdateStatus(); // 0x0043A270
 
 
 
-D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors); // 0x005066C0
+D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x005066C0
 
 char* gpszName; // 0x00779DB0
 
@@ -556,7 +556,7 @@ extern int gnLaunchMode;                                                        
 
 extern int gnSelectionA;                                                                               // 0x0070CC04
 
-extern int gnGlobal_0070CC08;                                                                               // 0x0070CC08
+extern int gnSelectionB;                                                                               // 0x0070CC08
 
 extern int gnGlobal_00779DD8;                                                                               // 0x00779DD8
 
@@ -2110,7 +2110,7 @@ extern "C" int __stdcall CHARSEL_CreateNotice(const Unicode* pTitle, const Unico
         pEntry->aColors[i] = 0xFF;
     }
     pEntry->aFlags[1] = 1;
-    pEntry->pCompositeUnit = sub_005066C0_CreateComposite(pEntry->nType, 5, pEntry->aFlags, pEntry->aColors);
+    pEntry->pCompositeUnit = D2COMP_CreateCompositeUnit(pEntry->nType, 5, pEntry->aFlags, pEntry->aColors);
     pEntry->nState = nState;
     D2COMP_SetDirection(pEntry->pCompositeUnit, 0);
     D2COMP_SetFrame(pEntry->pCompositeUnit, 0);
@@ -2154,7 +2154,7 @@ void __cdecl CHARSEL_ShowString()
     const Unicode* pTitle = D2LANG_GetStringFromTblIndex(0x2B3B);
     Unicode wEmpty;
     wEmpty.wChar = 0;
-    gdwGlobal_0070CC08 = gnCharEntryCount;
+    gnSelectionB = gnCharEntryCount;
     CHARSEL_CreateNotice(pTitle, &wEmpty, 2, 0x12);
 }
 
@@ -2376,7 +2376,7 @@ void __stdcall CHARSEL_HandleCharList(const char* szName, unsigned char* pPacket
         const Unicode* wszTitle = D2LANG_GetStringFromTblIndex(0x2B3B);
         Unicode wszEmpty;
         wszEmpty.wChar = 0;
-        gnGlobal_0070CC08 = gnCharEntryCount;
+        gnSelectionB = gnCharEntryCount;
         CHARSEL_CreateNotice(wszTitle, &wszEmpty, 2, 0x12);
     }
 

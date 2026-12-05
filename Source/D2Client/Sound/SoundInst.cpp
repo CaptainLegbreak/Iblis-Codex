@@ -137,7 +137,7 @@ static inline void SOUNDINST_StopStream(D2ClientSoundStrc* pSound)
 {
     if (pSound->nType == 1)
     {
-        sub_004DF7B0(pSound->pStream);
+        SOUNDINST_StopSlot(pSound->pStream);
     }
     D2_ASSERT(!pSound->pStream, 0x93);
 }
@@ -867,7 +867,7 @@ void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick)
 
             if (pSound->nType == 1)
             {
-                sub_004DF7B0(pSound->pStream);
+                SOUNDINST_StopSlot(pSound->pStream);
                 D2_ASSERT(!pSound->pStream, 0x93);
             }
         }
@@ -1049,7 +1049,7 @@ void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick)
             }
             else
             {
-                sub_004DF7B0(pSound->pStream);
+                SOUNDINST_StopSlot(pSound->pStream);
                 D2_ASSERT(!pSound->pStream, 0x93);
             }
         }

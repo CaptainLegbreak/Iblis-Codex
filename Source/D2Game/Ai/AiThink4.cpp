@@ -9530,7 +9530,7 @@ void __fastcall SUNITMSG_QueueMonsterPrecache(D2UnitStrc* pUnit, int nClass); //
 
 int __fastcall OBJMODE_GetSuperUniqueId(unsigned int nIndex); // 0x00586B30
 
-D2UnitStrc* __fastcall sub_005DD0B0_FindTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg, void* pCallback, int nCallbackId); // 0x005DD0B0
+D2UnitStrc* __fastcall AIUTIL_FindTargetWithCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pCallbackArg, AIUTIL_TargetCallback pfFallbackCallback, int nCallbackId); // 0x005DD0B0
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pList, int bReset); // 0x00626E10
 
@@ -9565,7 +9565,7 @@ void __fastcall AITHINK_Fn134_BaalThrone(D2GameStrc* pGame, D2UnitStrc* pUnit, D
     arg.nDistance2 = 64;
     arg.pTarget2 = 0;
     arg.nDistance1 = 64;
-    sub_005DD0B0_FindTarget(pGame, pUnit, &arg, 0, 3);
+    AIUTIL_FindTargetWithCallback(pGame, pUnit, &arg, 0, 3);
     if (!arg.pTarget2)
     {
         if (!(pTick->pAiControl->dwAiParam[1] & 1))

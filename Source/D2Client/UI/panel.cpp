@@ -124,7 +124,7 @@ extern "C" int __cdecl sub_00468730_MouseX(); // 0x00468730
 extern "C" int __cdecl sub_00468740_MouseY(); // 0x00468740
 
 
-extern "C" const unsigned short* __fastcall sub_00524A30_LocalizedText(unsigned short index); // 0x00524A30
+const Unicode* __fastcall D2LANG_GetStringFromTblIndex(unsigned short nIndex); // 0x00524A30
 
 extern "C" void __fastcall D2Win_10129_DrawFramedText(const unsigned short* text, int x, int y, int color, int mode);
 
@@ -1288,9 +1288,9 @@ extern "C" void __cdecl PANEL_UpdateMiniPanelTooltip()
         && mouseY >= gnScreenHeight - 39 && mouseY <= gnScreenHeight - 13)
     {
         if (GAME_GetUIVarState(21))
-            D2Win_10129_DrawFramedText(sub_00524A30_LocalizedText(4168), gnScreenWidth / 2 - 1, gnScreenHeight - 39, 0, 1);
+            D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(4168), gnScreenWidth / 2 - 1, gnScreenHeight - 39, 0, 1);
         else
-            D2Win_10129_DrawFramedText(sub_00524A30_LocalizedText(4167), gnScreenWidth / 2 - 1, gnScreenHeight - 39, 0, 1);
+            D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(4167), gnScreenWidth / 2 - 1, gnScreenHeight - 39, 0, 1);
     }
 }
 

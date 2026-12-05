@@ -104,7 +104,7 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
-void* __fastcall sub_0046E570_GetGfxEntry(D2UnitStrc* pUnit, int nMode); // 0x0046E570
+D2GfxLayerStrc* __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
 
 D2GfxLayerHeaderStrc* __fastcall sub_004DB040_GetLayerHeader(void* pGfx); // 0x004DB040
 
@@ -4378,12 +4378,12 @@ int __fastcall GFX_DrawUnitHealthBar(D2UnitStrc* pUnit)
                 break;
             }
             nY += 0x10;
-            nX += sub_004DA0B0_GetUnitGfxOffsetX(pUnit);
+            nX += PARTICLE_GetGfxOffsetX(pUnit);
             nY += PARTICLE_GetGfxClientY(pUnit);
         }
         else
         {
-            nX = UNITS_GetClientCoordX(pUnit) - PLAYER_GetScreenOffsetX() + sub_004DA0B0_GetUnitGfxOffsetX(pUnit);
+            nX = UNITS_GetClientCoordX(pUnit) - PLAYER_GetScreenOffsetX() + PARTICLE_GetGfxOffsetX(pUnit);
             nY = UNITS_GetClientCoordY(pUnit) - PLAYER_GetScreenOffsetY() + PARTICLE_GetGfxClientY(pUnit);
             nY += PARTICLE_GetGfxClientZ(pUnit);
         }
@@ -4416,7 +4416,7 @@ int __fastcall GFX_DrawUnitHealthBar(D2UnitStrc* pUnit)
         {
             return 0;
         }
-        void* pGfx = sub_0046E570_GetGfxEntry(pUnit, nMode);
+        void* pGfx = GFX_GetNodeValue(pUnit, nMode);
         if (!pGfx)
         {
             return 0;

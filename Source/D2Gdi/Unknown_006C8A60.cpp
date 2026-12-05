@@ -335,7 +335,7 @@ void __fastcall GDI_UtilDiamond(tagRECT* pRect, int nValue)
 }
 
 extern int gnRenderHeight;                                                                        // 0x007C913C
-extern unsigned char* gpSurfaceBits_007C9154;                                                               // 0x007C9154
+extern unsigned char* gpSurfaceBits; // 0x007C9154
 
 static void __stdcall D2GDI_DrawClippedLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor)
 {
@@ -390,7 +390,7 @@ static void __stdcall D2GDI_DrawClippedLine(const D2CoordPairStrc* pFrom, const 
         ++i;
     }
 
-    unsigned char* pDst = gpSurfaceBits_007C9154 + gnRenderWidth * nY + nX;
+    unsigned char* pDst = gpSurfaceBits + gnRenderWidth * nY + nX;
     *pDst = nColor;
     for (++i; i < nSteps; ++i)
     {
@@ -458,7 +458,7 @@ void __fastcall GDI_UtilRect(tagRECT* pRect, int nColor)
 }
 
 extern int gnRenderHeight;                                                                        // 0x007C913C
-extern unsigned char* gpSurfaceBits_007C9154;                                                               // 0x007C9154
+extern unsigned char* gpSurfaceBits; // 0x007C9154
 
 
 extern int gnRenderHeight; // 0x007C913C

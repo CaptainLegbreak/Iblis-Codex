@@ -36,7 +36,7 @@ void __cdecl UI_LoadPopupCels()
     gpPopupOkCelA = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     gpPopupOkCelB = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     gpOkCancelButtonCel = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    sub_004FB480_SetActA(0);
+    PALETTE_LoadActPalette(0);
 }
 
 
@@ -420,7 +420,7 @@ int __cdecl UI_RunPopup()
     gpPopupOkCelA = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     gpPopupOkCelB = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     gpOkCancelButtonCel = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    sub_004FB480_SetActA(0);
+    PALETTE_LoadActPalette(0);
     GAME_SetClientState(1);
     SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaPopupHandlers, 4);
     SCMD_RunMessageLoop(UI_DrawPopup);
@@ -438,7 +438,7 @@ int __cdecl UI_RunPopup2()
     gpPopupOkCelA = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     gpPopupOkCelB = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     gpOkCancelButtonCel = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    sub_004FB480_SetActA(0);
+    PALETTE_LoadActPalette(0);
     GAME_SetClientState(1);
     SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaPopupHandlers, 4);
     SCMD_RunMessageLoop(UI_DrawPopup);
@@ -469,7 +469,7 @@ int __cdecl UI_RunOkCancel()
     gpPopupOkCelA = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     gpPopupOkCelB = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     gpOkCancelButtonCel = ARCHIVE_LoadClientCellFile("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    sub_004FB480_SetActA(0);
+    PALETTE_LoadActPalette(0);
     GAME_SetClientState(2);
     SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaOkCancelHandlers, 4);
     SCMD_RunMessageLoop(UI_PaintConfirmFrame);

@@ -109,11 +109,11 @@ static int __stdcall UNITMODE_TryMonsterAction(int nAction, int nArg1, int nArg2
 
 static int __stdcall UNITMODE_ActOnPlayer(int nAction, int nType, int nId, D2UnitStrc* pPlayer, D2UnitStrc* pUnit); // 0x00481400
 
-extern "C" void __fastcall sub_00480420_ValidatePath(D2UnitStrc* unit); // 0x00480420
+void __fastcall GFX_RefreshPathTarget(D2UnitStrc* pUnit); // 0x00480420
 
 int __stdcall STATES_CheckState(D2UnitStrc* pUnit, int nState); // 0x00639DF0
 
-extern "C" unsigned int __cdecl sub_0044DB10_GetFrame(); // 0x0044DB10
+int __cdecl GAME_GetPathFrame(); // 0x0044DB10
 
 extern "C" int __stdcall sub_00650840_UpdatePath(D2UnitStrc* unit, unsigned int frame); // 0x00650840
 
@@ -325,12 +325,12 @@ int __fastcall UNITMODE_SetPathTargetUnit(D2UnitStrc* pUnit, int nUnitType, int 
 // 0x004807C0
 extern "C" int __fastcall UNITMODE_UpdateUnitPath(D2UnitStrc* unit)
 {
-    sub_00480420_ValidatePath(unit);
+    GFX_RefreshPathTarget(unit);
     if (STATES_CheckState(unit, 13))
         SKILLDESC_CreateBlazeMissile(unit);
     if (STATES_CheckState(unit, 22))
         SKILLSMON_UpdateSpiderLay(unit);
-    return sub_00650840_UpdatePath(unit, sub_0044DB10_GetFrame()) ? 0 : 1;
+    return sub_00650840_UpdatePath(unit, GAME_GetPathFrame()) ? 0 : 1;
 }
 
 inline int GetUnitType(D2UnitStrc* unit)

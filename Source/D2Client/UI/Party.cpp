@@ -34,7 +34,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 
-void __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 
 
@@ -76,7 +76,6 @@ const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
@@ -139,13 +138,13 @@ void __cdecl PARTY_DrawPanelQuad()
     tContext.pCelFile = gpPanelQuadCel;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
     tContext.nFrame = 1;
-    sub_004F6480(&tContext, gnPanelOffsetX + 256, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 256, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
     tContext.nFrame = 2;
-    sub_004F6480(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
     tContext.nFrame = 3;
-    sub_004F6480(&tContext, gnPanelOffsetX + 256, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 256, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
 }
 
 // 0x00499F40
@@ -156,9 +155,9 @@ static void PARTY_DrawRowSeparator(int nY)
     tContext.pCelFile = gpPartyBarCel;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, gnPanelOffsetX + 0xC, nY - gnPanelOffsetY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0xC, nY - gnPanelOffsetY, -1, 5, 0);
     tContext.nFrame = 1;
-    sub_004F6480(&tContext, gnPanelOffsetX + 0x10B, nY - gnPanelOffsetY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x10B, nY - gnPanelOffsetY, -1, 5, 0);
 }
 
 // 0x00499FC0
@@ -169,7 +168,7 @@ static void __stdcall PARTY_DrawPanelCel(void* pCellFile, int nX, int nFrame, in
     tContext.pCelFile = pCellFile;
     tContext.nFrame = nFrame;
     tContext.nDirection = 0;
-    sub_004F6480(&tContext, gnPanelOffsetX + nX, nY - gnPanelOffsetY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + nX, nY - gnPanelOffsetY, -1, 5, 0);
 }
 
 // 0x0049A020
@@ -275,7 +274,7 @@ static void __stdcall PARTY_DrawRosterName(int nY, int nColor, int bShort, const
                 *pEnd = 0;
             }
             UNICODE_ToUnicode(wszDots, szDots, 5);
-            sub_00526700(wszName, wszDots);
+            Unicode::strcat(wszName, wszDots);
         }
     }
     else if (nWidth > 0x87)
@@ -286,7 +285,7 @@ static void __stdcall PARTY_DrawRosterName(int nY, int nColor, int bShort, const
             *pEnd = 0;
         }
         UNICODE_ToUnicode(wszDots, szDots, 5);
-        sub_00526700(wszName, wszDots);
+        Unicode::strcat(wszName, wszDots);
     }
     D2Win_10117_DrawText(wszName, gnPanelOffsetX + 0x24, nY - gnPanelOffsetY - 2, nColor, 0);
 }
@@ -547,7 +546,7 @@ static void __stdcall PARTY_DrawRosterArea(int nY, D2PartyRowStrc* pEntry, int n
             --pEnd;
             *pEnd = 0;
         }
-        sub_00526700(wszName, wszDots);
+        Unicode::strcat(wszName, wszDots);
     }
     D2Win_10117_DrawText(wszName, gnPanelOffsetX + 0x7E, nY - gnPanelOffsetY + 0xC, nColor, 0);
 }
@@ -809,11 +808,11 @@ static void __stdcall PARTY_DrawRosterLevel(int nY, int nLevel, int nColor)
     Unicode wszNumber[10];
     char szNumber[100];
     Unicode::strncpy(wszText, D2LANG_GetStringFromTblIndex(0xD28), 0x14);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
+    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
     wsprintfA(szNumber, "%2u", nLevel);
     sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
-    sub_00526700(wszText, wszNumber);
+    Unicode::strcat(wszText, wszNumber);
     D2Win_10117_DrawText(wszText, gnPanelOffsetX + 0x10A, nY - gnPanelOffsetY, nColor, 0);
 }
 
@@ -829,7 +828,7 @@ void __cdecl TEXT_DrawPanelCloseButton()
     tContext.pCelFile = sub_00454600();
     tContext.nFrame = (gbRosterButtonDown != 0) + 10;
     tContext.nDirection = 0;
-    sub_004F6480(&tContext, gnPanelOffsetX + 278, 421 - gnPanelOffsetY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 278, 421 - gnPanelOffsetY, -1, 5, 0);
 }
 
 // 0x0049A9B0

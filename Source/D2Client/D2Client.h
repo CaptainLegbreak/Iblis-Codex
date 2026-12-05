@@ -455,14 +455,14 @@ int __fastcall MONSTER_IsGhostlyMonster(D2UnitStrc* pUnit); // 0x004AE340
 int __fastcall MONSTER_IsConvertible(D2UnitStrc* pUnit); // 0x004B11F0
 int __fastcall MONSTER_HandleSequenceStop(D2UnitStrc* pUnit, D2MonAnimRecStrc* pRecord); // 0x004B1280
 int __fastcall SOUNDINST_IsHintPlaying(int nKey); // 0x004B95C0
-int __fastcall sub_004B9610_FindHint(int nId); // 0x004B9610
+int __fastcall SOUNDINST_FindSoundHandle(int nHintId); // 0x004B9610
 int __fastcall UNITSND_GetFootstepSound(D2UnitStrc* pUnit, int nMode); // 0x004CAEB0
 int __fastcall MISSILE_GetSkillMissileRange(int nSkillId, int nSkillLevel); // 0x004CC7C0
 int __fastcall GFXUTIL_IsCelOnScreen(D2CelStrc* pCel, int nX, int nY, int nArg4); // 0x004DAB40
 // Also in D2ClientFuncs.h; kept here because INV_DrawItemTooltip's code (inv.cpp, 0x0048DD90) changes with the number of declarations before it.
 int __fastcall GFXUTIL_InitUnitCelContext(D2GfxDataStrc* pToken, D2UnitStrc* pUnit, int nArg34, int nArg40, int nArg0, int* pItemId, unsigned char nComponent, int nMode); // 0x004DBB50
 int __fastcall GFXUTIL_GetComponentsMaxHeight(D2UnitStrc* pUnit, D2GfxLayerHeaderStrc* pHeader, unsigned char* pLayers, int* pOut, int nDirection, int nFrame); // 0x004DBD30
-int __fastcall sub_004E4120(int nRange); // 0x004E4120
+extern "C" int __fastcall SKILLDESC_RandomSpread(int nRange); // 0x004E4120
 int __fastcall SKILLS_CltEvaluateProgressiveSkillCalc(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004F2260
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall D2Win_10127_SetFont(int nFontSize); // 0x00502EF0
@@ -563,7 +563,7 @@ int __stdcall WINDOW_GetState(); // 0x004F6070
 int __stdcall SFileCloseFile(void* hFile); // 0x004198D0
 int __stdcall SMsgPopRegisterState(void* pContext); // 0x00420320
 int __stdcall MAINMENUS_OnCloseBox(int nArg); // 0x004334D0
-int __stdcall sub_004DA0B0_GetUnitGfxOffsetX(D2UnitStrc* pUnit); // 0x004DA0B0
+extern "C" int __stdcall PARTICLE_GetGfxOffsetX(D2UnitStrc* pUnit); // 0x004DA0B0
 int __stdcall PARTICLE_GetGfxClientZ(D2UnitStrc* pUnit); // 0x004DA0F0
 int __stdcall SKILLDESC_GetElementalDamage(D2UnitStrc*, int*, int*, int*, D2SkillStrc*); // 0x004E89A0
 void __stdcall TEXTURE_CelDrawEx(D2GfxDataStrc* pData, int nXPos, int nYPos, int nSkipLines, int nDrawLines, int eDrawMode); // 0x004F64E0
@@ -759,11 +759,11 @@ void __fastcall GFXUTIL_SetMotionFlag10(D2UnitStrc* pUnit, int nArg); // 0x004DA
 void __fastcall GFXUTIL_SetGfxEntryByte(D2UnitStrc* pUnit, int nIndex, unsigned char nValue); // 0x004DB1C0
 void __fastcall sub_004DC7B0(D2UnitStrc* pUnit, unsigned int nColor, int nArg); // 0x004DC7B0
 void __fastcall GFXUTIL_ApplySoundEnviron(int nEnvironId); // 0x004DF6C0
-void __fastcall sub_004DF7B0(void* pStream); // 0x004DF7B0
+void __fastcall SOUNDINST_StopSlot(void* pStream); // 0x004DF7B0
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __stdcall D2Win_10179_UpdatePaletteFlash(); // 0x004FB0D0
 void __fastcall D2Win_10176_StartPaletteFlash(int bTimed); // 0x004FB130
-void __fastcall sub_004FB480_SetActA(unsigned char nAct); // 0x004FB480
+int __fastcall PALETTE_LoadActPalette(unsigned char nAct); // 0x004FB480
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall FONT_FreeSplitText(D2SplittedTextStrc* pLines); // 0x005028A0
 void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
@@ -871,7 +871,7 @@ void __stdcall SCALE_AdjustPerspectivePosition(int nX, int nY, int nZ, int* pOut
 void __stdcall SCALE_AdjustPerspectivePosition(int nPrecisionX, int nPrecisionY, int nArg, int* pX, int* pY); // 0x004F6760
 void __stdcall D2GFX_FloorTileDraw(D2GridInfoStrc* pInfo, D2GridCellStrc* pCells, int nX, int nY, int nSubX, int nSubY, int nAlpha, int nMode, int nArg); // 0x004F68E0
 void __stdcall TILE_ShadowTileDraw(int nHandle, int nX, int nY, int nArg4, int nArg5); // 0x004F6980
-void __stdcall sub_004F90A0(int nResolution); // 0x004F90A0
+int __stdcall D2WIN_SetResolution(int nResolution); // 0x004F90A0
 void __stdcall STRTABLE_GetLanguageInfoField(void* pOut, int nField); // 0x00525260
 int __stdcall GAME_UpdateClients(int bForceUpdate1, int bForceUpdate2); // 0x0052FD90
 void __stdcall D2CMPPalShiftSetAct(int nMode); // 0x00600C00
