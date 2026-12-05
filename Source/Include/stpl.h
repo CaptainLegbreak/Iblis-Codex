@@ -5,6 +5,9 @@
 extern "C" void* __stdcall SMemAlloc(unsigned int nBytes, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
 extern "C" void* __stdcall SMemReAlloc(void* pMemory, unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x004133D0
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
+char* __stdcall SStrDup(const char* szString); // 0x00414310
+int __stdcall SStrCmp(const char* szString1, const char* szString2, int nMaxChars); // 0x00413550
+int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
 
 // The compiler's type descriptor (typeid); only its address is used here.
 class type_info
@@ -24,22 +27,85 @@ private:
 // The hash tables' key types: no key, and a string key (case-insensitive for HASHKEY_STRI).
 class HASHKEY_NONE
 {
+public:
+    int operator==(const HASHKEY_NONE& key) const
+    {
+        return 1;
+    }
 };
 
 class HASHKEY_STR
 {
 public:
     char* m_str;
+
+    HASHKEY_STR()
+    {
+        m_str = 0;
+    }
+    HASHKEY_STR(const char* str)
+    {
+        m_str = SStrDup(str);
+    }
+    ~HASHKEY_STR()
+    {
+        if (m_str)
+            SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E4, 0);
+    }
+    HASHKEY_STR& operator=(const HASHKEY_STR& source)
+    {
+        if (m_str)
+            SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E9, 0);
+        m_str = SStrDup(source.m_str);
+        return *this;
+    }
+    char* GetString()
+    {
+        return m_str;
+    }
+    int operator==(const HASHKEY_STR& key) const
+    {
+        return !SStrCmp(m_str, key.m_str, 0x7FFFFFFF);
+    }
 };
 
 class HASHKEY_STRI : public HASHKEY_STR
 {
+public:
+    HASHKEY_STRI()
+    {
+    }
+    HASHKEY_STRI(const char* str) : HASHKEY_STR(str)
+    {
+    }
+    HASHKEY_STRI& operator=(const HASHKEY_STRI& source)
+    {
+        HASHKEY_STR::operator=(source);
+        return *this;
+    }
+    int operator==(const HASHKEY_STRI& key) const
+    {
+        return !SStrCmpI(m_str, key.m_str, 0x7FFFFFFF);
+    }
 };
 
 class HASHKEY_PTR
 {
 public:
     void* m_ptr;
+
+    HASHKEY_PTR()
+    {
+        m_ptr = 0;
+    }
+    HASHKEY_PTR(void* ptr)
+    {
+        m_ptr = ptr;
+    }
+    int operator==(const HASHKEY_PTR& key) const
+    {
+        return m_ptr == key.m_ptr;
+    }
 };
 
 template<class T> struct TSLink;

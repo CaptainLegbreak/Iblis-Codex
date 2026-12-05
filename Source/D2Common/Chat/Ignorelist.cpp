@@ -24,17 +24,7 @@ struct D2PoolSystemStrc;
 __declspec(nothrow) char* __stdcall SStrDup(const char* szString);                                                             // 0x00414310
 
 
-// Storm's string hash key (stpl.h's HASHKEY_STR, with the members this unit defines).
-class HASHKEY_STR
-{
-public:
-    char* m_str;
-
-    HASHKEY_STR(const char* str);
-    ~HASHKEY_STR();
-    HASHKEY_STR& operator=(const HASHKEY_STR& source);
-    char* GetString();
-};
+#include "stpl.h"
 
 
 struct D2CommonStormSlotListBStrc;
@@ -156,37 +146,14 @@ struct D2CommonStormSlotLinkStrc
     void sub_0060E760_Unlink();
 };
 
-// Storm's case-insensitive string hash key (stpl.h's HASHKEY_STRI). Its constructor from a string, destructor and
-// operator= are emitted out of line at 0x60DD00, 0x60DD90 and 0x60E130.
+// Storm's string keys come from stpl.h; the compiler's out-of-line copies of their members are these functions.
+// build: symbol ??0HASHKEY_STR@@QAE@PBD@Z 0x0060DC70
+// build: symbol ??1HASHKEY_STR@@QAE@XZ 0x0060DC90
+// build: symbol ??4HASHKEY_STR@@QAEAAV0@ABV0@@Z 0x0060DCB0
+// build: symbol ?GetString@HASHKEY_STR@@QAEPADXZ 0x0060DCF0
 // build: symbol ??0HASHKEY_STRI@@QAE@PBD@Z 0x0060DD00
+// build: symbol ??1HASHKEY_STRI@@QAE@XZ 0x0060DD90
 // build: symbol ??4HASHKEY_STRI@@QAEAAV0@ABV0@@Z 0x0060E130
-class HASHKEY_STRI
-{
-public:
-    char* m_str;
-
-    HASHKEY_STRI()
-    {
-        m_str = 0;
-    }
-    HASHKEY_STRI(const char* szString)
-    {
-        m_str = SStrDup(szString);
-    }
-    // 0x0060DD90
-    ~HASHKEY_STRI()
-    {
-        if (m_str)
-            SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E4, 0);
-    }
-    HASHKEY_STRI& operator=(const HASHKEY_STRI& source)
-    {
-        if (m_str)
-            SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E9, 0);
-        m_str = SStrDup(source.m_str);
-        return *this;
-    }
-};
 
 #include "D2ChatStorm.h"
 
@@ -891,36 +858,7 @@ void __cdecl operator delete(void* pMemory, void* pWhere) throw();
 
 
 
-// build: symbol ??4HASHKEY_STR@@QAEAAV0@ABV0@@Z 0x0060DCB0
 // build: symbol ??_7ChatIgnoreList@@6B@ 0x006E6248
-// 0x0060DC70
-HASHKEY_STR::HASHKEY_STR(const char* str)
-{
-    m_str = SStrDup(str);
-}
-
-// 0x0060DC90
-HASHKEY_STR::~HASHKEY_STR()
-{
-    if (m_str)
-        SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E4, 0);
-}
-
-// 0x0060DCB0
-HASHKEY_STR& HASHKEY_STR::operator=(const HASHKEY_STR& source)
-{
-    if (m_str)
-        SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E9, 0);
-    m_str = SStrDup(source.m_str);
-    return *this;
-}
-
-// 0x0060DCF0
-char* HASHKEY_STR::GetString()
-{
-    return m_str;
-}
-
 // build: symbol ??_GChatIgnoreList@@UAEPAXI@Z 0x0060DD60
 inline void D2CommonChatIgnoreListStrc::operator delete(void* pMemory)
 {
@@ -997,7 +935,7 @@ void D2CommonIgnoreListStrc::IGNORELIST_CopyAccountFromStar(const char* szName, 
 // 0x0060E0B0
 char* D2CommonStringEntryNodeStrc::IGNORELIST_GetStringEntryKey()
 {
-    return m_key.m_str;
+    return m_key.GetString();
 }
 
 // 0x0060E0C0
