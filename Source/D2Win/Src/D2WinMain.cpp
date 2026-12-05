@@ -336,7 +336,6 @@ extern int gnScreenshotIndex; // 0x0072DC40
 
 
 
-extern int gnMouseX_007D55A4; // 0x007D55A4
 
 
 unsigned long gdwLastScreenshotTick; // 0x007D5600
@@ -1458,7 +1457,7 @@ static D2WinControlStrc* __stdcall CONTROL_PickClosestToMouse(D2WinControlStrc* 
 {
     if (!first) return second;
     if (!second) return first;
-    int mouseX = gnMouseX_007D55A4;
+    int mouseX = gtMousePosition.x;
     int mouseY = gtMousePosition.y;
     int dx1, dy1, dx2, dy2;
     if (mouseX < first->nImageX)
@@ -1899,16 +1898,6 @@ void __stdcall D2Win_COMMANDS_MouseButton(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
 }
 
-extern "C" void __cdecl D2Win_COMMANDS_Char(); // 0x004F9B60
-extern "C" void __cdecl D2Win_COMMANDS_VirtualKey(); // 0x004F9BF0
-extern "C" void __cdecl D2Win_COMMANDS_ControlDown(); // 0x004F9C80
-extern "C" void __cdecl D2Win_COMMANDS_ControlUp(); // 0x004F9CA0
-extern "C" void __cdecl D2Win_COMMANDS_ActivateApp(); // 0x004F9F20
-extern "C" void __cdecl D2Win_COMMANDS_MouseWheel(); // 0x004FA340
-extern "C" void __cdecl D2Win_COMMANDS_MouseMove(); // 0x004FA6B0
-extern "C" void __cdecl D2Win_COMMANDS_Escape(); // 0x004FA760
-extern "C" void __cdecl D2Win_COMMANDS_Snapshot(); // 0x004FA840
-extern "C" void __cdecl D2Win_COMMANDS_MouseButton(); // 0x004FA860
 
 extern "C" const char* gData_0072DC00[15] = { // 0x0072DC00
     "English",
