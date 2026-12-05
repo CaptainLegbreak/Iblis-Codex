@@ -36,13 +36,6 @@ public:
     char* GetString();
 };
 
-struct D2StormHashKeyStrIBStrc
-{
-    char* m_str;
-
-    D2StormHashKeyStrIBStrc(const char* szString);
-    D2StormHashKeyStrIBStrc& operator=(const D2StormHashKeyStrIBStrc& source);
-};
 
 struct D2CommonStormSlotListBStrc;
 
@@ -163,25 +156,30 @@ struct D2CommonStormSlotLinkStrc
     void sub_0060E760_Unlink();
 };
 
-struct D2StormHashKeyStrIStrc
+// Storm's case-insensitive string hash key (stpl.h's HASHKEY_STRI). Its constructor from a string, destructor and
+// operator= are emitted out of line at 0x60DD00, 0x60DD90 and 0x60E130.
+// build: symbol ??0HASHKEY_STRI@@QAE@PBD@Z 0x0060DD00
+// build: symbol ??4HASHKEY_STRI@@QAEAAV0@ABV0@@Z 0x0060E130
+class HASHKEY_STRI
 {
+public:
     char* m_str;
 
-    D2StormHashKeyStrIStrc()
+    HASHKEY_STRI()
     {
         m_str = 0;
     }
-    D2StormHashKeyStrIStrc(const char* szString)
+    HASHKEY_STRI(const char* szString)
     {
         m_str = SStrDup(szString);
     }
     // 0x0060DD90
-    ~D2StormHashKeyStrIStrc()
+    ~HASHKEY_STRI()
     {
         if (m_str)
             SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E4, 0);
     }
-    D2StormHashKeyStrIStrc& operator=(const D2StormHashKeyStrIStrc& source)
+    HASHKEY_STRI& operator=(const HASHKEY_STRI& source)
     {
         if (m_str)
             SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E9, 0);
@@ -388,7 +386,7 @@ struct D2CommonMappingEntryNodeBaseStrc
     unsigned int m_hashval;
     D2CommonStormSlotLinkStrc m_linktoslot;
     D2CommonStormSlotLinkStrc m_linktofull;
-    D2StormHashKeyStrIStrc m_key;
+    HASHKEY_STRI m_key;
 
     ~D2CommonMappingEntryNodeBaseStrc();                                                                    // 0x0060EA10
 };
@@ -410,7 +408,7 @@ struct D2CommonStringEntryNodeStrc
     unsigned int m_hashval;
     D2CommonStormSlotLinkStrc m_linktoslot;
     D2CommonStormSlotLinkStrc m_linktofull;
-    D2StormHashKeyStrIStrc m_key;
+    HASHKEY_STRI m_key;
 
     ~D2CommonStringEntryNodeStrc();                                                                         // 0x0060EAE0
     void IGNORELIST_DestroyStringEntryNode();
@@ -641,8 +639,6 @@ struct StringEntryNode;
 
 struct MappingEntryNode;
 
-class HASHKEY_STRI;
-
 template <class T, class KEY> class TSHashTable;
 
 typedef TSHashTable<StringEntryNode, HASHKEY_STRI> D2CommonStormHashTableAStrc;
@@ -682,7 +678,7 @@ public:
     char* IGNORELIST_GetStringTableNext(char* pNode);
     char* IGNORELIST_DeleteStringTableNodeAndGetNext(D2CommonStringEntryNodeStrc* pNode);
     void IGNORELIST_InternalClearStringTable(int bWarn);                                                             // 0x0060EB70
-    D2CommonStringEntryNodeStrc* IGNORELIST_InternalFindStringTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key);
+    D2CommonStringEntryNodeStrc* IGNORELIST_InternalFindStringTableNode(unsigned int nHashVal, const HASHKEY_STRI& key);
     D2CommonStringEntryNodeStrc* IGNORELIST_FindStringTableNode(const char* szKey);                                       // 0x0060F8B0
     D2CommonStringEntryNodeStrc* IGNORELIST_NewStringTableNode(const char* szKey, unsigned int nExtraBytes, unsigned int nFlags); // 0x00610D60
     void IGNORELIST_ClearStringTable();
@@ -693,7 +689,7 @@ public:
         m_slotlistarray.m_data[nHashVal & m_slotmask].LinkNode((char*)pNode, 2, 0);
     }
     void IGNORELIST_GrowStringTableSlots();
-    D2CommonStringEntryNodeStrc* IGNORELIST_InternalNewStringTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key, unsigned int nExtraBytes, unsigned int nFlags);
+    D2CommonStringEntryNodeStrc* IGNORELIST_InternalNewStringTableNode(unsigned int nHashVal, const HASHKEY_STRI& key, unsigned int nExtraBytes, unsigned int nFlags);
 };
 
 template <> class TSHashTable<MappingEntryNode, HASHKEY_STRI>
@@ -717,7 +713,7 @@ public:
     char* IGNORELIST_GetMappingTableNext(char* pNode);
     void IGNORELIST_InternalClearMappingTable(int bWarn);                                                             // 0x0060EE60
     void IGNORELIST_ClearMappingTable();
-    D2CommonMappingEntryNodeStrc* IGNORELIST_InternalFindMappingTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key); // 0x0060F1D0
+    D2CommonMappingEntryNodeStrc* IGNORELIST_InternalFindMappingTableNode(unsigned int nHashVal, const HASHKEY_STRI& key); // 0x0060F1D0
     D2CommonMappingEntryNodeStrc* IGNORELIST_FindMappingTableNode(const char* szKey);                                      // 0x0060F510
     void InternalLinkNode(D2CommonMappingEntryNodeStrc* pNode, unsigned int nHashVal)
     {
@@ -726,7 +722,7 @@ public:
     void IGNORELIST_GrowMappingTableSlots();
     D2CommonMappingEntryNodeStrc* IGNORELIST_NewMappingTableNode(const char* szKey, unsigned int nExtraBytes, unsigned int nFlags); // 0x00611170
     int IGNORELIST_MonitorMappingTableFullness(unsigned int nSlot);                                                                   // 0x00610CA0
-    D2CommonMappingEntryNodeStrc* IGNORELIST_InternalNewMappingTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key, unsigned int nExtraBytes, unsigned int nFlags);
+    D2CommonMappingEntryNodeStrc* IGNORELIST_InternalNewMappingTableNode(unsigned int nHashVal, const HASHKEY_STRI& key, unsigned int nExtraBytes, unsigned int nFlags);
 };
 
 class ChatIgnoreList;
@@ -792,8 +788,6 @@ public:
 };
 
 PROFHOOKFN gpfnProfHook; // 0x0096BC28
-
-struct D2StormHashKeyStrIStrc;
 
 extern "C" const char gszTypeNameMappingEntryNode[]; // 0x0074362C
 
@@ -898,7 +892,6 @@ void __cdecl operator delete(void* pMemory, void* pWhere) throw();
 
 
 // build: symbol ??4HASHKEY_STR@@QAEAAV0@ABV0@@Z 0x0060DCB0
-// build: symbol ??4D2StormHashKeyStrIBStrc@@QAEAAU0@ABU0@@Z 0x0060E130
 // build: symbol ??_7ChatIgnoreList@@6B@ 0x006E6248
 // 0x0060DC70
 HASHKEY_STR::HASHKEY_STR(const char* str)
@@ -926,12 +919,6 @@ HASHKEY_STR& HASHKEY_STR::operator=(const HASHKEY_STR& source)
 char* HASHKEY_STR::GetString()
 {
     return m_str;
-}
-
-// 0x0060DD00
-D2StormHashKeyStrIBStrc::D2StormHashKeyStrIBStrc(const char* szString)
-{
-    m_str = SStrDup(szString);
 }
 
 // build: symbol ??_GChatIgnoreList@@UAEPAXI@Z 0x0060DD60
@@ -1017,15 +1004,6 @@ char* D2CommonStringEntryNodeStrc::IGNORELIST_GetStringEntryKey()
 bool D2CommonStormSlotLinkStrc::IGNORELIST_IsLinkLinked()
 {
     return m_next != 0;
-}
-
-// 0x0060E130
-D2StormHashKeyStrIBStrc& D2StormHashKeyStrIBStrc::operator=(const D2StormHashKeyStrIBStrc& source)
-{
-    if (m_str)
-        SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E9, 0);
-    m_str = SStrDup(source.m_str);
-    return *this;
 }
 
 // 0x0060E1A0
@@ -1610,7 +1588,7 @@ inline D2CommonStormSlotListCStrc::~D2CommonStormSlotListCStrc()
 }
 
 // 0x0060F1D0
-D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_InternalFindMappingTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key)
+D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_InternalFindMappingTableNode(unsigned int nHashVal, const HASHKEY_STRI& key)
 {
     for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (int)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
     {
@@ -1702,11 +1680,11 @@ void D2CommonIgnoreListStrc::IGNORELIST_ClearAccountAliases()
 // 0x0060F510
 D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_FindMappingTableNode(const char* szKey)
 {
-    return IGNORELIST_InternalFindMappingTableNode(SStrHash(szKey, 0, 0), D2StormHashKeyStrIStrc(szKey));
+    return IGNORELIST_InternalFindMappingTableNode(SStrHash(szKey, 0, 0), HASHKEY_STRI(szKey));
 }
 
 // 0x0060F590
-D2CommonStringEntryNodeStrc* D2CommonStormHashTableAStrc::IGNORELIST_InternalFindStringTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key)
+D2CommonStringEntryNodeStrc* D2CommonStormHashTableAStrc::IGNORELIST_InternalFindStringTableNode(unsigned int nHashVal, const HASHKEY_STRI& key)
 {
     for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (int)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
     {
@@ -1840,7 +1818,7 @@ int D2CommonIgnoreListStrc::IGNORELIST_TranslateAlias(const char* szName, char* 
 // 0x0060F8B0
 D2CommonStringEntryNodeStrc* D2CommonStormHashTableAStrc::IGNORELIST_FindStringTableNode(const char* szKey)
 {
-    return IGNORELIST_InternalFindStringTableNode(SStrHash(szKey, 0, 0), D2StormHashKeyStrIStrc(szKey));
+    return IGNORELIST_InternalFindStringTableNode(SStrHash(szKey, 0, 0), HASHKEY_STRI(szKey));
 }
 
 inline unsigned int RoundUpInline(unsigned int nValue, unsigned int nAlign)
@@ -2342,7 +2320,7 @@ D2CommonStormHashTableBStrc::TSHashTable()
 }
 
 // 0x00610BE0
-D2CommonStringEntryNodeStrc* D2CommonStormHashTableAStrc::IGNORELIST_InternalNewStringTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key, unsigned int nExtraBytes, unsigned int nFlags)
+D2CommonStringEntryNodeStrc* D2CommonStormHashTableAStrc::IGNORELIST_InternalNewStringTableNode(unsigned int nHashVal, const HASHKEY_STRI& key, unsigned int nExtraBytes, unsigned int nFlags)
 {
     unsigned int nSlot = nHashVal & m_slotmask;
     if (IGNORELIST_MonitorStringTableFullness(nSlot))
@@ -2392,12 +2370,12 @@ void* D2Object00610D30Strc::sub_00610D30_Delete(unsigned int nFlags)
 // 0x00610D60
 D2CommonStringEntryNodeStrc* D2CommonStormHashTableAStrc::IGNORELIST_NewStringTableNode(const char* szKey, unsigned int nExtraBytes, unsigned int nFlags)
 {
-    D2StormHashKeyStrIStrc key(szKey);
+    HASHKEY_STRI key(szKey);
     return IGNORELIST_InternalNewStringTableNode(SStrHash(szKey, 0, 0), key, nExtraBytes, nFlags);
 }
 
 // 0x00610DF0
-D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_InternalNewMappingTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key, unsigned int nExtraBytes, unsigned int nFlags)
+D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_InternalNewMappingTableNode(unsigned int nHashVal, const HASHKEY_STRI& key, unsigned int nExtraBytes, unsigned int nFlags)
 {
     unsigned int nSlot = nHashVal & m_slotmask;
     if (IGNORELIST_MonitorMappingTableFullness(nSlot))
@@ -2505,7 +2483,7 @@ void D2CommonIgnoreListStrc::IGNORELIST_LoadFromFile()
 // 0x00611170
 D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_NewMappingTableNode(const char* szKey, unsigned int nExtraBytes, unsigned int nFlags)
 {
-    D2StormHashKeyStrIStrc key(szKey);
+    HASHKEY_STRI key(szKey);
     return IGNORELIST_InternalNewMappingTableNode(SStrHash(szKey, 0, 0), key, nExtraBytes, nFlags);
 }
 
