@@ -76,7 +76,7 @@ int __fastcall CHATDLG_PrintText(Unicode* pText, int nColor); // 0x0043E610
 
 void __stdcall COMCALLBACK_RemoveTableString(Unicode* pText); // 0x00446A90
 
-void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
+int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
 int __stdcall IMAGE_GetFrameCount(D2WinControlStrc* pBar); // 0x004FD1B0
 
@@ -180,7 +180,6 @@ void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone
 
 void __cdecl COMCALLBACK_ClearSelectedUser(); // 0x00448050
 
-extern D2WinEditBoxStrc* gpChatEditBox_0077BD94; // 0x0077BD94
 
 extern D2LaunchFuncsStrc* gpLaunchFuncs; // 0x0077B09C
 
@@ -720,14 +719,14 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     gpPanelCancelButton = CONTROL_Create(&gtControlInit_0070E110);
     CONTROL_SetEscapeButton(gpPanelCancelButton);
     gpCreateName = CONTROL_Create(&gtCreateNameInit);
-    sub_004FDD50_SetMaxLength(gpCreateName, 0x10);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpCreateName), 0x10);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpCreateName), CHATDLG_IsNameChar);
     EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpCreateName), CHATDLG_OnCreateNameEnter);
     gpCreatePassword = CONTROL_Create(&gtCreatePasswordInit);
-    sub_004FDD50_SetMaxLength(gpCreatePassword, 0x10);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpCreatePassword), 0x10);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpCreatePassword), CHATDLG_IsPrintableChar);
     gpCreateDesc = CONTROL_Create(&gtCreateDescInit);
-    sub_004FDD50_SetMaxLength(gpCreateDesc, 0x20);
+    EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpCreateDesc), 0x20);
     EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpCreateDesc), sub_004435D0_IsTextChar);
 // build: symbol ?gszLevelDiffText@* 0x0070EBD0
     sprintf(gszLevelDiffText, gszFormatD, 4);
@@ -737,7 +736,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     {
         gpMaxPlayerControl = CONTROL_Create(&gtMaxPlayersEditInit);
         EDITBOX_SetAnsiText(gpMaxPlayerControl, gszMaxPlayersText);
-        sub_004FDD50_SetMaxLength(gpMaxPlayerControl, 3);
+        EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), 3);
         EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), D2Win_10078_IsNumber);
         EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), CHATDLG_OnMaxPlayersEnter);
         gpLevelDiffCheck = CONTROL_Create(&gtLevelDiffCheckInit);
@@ -745,47 +744,47 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
         gpLevelDiffEdit = CONTROL_Create(&gtLevelDiffEditInit);
         EDITBOX_SetAnsiText(gpLevelDiffEdit, gszLevelDiffText);
-        sub_004FDD50_SetMaxLength(gpLevelDiffEdit, 3);
+        EDITBOX_SetMaxLength(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), 3);
         EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), D2Win_10078_IsNumber);
         EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), CHATDLG_OnLevelDiffEnter);
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpLevelDiffEdit, 0);
         gpLevelDiffLabel = CONTROL_Create(&gtLevelDiffLabelInit);
-        sub_004FC9B0_SetText(gpLevelDiffLabel, D2LANG_GetStringFromTblIndex(0x148B), 5, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpLevelDiffLabel), D2LANG_GetStringFromTblIndex(0x148B), 5, 0, 0);
         gpControl_00798C08 = CONTROL_Create(&gtControlInit_0070DBA0);
-        sub_004FC9B0_SetText(gpControl_00798C08, D2LANG_GetStringFromTblIndex(0x148C), 5, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_00798C08), D2LANG_GetStringFromTblIndex(0x148C), 5, 0, 0);
         gpMaxPlayersUpButton = CONTROL_Create(&gtMaxPlayersUpInit);
         gpMaxPlayersDownButton = CONTROL_Create(&gtMaxPlayersDownInit);
         gpLevelDiffUpButton = CONTROL_Create(&gtLevelDiffUpInit);
         gpLevelDiffDownButton = CONTROL_Create(&gtLevelDiffDownInit);
         gpLevelDiffGreyArrows = CONTROL_Create(&gtLevelDiffGreyArrowsInit);
-        sub_00500B20_SetValue(gpMaxPlayersDownButton, 2);
-        sub_00500B20_SetValue(gpLevelDiffDownButton, 2);
+        BUTTON_SetBaseFrame(static_cast<D2WinButtonStrc*>(gpMaxPlayersDownButton), 2);
+        BUTTON_SetBaseFrame(static_cast<D2WinButtonStrc*>(gpLevelDiffDownButton), 2);
         CONTROL_SetVisible(gpLevelDiffGreyArrows, 1);
         CONTROL_SetEnabled(gpLevelDiffGreyArrows, 0);
         CONTROL_SetVisible(gpLevelDiffUpButton, 0);
         CONTROL_SetVisible(gpLevelDiffDownButton, 0);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 0);
         CONTROL_SetEnabled(gpLevelDiffDownButton, 0);
-        sub_004FDDD0_LinkTab(gpCreateName, gpCreatePassword);
-        sub_004FDDD0_LinkTab(gpCreatePassword, gpCreateDesc);
-        sub_004FDDD0_LinkTab(gpCreateDesc, gpMaxPlayerControl);
-        sub_004FDDD0_LinkTab(gpMaxPlayerControl, gpLevelDiffEdit);
-        sub_004FDDD0_LinkTab(gpLevelDiffEdit, gpCreateName);
+        D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreateName), static_cast<D2WinEditBoxStrc*>(gpCreatePassword));
+        D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreatePassword), static_cast<D2WinEditBoxStrc*>(gpCreateDesc));
+        D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreateDesc), static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl));
+        D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit));
+        D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), static_cast<D2WinEditBoxStrc*>(gpCreateName));
         CHATDLG_LoadLevelRestriction();
         MAINMENUS_LoadMaxPlayers();
     }
     else
     {
-        sub_004FDDD0_LinkTab(gpCreateName, gpCreatePassword);
-        sub_004FDDD0_LinkTab(gpCreatePassword, gpCreateDesc);
-        sub_004FDDD0_LinkTab(gpCreateDesc, gpCreateName);
+        D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreateName), static_cast<D2WinEditBoxStrc*>(gpCreatePassword));
+        D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreatePassword), static_cast<D2WinEditBoxStrc*>(gpCreateDesc));
+        D2Win_10080_EDITBOX_SetNextEditBox(static_cast<D2WinEditBoxStrc*>(gpCreateDesc), static_cast<D2WinEditBoxStrc*>(gpCreateName));
         gpMaxPlayersLabel = CONTROL_Create(&gtMaxPlayersLabelInit);
-        sub_004FC9B0_SetText(gpMaxPlayersLabel, D2LANG_GetStringFromTblIndex(0x148A), 5, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpMaxPlayersLabel), D2LANG_GetStringFromTblIndex(0x148A), 5, 0, 0);
         gpLevelDiffLabel = CONTROL_Create(&gtLevelDiffLabelInit);
-        sub_004FC9B0_SetText(gpLevelDiffLabel, D2LANG_GetStringFromTblIndex(0x148B), 5, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpLevelDiffLabel), D2LANG_GetStringFromTblIndex(0x148B), 5, 0, 0);
         gpControl_00798C08 = CONTROL_Create(&gtControlInit_0070DBA0);
-        sub_004FC9B0_SetText(gpControl_00798C08, D2LANG_GetStringFromTblIndex(0x148C), 5, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpControl_00798C08), D2LANG_GetStringFromTblIndex(0x148C), 5, 0, 0);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
         CONTROL_SetVisible(gpLevelDiffBoxImage, 1);
         gpLevelDiffGreyArrows = CONTROL_Create(&gtLevelDiffGreyArrowsInit);
@@ -809,7 +808,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     int bExpansion = gpCharInfo->aFlags1EF[0] & 0x20;
     if ((!bExpansion && nLevel >= 8) || nLevel >= 10)
     {
-        sub_004FC9B0_SetText(gpHellLabel, D2LANG_GetStringFromTblIndex(0x2720), 4, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpHellLabel), D2LANG_GetStringFromTblIndex(0x2720), 4, 0, 0);
         if (dwDifficulty == 2)
         {
             BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpHellRadio), 1);
@@ -820,12 +819,12 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     }
     else
     {
-        sub_004FC9B0_SetText(gpHellLabel, D2LANG_GetStringFromTblIndex(0x2720), 5, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpHellLabel), D2LANG_GetStringFromTblIndex(0x2720), 5, 0, 0);
         CHATDLG_DisableControl(gpHellRadio);
     }
     if ((!bExpansion && nLevel >= 4) || nLevel >= 5)
     {
-        sub_004FC9B0_SetText(gpNightmareLabel, D2LANG_GetStringFromTblIndex(0x2721), 4, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpNightmareLabel), D2LANG_GetStringFromTblIndex(0x2721), 4, 0, 0);
         if (dwDifficulty == 1)
         {
             BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpNightmareRadio), 1);
@@ -836,11 +835,11 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     }
     else
     {
-        sub_004FC9B0_SetText(gpNightmareLabel, D2LANG_GetStringFromTblIndex(0x2721), 5, 0, 0);
+        TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpNightmareLabel), D2LANG_GetStringFromTblIndex(0x2721), 5, 0, 0);
         CHATDLG_DisableControl(gpNightmareRadio);
     }
     gpNormalLabel = CONTROL_Create(&gtNormalLabelInit);
-    sub_004FC9B0_SetText(gpNormalLabel, D2LANG_GetStringFromTblIndex(0x2722), 4, 0, 0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gpNormalLabel), D2LANG_GetStringFromTblIndex(0x2722), 4, 0, 0);
     gpNormalRadio = CONTROL_Create(&gtNormalRadioInit);
     if (!bSelected)
     {
@@ -937,7 +936,7 @@ int __stdcall CHARSEL_SendChatLine(int nArg)
 int __stdcall COMCALLBACK_SendChatLine(int nUnused)
 {
     char szText[0x100];
-    const Unicode* wszText = D2Win_10077_EDITBOX_GetText(gpChatEditBox_0077BD94);
+    const Unicode* wszText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     if (!wszText || !UNICODE_StrLen(wszText))
     {
         return 1;
@@ -960,7 +959,7 @@ int __stdcall COMCALLBACK_SendEmoteLine(int nUnused)
 {
     char szText[0x12C];
     char szLine[0x12C];
-    const Unicode* wszText = D2Win_10077_EDITBOX_GetText(gpChatEditBox_0077BD94);
+    const Unicode* wszText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     if (wszText && UNICODE_StrLen(wszText))
     {
         UNICODE_ToAscii(szText, wszText, sizeof(szText));
@@ -993,7 +992,7 @@ int __stdcall COMCALLBACK_SendAwayCommand(int nUnused)
             return 0;
         }
         gpLaunchFuncs->pfnChatCommand(szText);
-        EDITBOX_SetText(gpChatEditBox_0077BD94, 0);
+        EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0);
     }
     return 1;
 }
@@ -2354,7 +2353,7 @@ int __stdcall COMCALLBACK_SquelchSelectedUser(int nUnused)
     }
 
     gpLaunchFuncs->pfnChatCommand(szText);
-    EDITBOX_SetText(gpChatEditBox_0077BD94, 0);
+    EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0);
     pName = const_cast<char*>(SStrChr(szName, '*'));
     if (!pName || !*++pName)
     {
@@ -2399,7 +2398,7 @@ int __stdcall COMCALLBACK_UnsquelchSelectedUser(int nUnused)
     }
 
     gpLaunchFuncs->pfnChatCommand(szText);
-    EDITBOX_SetText(gpChatEditBox_0077BD94, 0);
+    EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0);
     sub_00611560_GetSquelchList()->Unsquelch(szName);
     return 1;
 }
@@ -2756,7 +2755,7 @@ int __stdcall CHATDLG_ShowStandardLadder(int nArg); // 0x00440C10
 int __stdcall CHATDLG_ShowExpansionLadder(int nArg); // 0x00440C40
 int __stdcall CHATDLG_ShowExpansionHardcoreLadder(int nArg); // 0x00440C70
 int __stdcall CHATDLG_OpenLadderScreen(int nArg); // 0x00442350
-extern "C" void __cdecl sub_004456D0(); // 0x004456D0
+int __stdcall CHATDLG_SubmitCreateGame(int nArg); // 0x004456D0
 int __stdcall CHATDLG_IncrementMaxPlayers(int nArg); // 0x004433C0
 int __stdcall CHATDLG_DecrementMaxPlayers(int nArg); // 0x00443420
 int __stdcall CHATDLG_IncrementLevelRange(int nArg); // 0x00443480

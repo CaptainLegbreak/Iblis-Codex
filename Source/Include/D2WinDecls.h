@@ -51,7 +51,7 @@ void __fastcall FONT_DrawTextWithBackground(const Unicode* wszText, int nX, int 
 void __fastcall D2COMP_DrawCompositeShadow(D2CompositeUnitStrc* pCompositeUnit); // 0x00503A50
 int __fastcall D2COMP_DrawCompositeUnit(D2CompositeUnitStrc* pCompositeUnit, int nGamma); // 0x00503BA0
 void __stdcall D2COMP_SetCharInfo(D2CompositeUnitStrc* hCompositeUnit, const Unicode* pAccountName, const Unicode* pCharName, const Unicode* pGuildTag, const Unicode* pRealmName, int nCharLevel, int dwProductCode); // 0x00504270
-int __cdecl D2COMP_GetFirstCompositeUnit(); // 0x00505150
+D2CompositeUnitStrc* __cdecl D2COMP_GetFirstCompositeUnit(); // 0x00505150
 D2CompositeUnitStrc* __stdcall D2COMP_GetNextCompositeUnit(D2CompositeUnitStrc* ptUnit); // 0x00505160
 int __stdcall D2COMP_GetFrameCount(D2CompositeUnitStrc* ptUnit); // 0x00505230
 void __fastcall D2COMP_InitEmblemColorTables(); // 0x005055D0

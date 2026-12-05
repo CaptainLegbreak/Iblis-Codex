@@ -20,7 +20,7 @@ static void CHATDLG_ShowGameInfo(int nIndex)
         return;
 
     D2LaunchGameRecStrc* pGame = &gaNewGames[nIndex];
-    sub_004FB6A0_ClearText(gpGameInfoText);
+    TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpGameInfoText));
     if (strlen(&pGame->szName[0x10]))
     {
         TEXTBOX_AddAnsiText(gpGameInfoText, &pGame->szName[0x10]);
@@ -50,8 +50,8 @@ static inline int CHATDLG_IsDoubleClick(int nSelection)
 int __stdcall CHATDLG_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
 {
 // build: symbol ?gpGameList@* 0x00798BC0
-    const int nSelection = sub_004FB990_GetSelection(gpGameList);
-    sub_004FB6A0_ClearText(gpGameInfoText);
+    const int nSelection = TEXTBOX_GetSelection(static_cast<D2WinTextBoxStrc*>(gpGameList));
+    TEXTBOX_ClearLines(static_cast<D2WinTextBoxStrc*>(gpGameInfoText));
     if (nSelection != -1)
     {
         if (pMsg->uMessage == 0x201 && CHATDLG_IsDoubleClick(nSelection))

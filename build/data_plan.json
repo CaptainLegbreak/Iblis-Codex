@@ -1046,18 +1046,7 @@
   "Source/D2Win/Src/D2WinMain.cpp": {
    "bytes": 396,
    "definitions": 1,
-   "externs": [
-    "extern \"C\" void __cdecl sub_004F9B60(); // 0x004F9B60",
-    "extern \"C\" void __cdecl sub_004F9BF0(); // 0x004F9BF0",
-    "extern \"C\" void __cdecl sub_004F9C80(); // 0x004F9C80",
-    "extern \"C\" void __cdecl sub_004F9CA0(); // 0x004F9CA0",
-    "extern \"C\" void __cdecl sub_004F9F20(); // 0x004F9F20",
-    "extern \"C\" void __cdecl sub_004FA340(); // 0x004FA340",
-    "extern \"C\" void __cdecl sub_004FA6B0(); // 0x004FA6B0",
-    "extern \"C\" void __cdecl sub_004FA760(); // 0x004FA760",
-    "extern \"C\" void __cdecl sub_004FA840(); // 0x004FA840",
-    "extern \"C\" void __cdecl sub_004FA860(); // 0x004FA860"
-   ],
+   "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Win/Src/D2WinMain.inc",
    "lang": "cpp",
@@ -26739,7 +26728,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26775,7 +26764,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26811,7 +26800,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26847,7 +26836,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26883,7 +26872,7 @@
      36,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ],
@@ -26927,7 +26916,7 @@
      32,
      "0x004456D0",
      "queue_function",
-     "sub_004456D0",
+     "CHATDLG_SubmitCreateGame",
      0,
      "func"
     ]
@@ -72033,8 +72022,8 @@
     [
      8,
      "0x004FA6B0",
-     "queue_function",
-     "sub_004FA6B0",
+     "names.json",
+     "D2Win_COMMANDS_MouseMove",
      0,
      "func"
     ],
@@ -72057,192 +72046,192 @@
     [
      44,
      "0x004FA860",
-     "queue_function",
-     "sub_004FA860",
+     "names.json",
+     "D2Win_COMMANDS_MouseButton",
      0,
      "func"
     ],
     [
      56,
      "0x004FA860",
-     "queue_function",
-     "sub_004FA860",
+     "names.json",
+     "D2Win_COMMANDS_MouseButton",
      0,
      "func"
     ],
     [
      68,
      "0x004FA860",
-     "queue_function",
-     "sub_004FA860",
+     "names.json",
+     "D2Win_COMMANDS_MouseButton",
      0,
      "func"
     ],
     [
      80,
      "0x004FA860",
-     "queue_function",
-     "sub_004FA860",
+     "names.json",
+     "D2Win_COMMANDS_MouseButton",
      0,
      "func"
     ],
     [
      92,
      "0x004F9B60",
-     "queue_function",
-     "sub_004F9B60",
+     "names.json",
+     "D2Win_COMMANDS_Char",
      0,
      "func"
     ],
     [
      104,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      116,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      128,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      140,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      152,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      164,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      176,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      188,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      200,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      212,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      224,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      236,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      248,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      260,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      272,
      "0x004FA760",
-     "queue_function",
-     "sub_004FA760",
+     "names.json",
+     "D2Win_COMMANDS_Escape",
      0,
      "func"
     ],
     [
      284,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      296,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
     [
      308,
      "0x004F9C80",
-     "queue_function",
-     "sub_004F9C80",
+     "names.json",
+     "D2Win_COMMANDS_ControlDown",
      0,
      "func"
     ],
     [
      320,
      "0x004F9BF0",
-     "queue_function",
-     "sub_004F9BF0",
+     "names.json",
+     "D2Win_COMMANDS_VirtualKey",
      0,
      "func"
     ],
@@ -72257,8 +72246,8 @@
     [
      344,
      "0x004F9F20",
-     "queue_function",
-     "sub_004F9F20",
+     "names.json",
+     "D2Win_COMMANDS_ActivateApp",
      0,
      "func"
     ],
@@ -72273,24 +72262,24 @@
     [
      368,
      "0x004FA840",
-     "queue_function",
-     "sub_004FA840",
+     "names.json",
+     "D2Win_COMMANDS_Snapshot",
      0,
      "func"
     ],
     [
      380,
      "0x004F9CA0",
-     "queue_function",
-     "sub_004F9CA0",
+     "names.json",
+     "D2Win_COMMANDS_ControlUp",
      0,
      "func"
     ],
     [
      392,
      "0x004FA340",
-     "queue_function",
-     "sub_004FA340",
+     "names.json",
+     "D2Win_COMMANDS_MouseWheel",
      0,
      "func"
     ]
