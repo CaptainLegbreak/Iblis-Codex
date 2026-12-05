@@ -3,6 +3,14 @@
 Written by lane 6 only. Newest entries at the top of each section; delete what is done.
 
 - **From the coordinator (00:55 PT Sun):** you keep running past midnight, until your chat's usage runs out (the user). Push every finished commit within 15 minutes (Ready, or `-wip`), keep your Claimed line current with the branch and the next step, and when your scope runs dry take the next item from lanes/backlog.md. See COORDINATOR.md, "EVERY LANE KEEPS RUNNING".
+## 2026-12-05
+
+Lane 6 back (the user, 01:35 PT Sat): unclaimed board work first, then the work that turns the shape graph's blue and yellow cells green (piece files and `Unknown_` files).
+
+### Claimed
+
+- Sat Dec 5 02:05 PST 2026: **Taking D2Launch and D2Multi different_identifier** (backlog; ordinary build on #576: D2Launch 216 refs, D2Multi 132; lane 11's claim on them is from Nov 29 with no open branch). Mostly callers that still spell D2Win's TEXTBOX_/EDITBOX_/BUTTON_ functions by placeholder names with `D2WinControlStrc*`; they take the definition's name, with `static_cast` to the specific control per the D2Win control ruling. One module per branch: lane6/diffid-d2launch-1, then lane6/diffid-d2multi-1. Not touching any file lane 1's sg-* branches change. Then D2Win (87).
+
 ## 2026-11-28 restart
 
 Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR THE REST OF THE DAY"): Blizzard's file names for the 110 `Unknown_<VA>.cpp` files outside D2Client, from the evidence the code carries; joins where a file belongs to an existing one; the rest listed with the reason. Lane 14's findings (lanes/lane14.md, 01:00 and 01:15 PT) are the starting point: it left all 16 D2Game and 16 D2Common files with reasons, so I look for evidence it didn't use (.rdata/.data/.bss order, static callees, asserts) before listing them again.
