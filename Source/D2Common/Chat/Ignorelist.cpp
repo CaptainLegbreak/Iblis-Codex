@@ -600,43 +600,6 @@ struct D2CommonStormSlotListCStrc : D2CommonStormSlotListBStrc
     ~D2CommonStormSlotListCStrc();
 };
 
-template <> class TSHashTable<StringEntryNode, HASHKEY_STRI>
-{
-public:
-    explicit TSHashTable(int nEmitTag)
-    {
-    }
-    virtual void IGNORELIST_InternalDeleteStringTableNode(StringEntryNode* pNode);                             // 0x0060FFA0
-    virtual StringEntryNode* IGNORELIST_AllocStringTableNodeInList(D2CommonStormSlotListAStrc* pList, unsigned int nExtraBytes, unsigned int nFlags); // 0x0060FEF0
-    virtual ~TSHashTable();                                                                                 // 0x0060FD90
-    virtual void IGNORELIST_DestroyStringTable();                                                                  // 0x00610020
-    static void operator delete(void* pMemory);
-
-    D2StormSlotList0060EDB0Strc m_fulllist;
-    unsigned int m_fullnessIndicator;
-    D2CommonStormSlotArrayAViewStrc m_slotlistarray;
-    unsigned int m_slotmask;
-
-    TSHashTable();
-    void IGNORELIST_UnlinkStringTableNode(StringEntryNode* pNode);
-    void IGNORELIST_DeleteStringTableNode(StringEntryNode* pNode);
-    char* IGNORELIST_GetStringTableNext(char* pNode);
-    char* IGNORELIST_DeleteStringTableNodeAndGetNext(StringEntryNode* pNode);
-    void IGNORELIST_InternalClearStringTable(int bWarn);                                                             // 0x0060EB70
-    StringEntryNode* IGNORELIST_InternalFindStringTableNode(unsigned int nHashVal, const HASHKEY_STRI& key);
-    StringEntryNode* IGNORELIST_FindStringTableNode(const char* szKey);                                       // 0x0060F8B0
-    StringEntryNode* IGNORELIST_NewStringTableNode(const char* szKey, unsigned int nExtraBytes, unsigned int nFlags); // 0x00610D60
-    void IGNORELIST_ClearStringTable();
-    char* IGNORELIST_GetStringTableHead();
-    int IGNORELIST_MonitorStringTableFullness(unsigned int nSlot);                                                                   // 0x00610840
-    void InternalLinkNode(StringEntryNode* pNode, unsigned int nHashVal)
-    {
-        m_slotlistarray.m_data[nHashVal & m_slotmask].LinkNode((char*)pNode, 2, 0);
-    }
-    void IGNORELIST_GrowStringTableSlots();
-    StringEntryNode* IGNORELIST_InternalNewStringTableNode(unsigned int nHashVal, const HASHKEY_STRI& key, unsigned int nExtraBytes, unsigned int nFlags);
-};
-
 template <> class TSHashTable<MappingEntryNode, HASHKEY_STRI>
 {
 public:
@@ -1157,33 +1120,10 @@ void D2CommonStormSlotLinkStrc::sub_0060E690_Unlink()
     Unlink();
 }
 
-// 0x0060E6D0
-char* D2CommonStormHashTableAStrc::IGNORELIST_GetStringTableHead()
-{
-    return m_fulllist.m_terminator.MaskNext();
-}
-
-// 0x0060E6E0
-void D2CommonStormHashTableAStrc::IGNORELIST_UnlinkStringTableNode(StringEntryNode* pNode)
-{
-    if (pNode->m_linktoslot.m_next)
-    {
-        pNode->m_linktoslot.Unlink();
-        pNode->m_linktofull.Unlink();
-    }
-}
-
 // 0x0060E760
 void D2CommonStormSlotLinkStrc::sub_0060E760_Unlink()
 {
     Unlink();
-}
-
-// 0x0060E7A0
-void D2CommonStormHashTableAStrc::IGNORELIST_DeleteStringTableNode(StringEntryNode* pNode)
-{
-    IGNORELIST_UnlinkStringTableNode(pNode);
-    IGNORELIST_InternalDeleteStringTableNode(pNode);
 }
 
 // 0x0060E7C0
@@ -1277,30 +1217,7 @@ void __cdecl IGNORELIST_FreeIgnoreList()
 
 // build: symbol ??1?$TSHashObject@UMappingEntryNode@@VHASHKEY_STRI@@@@QAE@XZ 0x0060EA10
 
-// 0x0060EAA0
-char* D2CommonStormHashTableAStrc::IGNORELIST_GetStringTableNext(char* pNode)
-{
-    return m_fulllist.Next(pNode);
-}
-
 // build: symbol ??1?$TSHashObject@UStringEntryNode@@VHASHKEY_STRI@@@@QAE@XZ 0x0060EAE0
-
-// 0x0060EB70
-void D2CommonStormHashTableAStrc::IGNORELIST_InternalClearStringTable(int bWarn)
-{
-    m_fullnessIndicator = 0;
-    m_fulllist.UnlinkAll();
-    for (unsigned int i = 0; i < m_slotlistarray.m_count; i++)
-    {
-        while (char* pNode = m_slotlistarray[i].Head())
-        {
-            if (bWarn)
-                m_slotlistarray[i].sub_006C4290(pNode);
-            else
-                IGNORELIST_InternalDeleteStringTableNode((StringEntryNode*)pNode);
-        }
-    }
-}
 
 // 0x0060EC00
 char* D2CommonStormHashTableBStrc::IGNORELIST_GetMappingTableNext(char* pNode)
@@ -1346,21 +1263,6 @@ inline MappingEntryNode::~MappingEntryNode()
 {
     if (pMapped)
         SMemFree(pMapped, ".\\Chat\\Ignorelist.cpp", 0x11, 0);
-}
-
-// 0x0060ED60
-void D2CommonStormHashTableAStrc::IGNORELIST_ClearStringTable()
-{
-    IGNORELIST_InternalClearStringTable(0);
-}
-
-// 0x0060ED70
-char* D2CommonStormHashTableAStrc::IGNORELIST_DeleteStringTableNodeAndGetNext(StringEntryNode* pNode)
-{
-    char* pNext = m_fulllist.Next((char*)pNode);
-    IGNORELIST_UnlinkStringTableNode(pNode);
-    IGNORELIST_InternalDeleteStringTableNode(pNode);
-    return pNext;
 }
 
 // 0x0060EDB0
@@ -1471,10 +1373,10 @@ int D2CommonIgnoreListStrc::IGNORELIST_SaveToFile()
     _iobuf* pFile = fopen(szFileName, "w");
     if (!pFile)
         return 0;
-    for (char* pNode = m_table.m_fulllist.m_terminator.NextChecked(); (int)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table.m_fulllist.m_linkoffset))->Next())
-        fprintf(pFile, gszLogLineFormat, ((StringEntryNode*)pNode)->m_key.m_str);
-    for (char* pNode = m_table2.m_fulllist.m_terminator.NextChecked(); (int)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table2.m_fulllist.m_linkoffset))->Next())
-        fprintf(pFile, gszBangLineFormat, ((StringEntryNode*)pNode)->m_key.m_str);
+    for (StringEntryNode* pNode = m_table.Head(); pNode; pNode = m_table.Next(pNode))
+        fprintf(pFile, gszLogLineFormat, pNode->m_key.m_str);
+    for (StringEntryNode* pNode = m_table2.Head(); pNode; pNode = m_table2.Next(pNode))
+        fprintf(pFile, gszBangLineFormat, pNode->m_key.m_str);
     fclose(pFile);
     return 1;
 }
@@ -1593,18 +1495,6 @@ MappingEntryNode* D2CommonStormHashTableBStrc::IGNORELIST_FindMappingTableNode(c
     return IGNORELIST_InternalFindMappingTableNode(SStrHash(szKey, 0, 0), HASHKEY_STRI(szKey));
 }
 
-// 0x0060F590
-StringEntryNode* D2CommonStormHashTableAStrc::IGNORELIST_InternalFindStringTableNode(unsigned int nHashVal, const HASHKEY_STRI& key)
-{
-    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (int)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
-    {
-        StringEntryNode* pEntry = (StringEntryNode*)pNode;
-        if (pEntry->m_hashval == nHashVal && !SStrCmpI(pEntry->m_key.m_str, key.m_str, 0x7FFFFFFF))
-            return pEntry;
-    }
-    return 0;
-}
-
 // 0x0060F610
 D2CommonStormSlotArrayAStrc::~D2CommonStormSlotArrayAStrc()
 {
@@ -1667,9 +1557,9 @@ int D2CommonIgnoreListStrc::IGNORELIST_AddName(const char* szName)
     IGNORELIST_NormalizeKey(szName, szKey, 0x100);
     if (!szKey[0])
         return 0;
-    if (!m_table.IGNORELIST_FindStringTableNode(szKey))
+    if (!m_table.Ptr(szKey))
     {
-        m_table.IGNORELIST_NewStringTableNode(szKey, 0, 0);
+        m_table.New(szKey, 0, 0);
         IGNORELIST_AppendLineToFile(szKey);
     }
     return 1;
@@ -1723,12 +1613,6 @@ int D2CommonIgnoreListStrc::IGNORELIST_TranslateAlias(const char* szName, char* 
         return 1;
     }
     return 0;
-}
-
-// 0x0060F8B0
-StringEntryNode* D2CommonStormHashTableAStrc::IGNORELIST_FindStringTableNode(const char* szKey)
-{
-    return IGNORELIST_InternalFindStringTableNode(SStrHash(szKey, 0, 0), HASHKEY_STRI(szKey));
 }
 
 inline unsigned int RoundUpInline(unsigned int nValue, unsigned int nAlign)
@@ -1827,10 +1711,10 @@ int D2CommonIgnoreListStrc::IGNORELIST_RemoveName(const char* szName)
     IGNORELIST_NormalizeKey(szName, szKey, sizeof(szKey));
     if (!szKey[0])
         return 0;
-    StringEntryNode* pNode = m_table.IGNORELIST_FindStringTableNode(szKey);
+    StringEntryNode* pNode = m_table.Ptr(szKey);
     if (!pNode)
         return 0;
-    m_table.IGNORELIST_UnlinkStringTableNode(pNode);
+    m_table.Unlink(pNode);
     IGNORELIST_SaveToFile();
     return 1;
 }
@@ -1840,10 +1724,10 @@ int D2CommonIgnoreListStrc::IGNORELIST_RemoveAlias(const char* szName)
 {
     if (szName && *szName && IGNORELIST_IsEnabled())
     {
-        StringEntryNode* pNode = m_table2.IGNORELIST_FindStringTableNode(szName);
+        StringEntryNode* pNode = m_table2.Ptr(szName);
         if (pNode)
         {
-            m_table2.IGNORELIST_UnlinkStringTableNode(pNode);
+            m_table2.Unlink(pNode);
             IGNORELIST_SaveToFile();
             return 1;
         }
@@ -1860,16 +1744,15 @@ int D2CommonIgnoreListStrc::IGNORELIST_IsTextFiltered(const char* szName)
 {
     if (szName && *szName && IGNORELIST_IsEnabled())
     {
-        if (m_table2.IGNORELIST_FindStringTableNode(szName))
+        if (m_table2.Ptr(szName))
             return 1;
         char szLower[0x100];
         char szKey[0x100];
         SStrCopy(szLower, szName, 0x7FFFFFFF);
         SStrLower(szLower);
-        for (char* pNode = (char*)((((int)m_table2.m_fulllist.m_terminator.m_next <= 0) - 1) & (int)m_table2.m_fulllist.m_terminator.m_next);
-             (int)pNode > 0; pNode = m_table2.IGNORELIST_GetStringTableNext(pNode))
+        for (StringEntryNode* pNode = m_table2.Head(); pNode; pNode = m_table2.Next(pNode))
         {
-            SStrCopy(szKey, ((StringEntryNode*)pNode)->m_key.m_str, 0x7FFFFFFF);
+            SStrCopy(szKey, pNode->m_key.m_str, 0x7FFFFFFF);
             SStrLower(szKey);
             if (strstr(szLower, szKey))
                 return 1;
@@ -1887,13 +1770,7 @@ int D2CommonIgnoreListStrc::IGNORELIST_ContainsName(const char* szKey)
         return 0;
     if (!IGNORELIST_IsEnabled())
         return 0;
-    return m_table.IGNORELIST_FindStringTableNode(szKey) != 0;
-}
-
-// 0x0060FD90
-D2CommonStormHashTableAStrc::~TSHashTable()
-{
-    IGNORELIST_InternalClearStringTable(1);
+    return m_table.Ptr(szKey) != 0;
 }
 
 // 0x0060FE30
@@ -1941,22 +1818,6 @@ StringEntryNode* D2CommonStormSlotListAStrc::IGNORELIST_NewStringListNode(int nL
     return pNode;
 }
 
-// 0x0060FEF0
-StringEntryNode* D2CommonStormHashTableAStrc::IGNORELIST_AllocStringTableNodeInList(D2CommonStormSlotListAStrc* pList, unsigned int nExtraBytes, unsigned int nFlags)
-{
-    void* pMemory = SMemAlloc(sizeof(StringEntryNode) + nExtraBytes, gszTypeNameStringEntryNode, -2, nFlags | 8);
-    StringEntryNode* pNode = new (pMemory) StringEntryNode;
-    pList->LinkNode((char*)pNode, 1, 0);
-    return pNode;
-}
-
-// 0x0060FFA0
-void D2CommonStormHashTableAStrc::IGNORELIST_InternalDeleteStringTableNode(StringEntryNode* pNode)
-{
-    pNode->~StringEntryNode();
-    SMemFree(pNode, gszTypeNameStringEntryNode, -2, 0);
-}
-
 // 0x0060FFD0
 inline void D2CommonStormSlotArrayAStrc::operator delete(void* pMemory)
 {
@@ -1971,22 +1832,6 @@ inline void D2CommonStormSlotArrayAStrc::IGNORELIST_ClearStringSlotArray()
     m_alloc = 0;
     m_count = 0;
     m_data = 0;
-}
-
-// 0x00610020
-void D2CommonStormHashTableAStrc::IGNORELIST_DestroyStringTable()
-{
-    IGNORELIST_InternalClearStringTable(1);
-    m_fullnessIndicator = 0;
-    m_slotmask = 0;
-    m_slotlistarray.IGNORELIST_ClearStringSlotArray();
-}
-
-// 0x00610050
-inline void D2CommonStormHashTableAStrc::operator delete(void* pMemory)
-{
-    if (pMemory)
-        SMemFree(pMemory, "delete", -1, 0);
 }
 
 // 0x00610080
@@ -2031,28 +1876,6 @@ void D2CommonStormSlotArrayBStrc::IGNORELIST_SetMappingSlotArrayCount(unsigned i
     m_count = nCount;
 }
 
-// 0x006101B0
-void D2CommonStormHashTableAStrc::IGNORELIST_GrowStringTableSlots()
-{
-    unsigned int nOldCount = m_slotmask + 1;
-    unsigned int nNewCount = nOldCount * 2;
-    D2CommonStormSlotListAStrc tTemp;
-    tTemp.ChangeLinkOffset(4);
-    for (unsigned int i = 0; i < nOldCount; i++)
-    {
-        char* pNode;
-        while ((pNode = m_slotlistarray.m_data[i].Head()) != 0)
-            tTemp.LinkNode(pNode, 2, 0);
-    }
-    m_slotlistarray.IGNORELIST_SetStringSlotArrayCount(nNewCount);
-    for (unsigned int j = 0; j < nNewCount; j++)
-        m_slotlistarray.m_data[j].ChangeLinkOffset(4);
-    m_slotmask = nNewCount - 1;
-    StringEntryNode* pNode;
-    while ((pNode = (StringEntryNode*)tTemp.Head()) != 0)
-        InternalLinkNode(pNode, pNode->m_hashval);
-}
-
 // 0x00610380
 int D2CommonIgnoreListStrc::IGNORELIST_IsListed(const char* szName)
 {
@@ -2072,17 +1895,6 @@ int D2CommonIgnoreListStrc::IGNORELIST_IsListed(const char* szName)
 }
 
 // build: symbol ??_7?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@6B@ 0x006E62C8
-// 0x006104A0
-D2CommonStormHashTableAStrc::TSHashTable()
-{
-    m_fullnessIndicator = 0;
-    m_fulllist.ChangeLinkOffset(0xC);
-    m_slotmask = 3;
-    m_slotlistarray.IGNORELIST_SetStringSlotArrayCount(4);
-    for (unsigned int i = 0; i <= m_slotmask; i++)
-        m_slotlistarray.m_data[i].ChangeLinkOffset(4);
-}
-
 // 0x00610550
 D2CommonStormHashTableBStrc::~TSHashTable()
 {
@@ -2161,32 +1973,6 @@ void D2CommonStormSlotArrayBStrc::IGNORELIST_ForwardSetMappingSlotArrayCount(uns
     IGNORELIST_SetMappingSlotArrayCount(nCount);
 }
 
-// 0x00610840
-int D2CommonStormHashTableAStrc::IGNORELIST_MonitorStringTableFullness(unsigned int nSlot)
-{
-    D2CommonStormSlotListAStrc* const& pListArray = m_slotlistarray.m_data;
-    if (m_slotmask >= 0x3FF)
-        return 0;
-    if (m_fullnessIndicator > 3)
-        m_fullnessIndicator -= 3;
-    else
-        m_fullnessIndicator = 0;
-    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (int)pNode > 0;)
-    {
-        ++m_fullnessIndicator;
-        if (m_fullnessIndicator > 13)
-        {
-            m_fullnessIndicator = 0;
-            IGNORELIST_GrowStringTableSlots();
-            return 1;
-        }
-        D2CommonStormSlotListAStrc* pList = &pListArray[nSlot];
-        D2CommonStormSlotLinkStrc* pLink = pNode ? (D2CommonStormSlotLinkStrc*)(pNode + pList->m_linkoffset) : &pList->m_terminator;
-        pNode = pLink->m_next;
-    }
-    return 0;
-}
-
 // build: symbol ??_7ChatIgnoreList@@6B@ 0x006E6248
 // build: symbol ??_7IgnoreList@@6B@ 0x006E62DC
 // 0x006108D0
@@ -2214,7 +2000,7 @@ void D2CommonStormHashTableBStrc::IGNORELIST_GrowMappingTableSlots()
 // 0x00610AA0
 D2CommonIgnoreListStrc::~IgnoreList()
 {
-    m_table.IGNORELIST_InternalClearStringTable(0);
+    m_table.InternalClear(0);
     m_table3.IGNORELIST_InternalClearMappingTable(0);
 }
 
@@ -2227,19 +2013,6 @@ D2CommonStormHashTableBStrc::TSHashTable()
     m_slotlistarray.IGNORELIST_SetMappingSlotArrayCount(4);
     for (unsigned int i = 0; i <= m_slotmask; i++)
         m_slotlistarray.m_data[i].ChangeLinkOffset(4);
-}
-
-// 0x00610BE0
-StringEntryNode* D2CommonStormHashTableAStrc::IGNORELIST_InternalNewStringTableNode(unsigned int nHashVal, const HASHKEY_STRI& key, unsigned int nExtraBytes, unsigned int nFlags)
-{
-    unsigned int nSlot = nHashVal & m_slotmask;
-    if (IGNORELIST_MonitorStringTableFullness(nSlot))
-        nSlot = nHashVal & m_slotmask;
-    StringEntryNode* pNode = IGNORELIST_AllocStringTableNodeInList(&m_slotlistarray[nSlot], nExtraBytes, nFlags);
-    m_fulllist.LinkNode((char*)pNode, 2, 0);
-    pNode->m_hashval = nHashVal;
-    pNode->m_key = key;
-    return pNode;
 }
 
 // 0x00610CA0
@@ -2275,13 +2048,6 @@ void* D2Object00610D30Strc::sub_00610D30_Delete(unsigned int nFlags)
     if (nFlags & 1)
         operator delete(this);
     return this;
-}
-
-// 0x00610D60
-StringEntryNode* D2CommonStormHashTableAStrc::IGNORELIST_NewStringTableNode(const char* szKey, unsigned int nExtraBytes, unsigned int nFlags)
-{
-    HASHKEY_STRI key(szKey);
-    return IGNORELIST_InternalNewStringTableNode(SStrHash(szKey, 0, 0), key, nExtraBytes, nFlags);
 }
 
 // 0x00610DF0
@@ -2324,9 +2090,9 @@ int D2CommonIgnoreListStrc::IGNORELIST_AddAlias(const char* szName)
         return 0;
     }
 
-    if (!m_table2.IGNORELIST_FindStringTableNode(szName))
+    if (!m_table2.Ptr(szName))
     {
-        m_table2.IGNORELIST_NewStringTableNode(szName, 0, 0);
+        m_table2.New(szName, 0, 0);
         char szLine[0x100] = "";
         szLine[0] = '!';
         SStrPack(szLine, szName, sizeof(szLine));
@@ -2379,11 +2145,11 @@ void D2CommonIgnoreListStrc::IGNORELIST_LoadFromFile()
 
         if (szLine[0] == '!' && szLine[1])
         {
-            m_table2.IGNORELIST_NewStringTableNode(&szLine[1], 0, 0);
+            m_table2.New(&szLine[1], 0, 0);
         }
         else
         {
-            m_table.IGNORELIST_NewStringTableNode(szLine, 0, 0);
+            m_table.New(szLine, 0, 0);
         }
     }
 

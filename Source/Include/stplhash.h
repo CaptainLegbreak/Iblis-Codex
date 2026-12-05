@@ -99,6 +99,14 @@ public:
     {
         InternalClear(0);
     }
+    T* Head()
+    {
+        return m_fulllist.Head();
+    }
+    T* Next(const T* ptr)
+    {
+        return m_fulllist.Next(ptr);
+    }
     void Initialize()
     {
         m_slotmask = 3;
