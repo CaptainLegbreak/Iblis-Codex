@@ -4,6 +4,8 @@
 
 #include "stpl.h"
 
+unsigned int __stdcall SStrHash(const char* szString, unsigned int nFlags, unsigned int nSeed); // 0x00413CE0
+
 // A list whose nodes keep their link at an offset the list stores; STORM_EXPLICIT_LIST_UNSET marks a list whose
 // offset is set at run time (ChangeLinkOffset).
 #define STORM_EXPLICIT_LIST_UNSET ((int)0xDDDDDDDD)
@@ -112,6 +114,16 @@ public:
     int MonitorFullness(unsigned int slot);
     void GrowListArray();
     T* New(unsigned int hashval, const KEY& key, unsigned int extrabytes, unsigned int flags);
+    // The string-keyed tables' entry points: the key's hash and a key built from the string.
+    T* Ptr(const char* str)
+    {
+        return InternalFind(SStrHash(str, 0, 0), KEY(str));
+    }
+    T* New(const char* str, unsigned int extrabytes, unsigned int flags)
+    {
+        KEY key(str);
+        return New(SStrHash(str, 0, 0), key, extrabytes, flags);
+    }
     void Unlink(T* ptr)
     {
         if (ptr->m_linktoslot.m_next)
@@ -151,7 +163,7 @@ T* TSHashTable<T, KEY>::InternalFind(unsigned int hashval, const KEY& key)
     T* head = m_slotlistarray[hashval & m_slotmask].Head();
     for (T* ptr = head; (int)ptr > 0; ptr = m_slotlistarray[hashval & m_slotmask].RawNext(ptr))
     {
-        if (ptr->m_hashval == hashval)
+        if (ptr->m_hashval == hashval && ptr->m_key == key)
             return ptr;
     }
     return 0;
@@ -207,6 +219,7 @@ T* TSHashTable<T, KEY>::New(unsigned int hashval, const KEY& key, unsigned int e
     T* ptr = InternalNew(&m_slotlistarray[slot], extrabytes, flags);
     m_fulllist.LinkNode(ptr, 2, 0);
     ptr->m_hashval = hashval;
+    ptr->m_key = key;
     return ptr;
 }
 
