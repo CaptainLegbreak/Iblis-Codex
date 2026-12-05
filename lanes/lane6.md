@@ -9,6 +9,7 @@ Lane 6 back (the user, 01:35 PT Sat): unclaimed board work first, then the work 
 
 ### Status
 
+- Sat Dec 5 06:55 PST 2026: #578 (int/j329) merged: bulkrename over every module (41 identifiers, 27 files, about 380 references; D2Client 367) and ten Storm names' blizzard tier. VERIFIED 72ce66350; Game.exe identical; borrowed data 199 B; audit: no count rose. 0x004D6130 into Missile.cpp retried: the inliner calls the position helper there, left. Next: type_disagreement (tools/typeagree.py), local copies, duplicate data.
 - Sat Dec 5 03:20 PST 2026: **the user (03:05 PT): lane 6 is the only lane now and needs no go-ahead; it merges its own verified work.** #577 (int/j328) merged: diffid-d2launch-1, diffid-charsel-1, diffid-d2multi-1, diffid-d2win-1. VERIFIED 932afe962; Game.exe identical; borrowed code 0, borrowed data 199 B; audit: no count rose. Each later round the same way: branches merged into int/jNNN, full build, audit guard, graphs regenerated, PR, merge. Working the whole backlog now (different_identifier everywhere first, then types, pieces, Unknown_ files).
 
 ### Claimed
