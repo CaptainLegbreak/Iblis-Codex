@@ -24,14 +24,16 @@ struct D2PoolSystemStrc;
 __declspec(nothrow) char* __stdcall SStrDup(const char* szString);                                                             // 0x00414310
 
 
-struct D2StormHashKeyStrIAStrc
+// Storm's string hash key (stpl.h's HASHKEY_STR, with the members this unit defines).
+class HASHKEY_STR
 {
+public:
     char* m_str;
 
-    D2StormHashKeyStrIAStrc(const char* szString);
-    ~D2StormHashKeyStrIAStrc();
-    D2StormHashKeyStrIAStrc& operator=(const D2StormHashKeyStrIAStrc& source);
-    char* IGNORELIST_GetHashKeyString();
+    HASHKEY_STR(const char* str);
+    ~HASHKEY_STR();
+    HASHKEY_STR& operator=(const HASHKEY_STR& source);
+    char* GetString();
 };
 
 struct D2StormHashKeyStrIBStrc
@@ -895,24 +897,24 @@ void __cdecl operator delete(void* pMemory, void* pWhere) throw();
 
 
 
-// build: symbol ??4D2StormHashKeyStrIAStrc@@QAEAAU0@ABU0@@Z 0x0060DCB0
+// build: symbol ??4HASHKEY_STR@@QAEAAV0@ABV0@@Z 0x0060DCB0
 // build: symbol ??4D2StormHashKeyStrIBStrc@@QAEAAU0@ABU0@@Z 0x0060E130
 // build: symbol ??_7ChatIgnoreList@@6B@ 0x006E6248
 // 0x0060DC70
-D2StormHashKeyStrIAStrc::D2StormHashKeyStrIAStrc(const char* szString)
+HASHKEY_STR::HASHKEY_STR(const char* str)
 {
-    m_str = SStrDup(szString);
+    m_str = SStrDup(str);
 }
 
 // 0x0060DC90
-D2StormHashKeyStrIAStrc::~D2StormHashKeyStrIAStrc()
+HASHKEY_STR::~HASHKEY_STR()
 {
     if (m_str)
         SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E4, 0);
 }
 
 // 0x0060DCB0
-D2StormHashKeyStrIAStrc& D2StormHashKeyStrIAStrc::operator=(const D2StormHashKeyStrIAStrc& source)
+HASHKEY_STR& HASHKEY_STR::operator=(const HASHKEY_STR& source)
 {
     if (m_str)
         SMemFree(m_str, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5E9, 0);
@@ -921,7 +923,7 @@ D2StormHashKeyStrIAStrc& D2StormHashKeyStrIAStrc::operator=(const D2StormHashKey
 }
 
 // 0x0060DCF0
-char* D2StormHashKeyStrIAStrc::IGNORELIST_GetHashKeyString()
+char* HASHKEY_STR::GetString()
 {
     return m_str;
 }
